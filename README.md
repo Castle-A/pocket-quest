@@ -1,81 +1,55 @@
-# 🎮 Pocket Quest — Application Mobile
+# QuestPocket
 
-> App iOS/Android — Gagner du temps sur les Social Media en accomplissant des tâches saines
+**Earn your scroll.** QuestPocket is a mobile app in the making: healthy habits pay you back in minutes for the apps you love. This repository holds its launch site and the product design documents.
 
-## 📋 Concept
+**[Live site](https://questpocket.netlify.app)** · **[Case study](https://www.castle-a.com/en/projects/questpocket)**
 
-L'utilisateur **erspielt** (gagne) du temps d'utilisation de Social Media Apps en faisant des activités saines :
-- Chores (tâches ménagères)
-- Sport / Sorties
-- Marche (pas)
-- Sommeil
+![The launch site: the title "Earn your scroll" next to a 3D chick in its egg](landing-react/public/og.jpg)
 
-Plus tu es sain, plus tu peux scroller. 🧠✨
+## The launch site
 
-## 🎯 Objectif
+Visitors play one day of the app right on the page: tick what you did, earn minutes, spend them. A chick made of 3D cubes hatches, grows and follows the scroll from section to section.
 
-Créer une app qui rend la vie saine **fun** et **addictive** (dans le bon sens), avec un design mignon type Tamagotchi.
+- **Voxel pet in code:** the chick is described as cubes in TypeScript and drawn with Three.js, one draw call per body part. No 3D file to download.
+- **Three languages:** English, French and German, each with its own static page.
+- **Works for everyone:** a flat drawing replaces the 3D without WebGL, `prefers-reduced-motion` is respected, and the demo works with a keyboard.
+- **Launch list** through Netlify Forms, with a honeypot against spam.
 
-## 📱 Features
+Built with Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4 and Three.js.
 
-### MVP (V1)
-- [x] Idée validée
-- [ ] PRD complet
-- [ ] Architecture technique
-- [ ] Système de points basique
-- [ ] Suivi pas / sommeil (Health API)
-- [ ] Widget simple (eau)
-- [ ] Design Tamagotchi basique
-- [ ] Concentration mode
+### Run it
 
-### V2 (Post-MVP)
-- [ ] Smart Watch connexion
-- [ ] Wochen-Streak system
-- [ ] Motivational quotes
-- [ ] Erinnerungen (rappels)
-- [ ] Premium / Abo system
+```bash
+cd landing-react
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm test           # rules of the demo, path of the pet
+npm run build      # static site in out/
+```
 
-### V3 (Vision)
-- [ ] AI Coach
-- [ ] Community-Tab
-- [ ] Lockscreen Social (Bluetooth Avatare)
-- [ ] Level system
-- [ ] Add-ons Aesthetics
-- [ ] BetterHealth Kooperation
-- [ ] Abwesenheitsoption
+### Find your way
 
-## 💡 Idées Additionnelles
+| Folder in `landing-react/src` | What it holds |
+| :-- | :-- |
+| `day/` | Rules of the demo: minutes, daily ceiling, growth of the pet |
+| `pet/` | The chick: cubes, 3D model, path along the page, drawing loop |
+| `content/` | All texts, one file per language |
+| `components/` | Page sections |
+| `app/` | Routes and styles |
 
-- **2 Apps je nach Nutzer**:
-  - App 1: Spiel mit Social Media Gaming-Challenges
-  - App 2: Health App mit AI Coaching
-- **Freemium**: Basis-Version kostenlos, voll-Version mit Abo
+## Product documents
 
-## 📊 Business Model
+Written in French, in [`docs/`](docs).
 
-- **Freemium** — Version de base gratuite
-- **Premium** — Abonnement auto-expirant (rappel à l'expiration)
-- **New Abo** — Push notification quand expire → motivation re-call-to-action
+| Document | Topic |
+| :-- | :-- |
+| [PRD](docs/PRD.md) | Vision, personas, features |
+| [ROADMAP](docs/ROADMAP.md) | Phases from validation to stores |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) · [DATA_MODEL](docs/DATA_MODEL.md) | Planned app and backend |
+| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) · [WIREFRAMES](docs/WIREFRAMES.md) | Interface of the app |
+| [POINTS_SYSTEM_RESEARCH](docs/POINTS_SYSTEM_RESEARCH.md) | How other apps reward habits |
+| [INTERVIEW_GUIDE](docs/INTERVIEW_GUIDE.md) | User interviews before the MVP |
+| [I18N_GUIDE](docs/I18N_GUIDE.md) · [BRANCHES](docs/BRANCHES.md) | Working rules |
 
-## 📁 Structure du Projet
-
-\`\`\`
-pocket-quest/
-├── PRD.md                 # Product Requirements Document
-├── ARCHITECTURE.md        # Architecture technique
-├── WIREFRAMES.md          # Description des écrans
-├── DATA_MODEL.md          # Modèle de données
-├── ROADMAP.md             # Roadmap MVP → V1 → V2
-└── assets/                # Images, mockups, etc.
-\`\`\`
-
-## 🔗 Liens
-
-- Kanban Task: t_df93a4a6 (Spec), t_7c29781f (Architecture)
-- Profil assigné: developer
-
-## 📝 Notes
-
-- LeRoy utilise IntelliJ + Codex pour le dev temps réel
-- Hermes (profil developer) pour l'archi/review/debug/planif
-- Stack probable: React Native (Expo) ou Flutter
+**Status:** launch site done, mobile app not started.

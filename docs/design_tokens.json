@@ -1,0 +1,6 @@
+{
+  "landing": {
+    "colors": { "cobalt": "#2447F9", "cream": "#FBF6E9", "ink": "#14130F", "sun": "#FFC931" },
+    "typography": { "text": "Bricolage Grotesque", "pixel": "Jersey 10" }
+  }
+}

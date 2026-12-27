@@ -1,0 +1,137 @@
+import * as THREE from "three";
+import type { Level } from "@/day/wallet";
+import { createPet } from "./model";
+import { createPace } from "./pace";
+import { placeOf, type Stop } from "./path";
+
+/** Height of the drawn pet, in cubes, that fills its place on the page. */
+const PET_CUBES = 17;
+const YAW = [-0.35, -0.3, -0.45, 0.35, 0];
+const NAP_SECONDS = 2.4;
+
+type Options = { canvas: HTMLCanvasElement; stops: HTMLElement[]; still: boolean; onReady: () => void; onSlow: () => void };
+export type PetScene = { setLevel: (level: Level) => void; nap: () => void; dispose: () => void };
+
+function readStops(places: HTMLElement[]): Stop[] {
+  return places.map((place) => {
+    const section = place.closest("[data-section]")!.getBoundingClientRect();
+    const rect = place.getBoundingClientRect();
+    return {
+      top: section.top,
+      bottom: section.bottom,
+      box: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, size: Math.min(rect.width, rect.height) },
+    };
+  });
+}
+
+/** Draws the pet over the page: it follows the scroll from place to place, looks at the pointer and reacts to the day. */
+export function createScene({ canvas, stops, still, onReady, onSlow }: Options): PetScene {
+  // without a graphics card this throws, and the page keeps its flat drawings instead of stuttering
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000);
+  const sun = new THREE.DirectionalLight("#fff6e6", 2.1);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.normalBias = 0.6;
+  sun.shadow.intensity = 0.3;
+  const holder = new THREE.Group();
+  const pet = createPet();
+  holder.add(pet.root);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#d8dcff", 2.3), sun, sun.target, holder);
+
+  const pointer = { x: 0, y: 0 };
+  const look = { x: 0, y: 0 };
+  let level: Level | null = null;
+  let jumpAt = -10;
+  let napAt = -10;
+  let frame = 0;
+  const tooSlow = createPace();
+  let last = 0;
+
+  const onPointer = (event: PointerEvent) => {
+    pointer.x = (event.clientX / innerWidth) * 2 - 1;
+    pointer.y = (event.clientY / innerHeight) * 2 - 1;
+  };
+  const onResize = () => {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.right = innerWidth;
+    camera.bottom = -innerHeight;
+    camera.updateProjectionMatrix();
+  };
+
+  const draw = (now: number) => {
+    if (tooSlow(now)) return onSlow();
+    frame = requestAnimationFrame(draw);
+    const time = now / 1000;
+    const delta = Math.min(time - last, 0.05);
+    last = time;
+
+    const place = placeOf(readStops(stops), innerHeight);
+    const flying = Math.sin(place.travel * Math.PI);
+    // on narrow screens the pet would fly over the text: it shrinks away and pops up again instead
+    const hops = still || innerWidth < 900;
+    const spot = hops && place.from !== place.to ? readStops(stops)[place.travel < 0.5 ? place.from : place.to].box : place;
+    const pop = hops ? Math.max(0, 1 - flying * 1.4) : 1 + flying * 0.12;
+
+    const jump = Math.min(1, (time - jumpAt) / 0.7);
+    const hop = still ? 0 : Math.sin(jump * Math.PI);
+    const napping = time - napAt < NAP_SECONDS;
+    const breathe = still ? 0 : Math.sin(time * 2.2);
+    const unit = (spot.size / PET_CUBES) * pop * (level === 0 ? 0.94 : 0.94 + (level ?? 0) * 0.02);
+
+    holder.visible = unit > 0.01 && spot.y > -spot.size && spot.y < innerHeight + spot.size;
+    if (holder.visible) {
+      const follow = 1 - Math.exp(-delta * 6);
+      look.x += ((still ? 0 : pointer.x) - look.x) * follow;
+      look.y += ((still ? 0 : pointer.y) - look.y) * follow;
+      const yaw = YAW[place.from] + (YAW[place.to] - YAW[place.from]) * place.travel;
+
+      holder.position.set(spot.x, -spot.y + hop * unit * 4 + breathe * unit * 0.15, 0);
+      holder.scale.set(unit * (1 - hop * 0.05), unit * (1 + hop * 0.08 + breathe * 0.008), unit);
+      holder.rotation.set(0.16 + look.y * 0.18 + (napping ? 0.18 : 0), yaw + look.x * 0.45 + (still ? 0 : flying * 1.2), still ? 0 : hop * 0.12);
+
+      const blink = !still && time % 4.3 < 0.13;
+      pet.eyes.scale.y = napping || blink ? 0.2 : 1;
+      pet.eyes.position.y = napping || blink ? 1.4 : 0;
+      const flap = still ? 0.12 : 0.12 + (hop + flying) * (0.6 + Math.sin(time * 28) * 0.5);
+      pet.wings[0].rotation.z = flap;
+      pet.wings[1].rotation.z = -flap;
+
+      sun.position.set(spot.x + spot.size * 0.5, -spot.y + spot.size, spot.size);
+      sun.target.position.set(spot.x, -spot.y, 0);
+      const reach = spot.size * 0.8;
+      Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0, far: spot.size * 3 });
+      sun.shadow.camera.updateProjectionMatrix();
+    }
+    renderer.render(scene, camera);
+  };
+
+  onResize();
+  addEventListener("resize", onResize);
+  addEventListener("pointermove", onPointer, { passive: true });
+  frame = requestAnimationFrame((now) => {
+    onReady();
+    draw(now);
+  });
+
+  return {
+    setLevel: (next) => {
+      if (level !== null && next !== level) jumpAt = performance.now() / 1000;
+      level = next;
+      pet.dress(next);
+    },
+    nap: () => {
+      napAt = performance.now() / 1000;
+    },
+    dispose: () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("resize", onResize);
+      removeEventListener("pointermove", onPointer);
+      renderer.dispose();
+    },
+  };
+}
