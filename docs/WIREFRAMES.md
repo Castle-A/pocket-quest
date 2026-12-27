@@ -2,7 +2,9 @@
 
 Dix écrans, à voir en grand et en trois langues sur [questpocket.netlify.app/fr/screens](https://questpocket.netlify.app/fr/screens/). Le code est dans `landing-react/src/app-preview/screens/`, les règles dans [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
-![Les dix écrans de l'app](screens/fr.webp)
+![Les dix écrans sur iPhone et trois écrans d'Apple Watch](screens/fr-iphone.webp)
+
+![Les dix écrans sur Android et trois écrans de montre Wear OS](screens/fr-android.webp)
 
 ## Parcours
 
@@ -27,6 +29,20 @@ Cinq onglets : Journée, Focus, Guilde, Semaine, Coach. Le poussin s'ouvre en le
 | Poussin | Il en est où ? | Changer de tenue | Tenue verrouillée : niveau nécessaire affiché |
 | Réglages | Quel temps d'écran je vise ? | Déplacer l'objectif | Effacer demande une confirmation |
 | Plus | Qu'est-ce que ça ajoute ? | Être prévenu du lancement | Aucun prix affiché avant le lancement. Ensuite : prix, durée et version gratuite visibles sans défiler |
+
+## iPhone, Android et montres
+
+Un sélecteur sur le site montre les écrans dans l'un ou l'autre système. Le visiteur voit d'abord celui de son téléphone.
+
+| Élément | iPhone | Android |
+| :-- | :-- | :-- |
+| Appareil photo | Îlot central | Poinçon |
+| Onglet actif | Couleur seule | Couleur et pastille |
+| Interrupteurs | Pleins | Contour et petit point |
+| Données de santé | Apple Health | Health Connect |
+| Montre | Apple Watch, écran rectangulaire | Wear OS, écran rond |
+
+La montre a trois écrans : le poussin et ses XP, une idée de sortie, le focus en cours. Tout tient dans un cercle, pour servir aux deux formes.
 
 ## Restent à dessiner
 

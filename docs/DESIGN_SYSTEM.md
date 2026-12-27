@@ -47,6 +47,8 @@ Tailles sur un écran de 393 points de large : 11,5 (onglets), 13,5, 15,5, 17,5 
 | Composant | Fichier | Règle |
 | :-- | :-- | :-- |
 | Téléphone | `phone.tsx` | Mise en page sur 393 points, agrandie ou réduite d'un bloc |
+| Montre | `watch.tsx` | Mise en page sur 200 points, tout le contenu dans un cercle |
+| Système | `src/platform/` | iPhone ou Android, choisi par `data-platform` en CSS |
 | Jauge en blocs | `blocks.tsx` | Plein : XP à donner. Pâle : déjà mangées. Gris : reste à gagner |
 | Icônes | `icons.tsx` | Dessinées sur une grille de 11 × 11 pixels |
 | Poussin | `pet-picture.tsx` | Six poses : œuf, poussin, bandeau, couronne, endormi, content |

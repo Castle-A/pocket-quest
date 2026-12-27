@@ -33,7 +33,7 @@
   font-size: var(--text-base);
   line-height: 1.3;
 }
-.phone-island {
+.phone-camera {
   position: absolute;
   top: calc(var(--spacing) * 2.75);
   left: 50%;
@@ -42,6 +42,173 @@
   translate: -50%;
   border-radius: 999px;
   background: var(--color-ink);
+}
+.phone-battery {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 3);
+  margin-left: calc(var(--spacing) * 1.5);
+  padding: 1px;
+  border: calc(var(--spacing) * 0.5) solid currentColor;
+}
+.phone-battery > span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: currentColor;
+}
+.phone-toggle {
+  display: flex;
+  width: calc(var(--spacing) * 13);
+  height: calc(var(--spacing) * 7.5);
+  padding: calc(var(--spacing) * 0.75);
+  border-radius: 999px;
+  background: rgb(20 19 15 / 0.25);
+}
+.phone-toggle > span {
+  aspect-ratio: 1;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-cream);
+}
+.phone-toggle-on {
+  justify-content: end;
+  background: var(--color-cobalt);
+}
+.on-android {
+  display: none;
+}
+
+/* Android: taller screen, punch-hole camera, Material navigation bar and switches */
+[data-platform="android"] {
+  .phone {
+    aspect-ratio: 393 / 873;
+    border-radius: 10.5% / 4.7%;
+  }
+  .phone::after {
+    content: "";
+    position: absolute;
+    top: 21%;
+    left: calc(100% + 0.16rem);
+    width: 0.9cqw;
+    height: 15%;
+    border-radius: 0 0.3rem 0.3rem 0;
+    background: #3a3833;
+  }
+  .phone-screen {
+    inset: 2.2cqw;
+    border-radius: 8.4cqw;
+  }
+  .phone-camera {
+    top: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+  }
+  .phone-battery {
+    display: flex;
+    align-items: end;
+    width: calc(var(--spacing) * 2.75);
+    height: calc(var(--spacing) * 4.25);
+  }
+  .phone-battery > span {
+    width: 100%;
+    height: 70%;
+  }
+  .phone-home {
+    width: calc(var(--spacing) * 27);
+  }
+  .tab-icon {
+    padding: calc(var(--spacing) * 0.75) calc(var(--spacing) * 4);
+    border-radius: 999px;
+  }
+  .tab-active {
+    background: rgb(36 71 249 / 0.16);
+  }
+  .phone-toggle {
+    align-items: center;
+    padding-inline: calc(var(--spacing) * 1.4);
+    border: calc(var(--spacing) * 0.5) solid rgb(20 19 15 / 0.55);
+    background: none;
+  }
+  .phone-toggle > span {
+    height: 74%;
+    background: rgb(20 19 15 / 0.55);
+  }
+  .phone-toggle-on {
+    padding-inline: calc(var(--spacing) * 0.4);
+    border-color: var(--color-cobalt);
+    background: var(--color-cobalt);
+  }
+  .phone-toggle-on > span {
+    height: 100%;
+    background: var(--color-cream);
+  }
+  .on-ios {
+    display: none;
+  }
+  .on-android {
+    display: inline;
+  }
+}
+
+/* watches: same method, one unit is 4 points of a 200 point wide screen */
+.watch-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+.watch {
+  container-type: inline-size;
+  position: relative;
+  width: 13rem;
+  padding-block: 4.5rem;
+  /* strap */
+  background: linear-gradient(90deg, transparent 17%, var(--color-cobalt) 0 83%, transparent 0);
+}
+.watch-case {
+  position: relative;
+  aspect-ratio: 1 / 1.17;
+  border-radius: 24%/20.5%;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 0.16rem #3a3833;
+}
+/* crown */
+.watch-case::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  left: calc(100% + 0.16rem);
+  width: 3.5%;
+  height: 17%;
+  border-radius: 0 0.3rem 0.3rem 0;
+  background: #3a3833;
+}
+.watch-screen {
+  --spacing: 1.86cqw;
+  --text-sm: 6cqw;
+  --text-base: 7.2cqw;
+  --text-lg: 9cqw;
+  --text-3xl: 15cqw;
+  --text-5xl: 21cqw;
+  position: absolute;
+  inset: 4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 20cqw;
+  color: var(--color-cream);
+  text-align: center;
+}
+[data-platform="android"] .watch-case,
+[data-platform="android"] .watch-screen {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+[data-platform="android"] .watch-case::after {
+  top: 44%;
+  height: 12%;
 }
 .phone-home {
   position: absolute;
@@ -145,6 +312,17 @@
   .showcase-pair > :last-child {
     display: block;
     margin-top: 6rem;
+  }
+}
+.showcase-watches {
+  padding-bottom: 2rem;
+}
+@media (width >= 48rem) {
+  .showcase-watches {
+    padding-bottom: 0;
+  }
+  .showcase-watches .watch {
+    margin-bottom: -2.5rem;
   }
 }
 @media (width >= 64rem) {

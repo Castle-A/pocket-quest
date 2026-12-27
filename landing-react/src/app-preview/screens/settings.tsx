@@ -1,18 +1,29 @@
+import type { ReactNode } from "react";
 import type { AppText } from "@/content/app";
 import { Blocks } from "../blocks";
 import { Phone } from "../phone";
 
-function Row({ name, value, on }: { name: string; value?: string; on?: boolean }) {
+function Row({ name, value, on }: { name: string; value?: ReactNode; on?: boolean }) {
   return (
     <li className="flex min-h-14 items-center justify-between border-b border-ink/12 text-lg last:border-0">
       <span className="font-semibold">{name}</span>
       {value && <span className="text-ink/70">{value}</span>}
       {on !== undefined && (
-        <span className={`flex h-7.5 w-13 rounded-full p-0.75 ${on ? "justify-end bg-cobalt" : "bg-ink/25"}`}>
-          <span className="aspect-square h-full rounded-full bg-cream" />
+        <span className={`phone-toggle ${on ? "phone-toggle-on" : ""}`}>
+          <span />
         </span>
       )}
     </li>
+  );
+}
+
+/** Where steps and sleep come from on each kind of phone. */
+function HealthSource() {
+  return (
+    <>
+      <span className="on-ios">Apple Health</span>
+      <span className="on-android">Health Connect</span>
+    </>
   );
 }
 
@@ -30,7 +41,7 @@ export function SettingsScreen({ t, label }: { t: AppText["settings"]; label: st
           <Blocks count={18} filled={9} on="bg-sun" off="bg-cream/25" className="h-6" />
         </div>
         <ul className={group}>
-          <Row name={t.health} value={t.healthValue} />
+          <Row name={t.health} value={<HealthSource />} />
           <Row name={t.apps} value={t.appsValue} />
         </ul>
         <ul className={group}>

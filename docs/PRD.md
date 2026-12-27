@@ -94,7 +94,7 @@ Possibilité de scinder en 2 apps :
 **Philosophie v2** : Bienveillant mais engageant, inspiré Headspace (pas de punishment) + Duolingo (streaks addictifs) + Forest (récompenses tangibles) + Samsung Health (objectifs flexibles)
 
 ### 3.2 Smart Watch Integration
-- **Apple Watch** : Accès aux données HealthKit (pas d'app watchOS dédicacée en v1, on lit juste les données)
+- **Apple Watch** : Accès aux données HealthKit (en V1, on lit seulement les données ; trois écrans de montre sont dessinés pour la suite)
 - **Wear OS** : Google Fit API
 - **Aucune obligation** : L'app fonctionne sans montre = input manuel
 

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { AppScreen, type ScreenName } from "@/app-preview/app-screen";
+import { Watch, WATCH_SCREENS } from "@/app-preview/watch";
+import { PlatformSwitch } from "@/platform/platform-switch";
 import { PetPicture, type Pose } from "@/app-preview/pet-picture";
 import { content, screensPathOf, type Content, type Lang } from "@/content";
 import { appText } from "@/content/app";
@@ -30,7 +32,10 @@ export function Showcase({ lang, t }: { lang: Lang; t: Content["showcase"] }) {
         <h2 className="section-title">{t.title}</h2>
         <p className="max-w-sm text-lg text-pretty md:text-xl">{t.text}</p>
       </div>
-      <ul className="mt-10 grid gap-3 md:mt-14 lg:grid-cols-12 md:gap-5">
+      <div className="mt-8 px-2 md:mt-10 md:px-0">
+        <PlatformSwitch label={t.platform} />
+      </div>
+      <ul className="mt-6 grid gap-3 md:mt-8 lg:grid-cols-12 md:gap-5">
         <Panel t={t.panels.swap} className="bg-sun lg:col-span-7">
           <div className="showcase-pair">
             {screen("swap")}
@@ -56,6 +61,13 @@ export function Showcase({ lang, t }: { lang: Lang; t: Content["showcase"] }) {
             ))}
           </div>
           <div className="showcase-phone lg:row-span-2">{screen("wardrobe")}</div>
+        </Panel>
+        <Panel t={t.panels.watch} className="showcase-watches bg-sky lg:col-span-12">
+          <div className="watch-row">
+            {WATCH_SCREENS.map((name) => (
+              <Watch key={name} screen={name} t={appText[lang]} label={board.watch[name]} />
+            ))}
+          </div>
         </Panel>
       </ul>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-2 md:px-0">

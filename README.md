@@ -4,7 +4,9 @@
 
 **[Live site](https://questpocket.netlify.app)**, **[Case study](https://www.castle-a.com/en/projects/questpocket)**
 
-![Ten screens of the app: welcome, today, instead of an app, focus, guild, week, coach, chick, settings and plus](docs/screens/en.webp)
+![Ten screens of the app on iPhone, and three on Apple Watch](docs/screens/en-iphone.webp)
+
+![The same screens on an Android phone and a Wear OS watch](docs/screens/en-android.webp)
 
 **[See the ten screens in full size](https://questpocket.netlify.app/screens/)**
 
@@ -13,6 +15,7 @@
 Visitors play one day of the app inside a phone on the page: tick what you did off screen, earn XP, feed the chick. Made of 3D cubes, it hatches, eats and grows as they play.
 
 - **The screens are code, not pictures:** each one is a React component laid out on a 393 point grid, sharp at any size and translated with the rest of the site.
+- **iPhone or Android:** one switch turns every phone and watch into the other system, and visitors start with their own.
 - **Voxel pet in code:** the chick is described as cubes in TypeScript and drawn with Three.js, one draw call per body part. No 3D file to download.
 - **Light first:** still pictures of the chick come with the page. Three.js loads at the first gesture and draws on a small canvas that follows the chick.
 - **Sand that really falls:** a pixel hourglass, simulated grain by grain on a 31 by 53 grid, shows how long the visitor has been on the page.
@@ -38,7 +41,8 @@ npm run build      # static site in out/
 | Folder in `landing-react/src` | What it holds |
 | :-- | :-- |
 | `day/` | Rules of the demo: XP, daily goal, meals and growth of the pet |
-| `app-preview/` | The phone, its icons and the ten screens of the app |
+| `app-preview/` | The phone and the watch, their icons and screens of the app |
+| `platform/` | iPhone or Android: detection and switch |
 | `hourglass/` | The hourglass: falling sand, drawing, visit clock |
 | `pet/` | The chick: cubes, 3D model, path along the page, drawing loop |
 | `content/` | All texts, one file per language |

@@ -134,7 +134,7 @@
 | user_id | UUID | FK → users.id, ON DELETE CASCADE | Propriétaire |
 | date | DATE | NOT NULL | Date du journal |
 | total_xp | INTEGER | DEFAULT 0 | Total XP gagnés |
-| xp_used | INTEGER | DEFAULT 0 | XP dépensés (temps social) |
+| xp_used | INTEGER | DEFAULT 0 | XP données au poussin |
 | xp_remaining | INTEGER | DEFAULT 0 | XP restants |
 | goal_met | BOOLEAN | DEFAULT FALSE | Objectif du jour atteint |
 | created_at | TIMESTAMPTZ | DEFAULT NOW() | |
@@ -182,7 +182,7 @@
 | actual_duration_min | INTEGER | NULLABLE | Durée réelle |
 | completed | BOOLEAN | DEFAULT false | Session terminée avec succès |
 | xp_earned | INTEGER | DEFAULT 0 | XP gagnés |
-| xp_used | INTEGER | DEFAULT 0 | XP dépensés pendant la session |
+| xp_used | INTEGER | DEFAULT 0 | XP données pendant la session |
 | created_at | TIMESTAMPTZ | DEFAULT NOW() | |
 
 ### 2.8 social_connections
@@ -300,7 +300,7 @@ model Avatar {
 model ActivityType {
   id         Int     @id @default(autoincrement())
   name       String  @db.VarChar(50)
-  qpPerUnit  Float   @map("xp_per_unit")
+  xpPerUnit  Float   @map("xp_per_unit")
   unit       String  @db.VarChar(20)
   maxDaily   Int?    @map("max_daily")
   icon       String? @db.VarChar(50)
@@ -314,9 +314,9 @@ model DailyLog {
   id           String          @id @default(uuid()) @db.Uuid
   userId       String          @map("user_id") @db.Uuid
   date         DateTime        @db.Date
-  totalQp      Int             @default(0) @map("total_xp")
-  qpUsed       Int             @default(0) @map("xp_used")
-  qpRemaining  Int             @default(0) @map("xp_remaining")
+  totalXp      Int             @default(0) @map("total_xp")
+  xpUsed       Int             @default(0) @map("xp_used")
+  xpRemaining  Int             @default(0) @map("xp_remaining")
   goalMet      Boolean         @default(false) @map("goal_met")
   createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz()
@@ -333,7 +333,7 @@ model ActivityEntry {
   dailyLogId      String     @map("daily_log_id") @db.Uuid
   activityTypeId  Int        @map("activity_type_id")
   quantity        Float
-  qpEarned        Int        @map("xp_earned")
+  xpEarned        Int        @map("xp_earned")
   source          String     @default("manual") @db.VarChar(20)
   notes           String?    @db.Text
   recordedAt     DateTime   @default(now()) @map("recorded_at") @db.Timestamptz()
@@ -368,8 +368,8 @@ model FocusSession {
   plannedDurationMin Int      @map("planned_duration_min")
   actualDurationMin Int?      @map("actual_duration_min")
   completed         Boolean   @default(false)
-  qpEarned          Int       @default(0) @map("xp_earned")
-  qpUsed            Int       @default(0) @map("xp_used")
+  xpEarned          Int       @default(0) @map("xp_earned")
+  xpUsed            Int       @default(0) @map("xp_used")
   createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz()
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -429,9 +429,9 @@ Pour chaque activité:
   XP_base = xp_per_unit × quantity
   Si max_daily existe: XP_actual = min(XP_base, max_daily - XP_already_earned_today)
   
-Plafond journalier total: 960 XP (16h de temps social)
-Si total_xp_today + XP_actual > 960:
-  XP_actual = 960 - total_xp_today
+Plafond journalier total: 500 XP (gratuit), 800 XP (Plus)
+Si total_xp_today + XP_actual > plafond:
+  XP_actual = plafond - total_xp_today
 
 Bonus Streak:
   Streak ≥ 7j: XP_actual × 1.5 (×2 serait trop généreux)

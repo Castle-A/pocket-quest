@@ -39,9 +39,11 @@ export const de: Content = {
     full: "Es ist satt. Noch eine Aktivität, oder bis morgen.",
   },
   showcase: {
+    platform: "Vorschau auf iPhone oder Android",
     title: "Ein Blick in die App",
     text: "Jeder Screen ist dafür gemacht, geöffnet, benutzt und wieder geschlossen zu werden.",
     panels: {
+      watch: { title: "Und am Handgelenk", text: "Dein Küken kommt mit nach draußen, das Handy bleibt in der Tasche. Auf der Apple Watch und mit Wear OS." },
       swap: { title: "Erst eine andere Idee, dann scrollen", text: "Du öffnest eine App aus Gewohnheit? QuestPocket schlägt zuerst ein Buch, einen Spaziergang oder eine Pause vor. Öffnen kannst du sie trotzdem." },
       focus: { title: "Dein Küken schläft, du bist bei der Sache", text: "Aktivität wählen, Uhr starten, Handy weglegen. Die Apps, die dich ablenken, warten draußen." },
       guild: { title: "Mit Freunden raus", text: "Wochenziele, die ihr zusammen erreicht. Keine öffentliche Rangliste, und niemand sieht deine Bildschirmzeit." },
@@ -53,6 +55,7 @@ export const de: Content = {
     note: "Design der App in Entwicklung. Beispieldaten.",
   },
   board: {
+    watch: { care: "Dein Küken und seine XP", nudge: "Eine Idee für draußen im richtigen Moment", focus: "Eine laufende Fokuszeit" },
     title: "Zehn Screens, ein Küken",
     text: "Das ganze Design der App, in Code gezeichnet, mit denselben Würfeln, Farben und Schriften wie diese Website.",
     back: "Zurück zur Website",
