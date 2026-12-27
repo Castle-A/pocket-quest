@@ -10,7 +10,7 @@ type Props = {
   children: ReactNode;
 };
 
-/** A phone whose content is laid out on a 393 point wide screen, whatever its size on the page. iPhone or Android: `data-platform` on the page decides (see app-preview.css). */
+/** The real frame of a phone over content laid out on a 393 point wide screen, whatever its size on the page. iPhone or Android: `data-platform` on the page decides (see app-preview.css). */
 export function Phone({ label, tone = "dark", screen, className = "", children }: Props) {
   return (
     <div className={`phone ${className}`} role={label ? "img" : undefined} aria-label={label}>
@@ -27,7 +27,6 @@ function StatusBar({ tone }: { tone: "dark" | "light" }) {
   return (
     <div aria-hidden="true" className={`relative z-10 flex h-14 shrink-0 items-center justify-between px-9 pt-2 text-base font-bold ${tone === "dark" ? "text-ink" : "text-cream"}`}>
       <span>9:41</span>
-      <span className="phone-camera" />
       <span className="flex items-end gap-0.5">
         {[1.5, 2.25, 3, 3.75].map((height) => (
           <span key={height} className="w-1 bg-current" style={{ height: `calc(var(--spacing) * ${height})` }} />

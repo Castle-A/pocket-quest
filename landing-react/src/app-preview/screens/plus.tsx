@@ -9,7 +9,7 @@ export function PlusScreen({ t, label }: { t: AppText["plus"]; label: string }) 
   return (
     <Phone label={label} tone="light" screen="bg-ink text-cream">
       <div className="flex flex-1 flex-col px-6 pb-10 text-cream">
-        <PetPicture pose="cheer" className="mx-auto -mt-6 -mb-6 size-56 max-w-none" />
+        <PetPicture pose="cheer" className="mx-auto -mt-7 -mb-6 size-50 max-w-none" />
         <p className="text-5xl leading-[.95] font-extrabold tracking-[-.045em] text-balance">{t.title}</p>
         <ul className="mt-5 grid gap-2.5 text-lg leading-snug">
           {t.points.map((point) => (

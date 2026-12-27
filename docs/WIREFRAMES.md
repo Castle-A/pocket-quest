@@ -36,6 +36,7 @@ Un sélecteur sur le site montre les écrans dans l'un ou l'autre système. Le v
 
 | Élément | iPhone | Android |
 | :-- | :-- | :-- |
+| Appareil montré | iPhone 17 | Pixel 10 |
 | Appareil photo | Îlot central | Poinçon |
 | Onglet actif | Couleur seule | Couleur et pastille |
 | Interrupteurs | Pleins | Contour et petit point |
