@@ -47,4 +47,6 @@ La montre a trois écrans : le poussin et ses XP, une idée de sortie, le focus 
 
 ## Restent à dessiner
 
-Connexion, ajout manuel d'une activité, fin de session focus, notifications, chat de guilde (V3).
+Connexion, ajout manuel d'une activité, fin de session focus, notifications.
+
+Sur iPhone, « À la place d'une appli » et « Semaine » devront s'adapter à ce qu'Apple autorise, voir [ARCHITECTURE](ARCHITECTURE.md#ce-que-les-systèmes-permettent).

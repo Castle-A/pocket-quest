@@ -18,4 +18,4 @@ Tout texte affiché existe en trois langues : anglais, français et allemand.
 
 ## App mobile (prévu)
 
-Les textes seront regroupés dans `lib/i18n/{fr,en,de}.json`, avec la langue du téléphone par défaut et un choix manuel dans les réglages.
+Les textes seront regroupés dans `lib/l10n/`, un fichier par langue, avec la langue du téléphone par défaut et un choix manuel dans les réglages.

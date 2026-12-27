@@ -1,383 +1,99 @@
-# Architecture recommandée
+# Architecture prévue
 
-> **Date** : 2026-02-06  
-> **Auteur** : Castle-A  
-> **Décision** : **Flutter + NestJS + PostgreSQL + Firebase**
+> **Version** 2.0, décembre 2026. Seul le site de lancement existe. Tout ce qui suit décrit l'app à construire.
 
----
+## Choix
 
-## 1. Décision Principale : Flutter
+| Partie | Choix | Raison |
+| :-- | :-- | :-- |
+| App | Flutter, état avec Riverpod | Un seul code pour iPhone et Android, et des écrans entièrement dessinés sur mesure |
+| Temps d'écran | Swift sur iOS, Kotlin sur Android | Ces fonctions du système n'existent pas en Flutter seul |
+| Données locales | SQLite | Tout marche hors ligne, et une seule base du MVP à la V1 |
+| Serveur (V1) | NestJS, PostgreSQL, Prisma | TypeScript comme le site, relations claires entre amis et défis |
+| Connexion (V1) | Firebase Auth | Apple, Google et e-mail sans stocker de mot de passe |
+| Notifications (V1) | Firebase Cloud Messaging | Une seule voie pour les deux systèmes |
+| Montres (V2) | SwiftUI et Compose for Wear OS | Flutter ne fait pas d'app Apple Watch |
 
-### Comparaison Finale
+Le MVP n'a pas de serveur. Redis, WebSocket et files d'attente ne sont pas prévus : rien dans l'app n'en a besoin aujourd'hui.
 
-| Critère | React Native | Flutter | Natif Swift/Kotlin |
-|---|---|---|---|
-| Cross-platform | Oui | Oui | Non : 2 codebases |
-| Rendu sur mesure | Moyen : Bridge overhead | Oui : Skia engine | Oui : Native |
-| Hot Reload | Oui | Oui (supérieur) | Non |
-| HealthKit / Google Fit | Moyen | Oui : Plugins stables | Oui : Native |
-| ScreenTime API iOS | Moyen : Community | Oui : Dédié | Oui : Native |
-| Community/Ecosystem | Oui : Grand | Oui : Très grand | N/A |
-| Maintenance 2026+ | Moyen : Meta reduce | Oui : Google invested | Oui : But 2x coût |
-| Time to Market | 4-6 semaines | **3-5 semaines** | 10-14 semaines |
-
-**Verdict** : Flutter est le choix optimal.
-
----
-
-## 2. Architecture High-Level
+## Vue d'ensemble
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│                        CLIENTS                               │
-│                                                              │
-│   ┌─────────────┐  ┌─────────────┐  ┌────────────────────┐ │
-│   │ iOS App     │  │ Android App │  │ Wear OS / watchOS  │ │
-│   │ Flutter     │  │ Flutter     │  │ Companion (Phase V2)│ │
-│   └──────┬──────┘  └──────┬──────┘  └────────┬───────────┘ │
-│          │                │                    │             │
-└──────────┼────────────────┼────────────────────┼─────────────┘
-           │                │                    │
-           ▼                ▼                    ▼
-┌──────────────────────────────────────────────────────────────┐
-│                      API GATEWAY                              │
-│                  NestJS + TypeScript                          │
-│                  Rate Limiting / Auth                         │
-│                                                              │
-│  ┌──────────┐ ┌──────────────┐ ┌─────────────────────────┐ │
-│  │REST API  │ │ WebSocket    │ │ FCM / APNs Push         │ │
-│  │CRUD,     │ │ Real-time    │ │ Notification Service    │ │
-│  │Auth      │ │ Streaks,     │ │                         │ │
-│  │          │ │ Leaderboards │ │                         │ │
-│  └──────────┘ └──────────────┘ └─────────────────────────┘ │
-└──────────────────────────┬───────────────────────────────────┘
-                           │
-           ┌───────────────┼───────────────┐
-           ▼               ▼               ▼
-┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐
-│ PostgreSQL   │  │ Redis        │  │ Firebase             │
-│ Données      │  │ Sessions     │  │ Auth + FCM + Storage │
-│ principales  │  │ Cache        │  │                      │
-│              │  │ Leaderboards │  │                      │
-└──────────────┘  └──────────────┘  └──────────────────────┘
-                           │
-                           ▼
-              ┌──────────────────────────┐
-              │  OpenAI API              │
-              │  GPT-4o-mini             │
-              │  (AI Coach feature)      │
-              └──────────────────────────┘
+Téléphone                                          Serveur (à partir de la V1)
+
+Écrans Flutter
+     |
+Règles (XP, série, poussin)  <->  SQLite  <-- HTTPS -->  NestJS  <->  PostgreSQL
+     |
+Ponts natifs                                             Firebase : connexion, notifications
+  - temps d'écran
+  - santé (pas, sommeil)
 ```
 
----
+Les règles sont écrites sans dépendre de Flutter, comme `care.ts` sur le site : elles se testent seules.
 
-## 3. Flutter Architecture (Clean Architecture)
+## Ce que les systèmes permettent
 
-### 3.1 State Management : Riverpod
+C'est le premier risque du projet. Il se vérifie avec un [prototype](ROADMAP.md#1-prototype-technique) avant le MVP.
 
-Riverpod est recommandé car :
-- Compile-safe (pas de runtime errors)
-- Testing facile (override providers)
-- AutoDispose pour la mémoire
-- Bonne DX avec code generation
+| Besoin | iOS | Android |
+| :-- | :-- | :-- |
+| Choisir les applis limitées | Sélecteur d'Apple. L'app reçoit des jetons, pas les noms | Liste des applis installées, usage à justifier auprès de Google |
+| Proposer autre chose à l'ouverture | Écran « shield » d'Apple : titre, texte et deux boutons, sans mise en page libre | Écran de l'app affiché par-dessus, avec accord de l'utilisateur |
+| Lire le temps passé | Affichable seulement dans une extension isolée. L'app ne peut pas récupérer les chiffres | Lisible avec l'accès aux données d'utilisation |
+| Pas et sommeil | HealthKit | Health Connect. [Google Fit s'arrête fin 2026](https://developer.android.com/health-and-fitness/health-connect/migration/fit) |
 
-### 3.2 Folder Structure
+Conséquences pour les écrans dessinés :
+
+- **À la place d'une appli** : sur iPhone, les trois idées tiendront en une seule dans l'écran d'Apple. L'écran complet peut suivre par une notification.
+- **Semaine** : sur iPhone, le temps à scroller devra être dessiné dans l'extension, à côté du temps loin de l'écran.
+- **Coach** : sur iPhone, il ne connaîtra pas le temps de scroll. Il s'appuiera sur les activités et sur les fois où une appli limitée a été ouverte ou laissée fermée.
+- **Distribution** : Apple doit accorder l'autorisation Family Controls à l'app et à chaque extension.
+
+L'isolement du temps d'écran est confirmé par Apple sur [son forum](https://developer.apple.com/forums/thread/818174). Les autres points sont à vérifier sur la version d'iOS du moment.
+
+## Dossiers de l'app
 
 ```
 lib/
-├── main.dart                          # Entry point, Firebase init
-├── app/
-│   ├── app.dart                       # MaterialApp, themes, routes
-│   ├── routes/
-│   │   ├── app_router.dart            # GoRouter config
-│   │   └── route_names.dart
-│   └── themes/
-│       ├── app_theme.dart             # ThemeData definitions
-│       ├── dark_theme.dart
-│       ├── beige_theme.dart
-│       └── bunt_theme.dart
-├── core/
-│   ├── constants/
-│   │   ├── api_constants.dart
-│   │   ├── app_constants.dart
-│   │   └── storage_keys.dart
-│   ├── errors/
-│   │   ├── exceptions.dart
-│   │   └── failures.dart
-│   ├── network/
-│   │   ├── api_client.dart            # Dio instance
-│   │   ├── api_interceptor.dart       # Auth token injection
-│   │   └── connectivity_service.dart
-│   ├── utils/
-│   │   ├── date_utils.dart
-│   │   ├── xp_calculator.dart
-│   │   └── validators.dart
-│   └── services/
-│       ├── health_service.dart        # HealthKit / Google Fit
-│       ├── notification_service.dart  # FCM + Local
-│       ├── bluetooth_service.dart     # BLE for Lockscreen Social
-│       ├── screen_time_service.dart   # ScreenTime API
-│       └── storage_service.dart       # Hive / SharedPreferences
-├── features/
-│   ├── auth/
-│   │   ├── data/
-│   │   │   ├── models/user_model.dart
-│   │   │   ├── datasources/auth_remote_datasource.dart
-│   │   │   └── repositories/auth_repository_impl.dart
-│   │   ├── domain/
-│   │   │   ├── entities/user.dart
-│   │   │   ├── repositories/auth_repository.dart
-│   │   │   └── usecases/sign_in.dart
-│   │   └── presentation/
-│   │       ├── providers/auth_provider.dart
-│   │       ├── screens/onboarding_screen.dart
-│   │       └── screens/login_screen.dart
-│   ├── home/
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   │       ├── providers/home_provider.dart
-│   │       └── screens/home_screen.dart
-│   ├── quest/
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   │       ├── providers/quest_provider.dart
-│   │       └── screens/
-│   │           ├── add_quest_screen.dart
-│   │           └── quest_detail_screen.dart
-│   ├── avatar/
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   │       ├── widgets/avatar_widget.dart
-│   │       └── widgets/level_progress_bar.dart
-│   ├── streak/
-│   │   └── presentation/
-│   │       ├── widgets/streak_counter.dart
-│   │       └── widgets/streak_calendar.dart
-│   ├── focus_mode/
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   │       ├── providers/focus_provider.dart
-│   │       └── screens/focus_screen.dart
-│   ├── community/
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   │       ├── providers/guild_provider.dart
-│   │       └── screens/guild_screen.dart
-│   ├── ai_coach/
-│   │   ├── data/
-│   │   ├── domain/
-│   │   └── presentation/
-│   │       ├── providers/coach_provider.dart
-│   │       └── screens/coach_chat_screen.dart
-│   └── settings/
-│       └── presentation/
-│           └── screens/settings_screen.dart
-├── shared/
-│   ├── widgets/
-│   │   ├── xp_display.dart
-│   │   ├── activity_card.dart
-│   │   ├── streak_badge.dart
-│   │   ├── confirmation_dialog.dart
-│   │   └── level_badge.dart
-│   ├── models/
-│   │   └── activity_model.dart
-│   └── extensions/
-│       ├── date_extension.dart
-│       └── xp_extension.dart
-└── l10n/
-    ├── app_de.arb
-    ├── app_en.arb
-    └── app_fr.arb
+  rules/        XP, série, niveaux, poussin : Dart pur, sans écran
+  data/         SQLite, synchronisation
+  platform/     ponts vers Swift et Kotlin
+  features/     un dossier par écran : today, swap, focus, guild, week, coach, chick, settings, plus
+  ui/           couleurs, jauges en blocs, icônes, poussin
+  l10n/         fr, en, de
+ios/            extensions Swift pour le temps d'écran
+android/        service Kotlin pour le temps d'écran
 ```
 
----
+## Serveur (V1)
 
-## 4. Backend Architecture (NestJS)
+| Module | Rôle |
+| :-- | :-- |
+| `auth` | Vérifie le jeton Firebase |
+| `sync` | Reçoit et renvoie les journées |
+| `guild` | Amis, objectif commun |
+| `push` | Notifications |
+| `account` | Export et effacement complet |
 
-### 4.1 Module Structure
+Le téléphone fait foi : le serveur garde une copie. Hors ligne, rien n'est bloqué.
 
-```
-src/
-├── main.ts
-├── app.module.ts
-├── config/
-│   ├── database.config.ts
-│   ├── redis.config.ts
-│   └── firebase.config.ts
-├── modules/
-│   ├── auth/
-│   │   ├── auth.module.ts
-│   │   ├── auth.controller.ts
-│   │   ├── auth.service.ts
-│   │   ├── strategies/
-│   │   │   ├── jwt.strategy.ts
-│   │   │   └── firebase.strategy.ts
-│   │   └── guards/
-│   │       └── jwt-auth.guard.ts
-│   ├── users/
-│   │   ├── users.module.ts
-│   │   ├── users.controller.ts
-│   │   ├── users.service.ts
-│   │   └── dto/
-│   │       └── update-user.dto.ts
-│   ├── daily-logs/
-│   │   ├── daily-logs.module.ts
-│   │   ├── daily-logs.controller.ts
-│   │   ├── daily-logs.service.ts
-│   │   └── dto/
-│   │       ├── create-log.dto.ts
-│   │       └── add-activity.dto.ts
-│   ├── activities/
-│   │   ├── activities.module.ts
-│   │   └── activities.service.ts
-│   ├── streaks/
-│   │   ├── streaks.module.ts
-│   │   ├── streaks.controller.ts
-│   │   ├── streaks.service.ts
-│   │   └── streaks.cron.ts          # Weekly reset
-│   ├── focus-sessions/
-│   │   ├── focus-sessions.module.ts
-│   │   └── focus-sessions.service.ts
-│   ├── social/
-│   │   ├── social.module.ts
-│   │   ├── social.controller.ts
-│   │   └── social.service.ts
-│   ├── reminders/
-│   │   ├── reminders.module.ts
-│   │   ├── reminders.cron.ts        # Schedule push notifications
-│   │   └── reminders.service.ts
-│   ├── ai-coach/
-│   │   ├── ai-coach.module.ts
-│   │   ├── ai-coach.controller.ts
-│   │   ├── ai-coach.service.ts      # OpenAI integration
-│   │   └── ai-coach.prompts.ts
-│   └── notifications/
-│       ├── notifications.module.ts
-│       └── notifications.service.ts  # FCM + APNs
-├── common/
-│   ├── decorators/
-│   ├── filters/
-│   │   └── http-exception.filter.ts
-│   ├── interceptors/
-│   └── pipes/
-└── database/
-    ├── migrations/
-    └── seeds/
-        └── activity-types.seed.ts
-```
+## Sécurité et vie privée
 
----
+| Donnée | Où elle va |
+| :-- | :-- |
+| Temps d'écran, applis limitées | Ne quittent jamais le téléphone |
+| Pas et sommeil | Lus sur le téléphone. Le serveur reçoit l'activité cochée, et le total de pas si la personne participe à un objectif commun |
+| Activités, série, poussin | Serveur, si un compte est créé |
+| Ce que voient les amis | Le poussin, la série, la part dans l'objectif commun |
+| Coach (V2) | Un résumé de la semaine, sans nom ni identifiant |
 
-## 5. Infrastructure & DevOps
+- Serveurs dans l'Union européenne, échanges chiffrés, base chiffrée au repos.
+- Effacer son compte efface les données du serveur, sauvegardes comprises, sous 30 jours.
+- Aucun secret dans le dépôt : variables d'environnement du serveur et secrets GitHub.
 
-### 5.1 Recommandation Hébergement
+## Qualité
 
-| Composant | Solution | Coût/mois (début) |
-|---|---|---|
-| Backend | Google Cloud Run (serverless containers) | €0-20 |
-| Database | Supabase PostgreSQL (free tier) puis AWS RDS | €0-30 |
-| Cache | Upstash Redis (serverless) | €0-10 |
-| Auth | Firebase Auth (free tier) | €0 |
-| Storage | Firebase Storage (free tier) | €0 |
-| Push | Firebase Cloud Messaging (free) | €0 |
-| AI | OpenAI API (pay-as-you-go) | €10-50 |
-| Errors | Sentry (free tier) | €0 |
-| Analytics | PostHog Cloud (free tier), hébergement UE | €0 |
-
-**Total infrastructure Y1** : ~€20-100/mois (hors salaires)
-
-### 5.2 CI/CD Pipeline
-
-```yaml
-# .github/workflows/ci.yml (structure)
-name: Pocket Quest CI/CD
-
-on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-      - run: flutter test
-      - run: flutter analyze
-
-  build-ios:
-    needs: test
-    runs-on: macos-latest
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-      - run: flutter build ios --release --no-codesign
-      - uses: apple-actions/build-ipa@v1  # via Fastlane
-      - uses: apple-actions/upload-testflight@v1
-
-  build-android:
-    needs: test
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-      - run: flutter build appbundle --release
-      - uses: r0adkll/upload-google-play@v1
-
-  deploy-backend:
-    needs: test
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t pocket-quest-api .
-      - run: gcloud run deploy pocket-quest-api
-```
-
----
-
-## 6. Security Considerations
-
-| Domaine | Mesure |
-|---|---|
-| Auth | Firebase Auth + JWT, refresh token rotation |
-| API | Rate limiting (100 req/min/user), CORS, Helmet |
-| Data | Encryption at rest (PostgreSQL TDE), TLS in transit |
-| Health Data | Minimal collection, on-device processing when possible, GDPR-compliant storage in EU |
-| AI | No PII sent to OpenAI, pseudonymized user data only |
-| Secrets | GitHub Secrets + Cloud Run environment variables |
-| Compliance | GDPR (EU users), CCPA (California if needed), App Store privacy labels |
-
----
-
-## 7. Résumé de la stack
-
-| Layer | Technology |
-|---|---|
-| Mobile | Flutter 3.x, Dart 3 |
-| State | Riverpod + Code Generation |
-| Routing | GoRouter |
-| Local DB | Hive (MVP) → SQLite (V1+) |
-| Backend | NestJS + TypeScript |
-| Database | PostgreSQL 16 |
-| Cache | Redis 7 |
-| Auth | Firebase Auth |
-| Push | FCM + APNs |
-| AI | OpenAI GPT-4o-mini |
-| Realtime | WebSocket (Socket.io) |
-| Hosting | Google Cloud Run |
-| CI/CD | GitHub Actions + Fastlane |
-| Monitoring | Sentry + Grafana |
-| Analytics | PostHog |
-| Design | Figma |
-| Project Management | GitHub Projects |
-
+- Tests des règles à chaque envoi, comme pour le site aujourd'hui.
+- Tests d'écrans en trois langues et deux tailles de texte.
+- Les parties natives se testent sur de vrais téléphones : les simulateurs ne reproduisent pas bien le temps d'écran.

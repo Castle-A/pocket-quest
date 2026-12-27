@@ -1,208 +1,87 @@
-# Guide d'interview, phase 0
+# Guide d'interview
 
-> **Objectif** : Valider le concept Pocket Quest AVANT de coder le MVP
-> **Durée** : 15-20 minutes par interview
-> **Cible** : 10-15 personnes
-> **Critère de GO** : Au moins 60% des testeurs disent « je téléchargerais ça »
+> **But** : comprendre le problème avant de coder. **Durée** : 20 minutes. **Nombre** : 10 à 15 personnes.
 
----
+## Avant de commencer
 
-## Personas Cibles
+1. **Écouter, pas convaincre.** Si ça ne plaît pas, c'est une information.
+2. **Demander des faits passés.** « La dernière fois que… » vaut mieux que « est-ce que tu ferais… ».
+3. **Noter les mots exacts.**
+4. **Montrer les écrans seulement à la partie 3.**
+5. **Demander l'accord** pour prendre des notes, et celui des parents pour une personne mineure.
+6. **Protéger les réponses.** Pas de nom de famille, et aucune note d'interview dans ce dépôt public.
 
-### Persona 1 : **L'Introverti**
-- 18-30 ans, étudiant ou jeune professionnel
-- Passe 2-4h/jour sur les réseaux (Instagram, TikTok, YouTube)
-- N'aime pas parler de son temps d'écran avec les autres (honteux)
-- Utilise les réseaux pour compenser le manque d'interaction sociale « en vrai »
-- **Motivation cachée** : Vouloir réduire le scroll mais ne sait pas comment
-- **Langue** : Français (ou allemand s'il vit en Allemagne)
+## Qui interroger
 
-### Persona 2 : **L'Asocial**
-- 16-25 ans, lycéen ou étudiant
-- Préfère les écrans aux interactions sociales « en physique »
-- Se sent coupable de son temps passé en ligne mais ne peut pas s'arrêter
-- A essayé Screen Time / Digital Wellbeing mais ça ne marche pas (trop passif)
-- **Motivation cachée** : Vouloir changer mais manque de motivation
-- **Langue** : Français ou allemand
+Les trois profils du [PRD](PRD.md#4-pour-qui), environ quatre personnes par profil.
 
-### Persona 3 : **Le Jeune Adulte**
-- 20-35 ans, actif (travail ou études)
-- Conscient de son addiction aux réseaux mais « ne trouve pas le temps » de changer
-- Réceptif aux solutions de bien-être / self-improvement
-- Prêt à payer 3-8€/mois pour quelque chose qui MARCHE VRAIMENT
-- **Motivation** : Devenir une meilleure version de lui-même
-- **Langue** : Français / Anglais / Allemand
+| Profil | Chercher |
+| :-- | :-- |
+| Lena | 18 à 25 ans, a déjà essayé de réduire son temps d'écran |
+| Marc | 26 à 40 ans, scrolle pendant les pauses, suit déjà ses données |
+| Sophie | 15 à 18 ans, ne veut pas d'une appli qui bloque |
 
----
+Ajouter deux personnes contentes de leur temps d'écran : elles disent à qui l'app ne sert pas.
 
-## Questions d'Interview
+## Introduction (2 min)
 
-### Introduction (2 min)
-> « Je travaille sur une app mobile qui aide les gens à réduire leur temps sur les réseaux sociaux. J'aimerais te poser quelques questions : il n'y a pas de bonne ou mauvaise réponse, je veux juste comprendre ton expérience. Ça prend 15-20 min. Tu es partant(e) ? »
+> « Je prépare une app autour du temps passé sur le téléphone. Il n'y a pas de bonne réponse, je veux comprendre comment ça se passe pour toi. Ça dure vingt minutes. Je peux prendre des notes ? »
 
----
+## 1. Les habitudes (5 min)
 
-### Section 1 : Habitudes Social Media (3 min)
+1. « Raconte-moi la dernière fois où tu as scrollé plus longtemps que prévu. » *Où, quand, juste avant quoi ?*
+2. « On peut regarder ensemble ton temps d'écran d'hier ? » *Noter l'écart avec ce que la personne pensait.*
+3. « Qu'est-ce que tu aurais fait de ce moment, sinon ? »
 
-**Q1.** « Quelles apps de réseaux sociaux tu utilises le plus ? Et combien de temps tu passes dessus par jour, à peu près ? »
+## 2. Ce qui a été essayé (4 min)
 
-*Écouter :* Instagram, TikTok, YouTube, Snapchat, Twitter/X, Reddit
-*Noter :* Temps estimé (h/jour), fréquence de consultation
+4. « Tu as déjà essayé de changer ça ? Comment ? »
+5. « Qu'est-ce qui t'a fait arrêter ? »
 
-**Q2.** « Est-ce que t'as déjà essayé de réduire ton temps sur les réseaux ? Qu'est-ce que t'as fait ? »
+## 3. Le concept (6 min)
 
-*Écouter :* Screen Time iOS, Digital Wellbeing Android, bloquers, suppression d'apps
-*Noter :* Ce qui a marché, ce qui n'a pas marché, pourquoi
+> « Je vais te montrer une idée. Quand tu ouvres une appli que tu veux moins utiliser, elle te propose d'abord autre chose : lire, marcher, respirer. Tu peux toujours l'ouvrir. Ce que tu fais loin de l'écran donne des XP, et les XP font grandir un poussin. »
 
----
+Donner le téléphone, avec la [démo jouable](https://questpocket.netlify.app/fr/) puis les [écrans](https://questpocket.netlify.app/fr/screens/). Se taire et regarder.
 
-### Section 2 : Le Problème (3 min)
+6. « Dis-moi à quoi ça sert, avec tes mots. » *Si la personne répond « gagner du temps d'écran », le message n'est pas clair.*
+7. « À quel moment de ta journée d'hier ça aurait servi ? »
+8. « Qu'est-ce qui t'agacerait au bout d'une semaine ? »
+9. « Tu l'installerais ? Qu'est-ce qui te ferait l'effacer ? »
 
-**Q3.** « Comment tu te sens par rapport à ton temps sur les networks ? »
+## 4. La valeur (2 min)
 
-*Écouter :* Culpabilité, frustration, honte, indifférence, « addict »
-*Noter :* Émotion principale, niveau de conscience du problème
+10. « Tu paies déjà pour une app ? Laquelle, et pourquoi celle-là ? »
+11. « Qu'est-ce qui devrait rester gratuit, à ton avis ? »
 
-**Q4.** « Qu'est-ce qui te pousse à scroller alors que tu sais que tu devrais arrêter ? »
+Ne donner aucun prix : il n'est pas décidé, et un chiffre influence la réponse.
 
-*Écouter :* Ennui, habitude, FOMO, stress, pas d'alternative, « je vais juste 5 min »
-*Noter :* Déclencheurs principaux
+## Fin (1 min)
 
----
+> « Merci. Tu connais quelqu'un qui vit ça autrement que toi ? »
 
-### Section 3 : La Solution Pocket Quest (5 min)
-
-> « Maintenant je vais te montrer un concept d'app. C'est une app qui te permet de **gagner** du temps sur les réseaux sociaux en faisant des activités saines. »
-
-**Montrer les écrans sur téléphone** ([questpocket.netlify.app/fr/screens](https://questpocket.netlify.app/fr/screens/))
-
-**Q5.** « Qu'est-ce que tu en penses ? Est-ce que ça te donne envie de l'essayer ? »
-
-*Écouter :* Réaction spontanée, « c'est cool », « bof », « j'adorerais », scepticisme
-*Noter :* Envie (1-10), premier mot qui vient
-
-**Q6.** « Qu'est-ce qui te plait le plus dans ce concept ? Et qu'est-ce qui te plait le moins ? »
-
-*Écouter :* Système de points, streaks, focus mode, social/guild, premium
-*Noter :* Features préférés, objections
-
-**Q7.** « Est-ce que tu l'installerais sur ton téléphone ? Pourquoi / pourquoi pas ? »
-
-*Écouter :* « Oui si... », « Non parce que... », « Peut-être si... »
-*Noter :* Probabilité d'installation (1-10), conditions
-
----
-
-### Section 4 : Prêt à Payer (3 min)
-
-**Q8.** « Cette app serait gratuite avec des fonctionnalités de base, et une version premium à environ 5-6€/mois pour le coach IA, les statistiques avancées, et les thèmes. Est-ce que tu payerais pour ça ? »
-
-*Écouter :* Oui/Non/Peut-être, quel prix acceptable, qu'est-ce qui vaut le coup
-*Noter :* Willingness to pay (1-10), prix max acceptable
-
----
-
-### Section 5 : Suggestions (2 min)
-
-**Q9.** « Si tu pouvais ajouter UNE SEULE fonctionnalité à cette app, ce serait quoi ? »
-
-*Écouter :* Idées libres, besoins non exprimés
-*Noter :* Feature request principale
-
----
-
-### Conclusion (1 min)
-
-> « Super, merci beaucoup ! Tu m'as vraiment aidé. Si tu connais d'autres personnes qui pourraient être intéressées par ce concept, n'hésite pas à me mettre en contact ! »
-
----
-
-## Grille d'Evaluation
-
-### Score par interviewé
-
-| Critère | Score (1-10) | Notes |
-|---------|:---:|-------|
-| Conscience du problème | ___/10 | Est-il conscient de son addiction ? |
-| Frustration avec solutions existantes | ___/10 | Screen Time ne suffit pas ? |
-| Réaction au concept | ___/10 | « C'est cool » VS « bof » |
-| Envie d'installer | ___/10 | Probabilité d'installation |
-| Prêt à payer | ___/10 | WTP pour le premium |
-| **Score total** | **___/60** | |
-
-### Critères de décision
-
-| Résultat | Décision |
-|:---:|---|
-| ≥ 36/60 (60%) moyenne | **GO** : On code le MVP |
-| 24-35/60 (40-59%) | **PIVOT** : On ajuste le concept |
-| < 24/60 (<40%) | **STOP** : On explore autre chose |
-
----
-
-## Template de Synthèse
+## Fiche à remplir juste après
 
 ```
----
-
-## Interview #[NOM], [DATE]
-
-**Interviewé :** [Prénom, Âge, Situation]
-**Persona :** [Introverti / Asociaux / Jeune Adulte]
-**Langue :** [FR / EN / DE]
-
-### Habitudes
-- Apps : [liste]
-- Temps/jour : [Xh]
-- A déjà essayé de réduire : [Oui/Non, quoi]
-
-### Problème
-- Émotion : [culpabilité / frustration / honte / indifférence]
-- Déclencheurs : [ennui / habitude / FOMO / stress]
-
-### Réaction au concept
-- Premier mot : « [ mot ] »
-- Score réaction : [X/10]
-- Features préférés : [liste]
-- Objections : [liste]
-
-### Commercial
-- Installerait : [Oui/Non/Peut-être]
-- Score installation : [X/10]
-- Prêt à payer : [Oui/Non, €€/mois max]
-
-### Suggestion
-- Feature request : [description]
-
-### Notes additionnelles
-[commentaires libres]
-
-### SCORE TOTAL : [X/60]
+Numéro et date :
+Profil, âge, langue :
+Temps d'écran pensé / réel :
+Moment déclencheur :
+Déjà essayé, et pourquoi arrêté :
+Le concept avec ses mots :
+Moment où ça aurait servi :
+Agacement :
+L'installerait : oui / non / si...
+Phrase à retenir :
 ```
 
----
+## Décider
 
-## Organisation
+| Compter les personnes qui | Continuer si |
+| :-- | :-- |
+| ont vécu le problème cette semaine | 7 sur 10 |
+| expliquent l'idée correctement sans aide | 7 sur 10 |
+| citent un moment précis où elle aurait servi | 6 sur 10 |
+| l'installeraient | 6 sur 10 |
 
-| Tâche | Responsable | Durée |
-|-------|-------------|-------|
-| Recruter 10-15 personnes | Castle-A | 2-3 jours |
-| Faire les interviews | Castle-A | 5-8 jours |
-| Synthétiser les résultats | Castle-A | 1 jour |
-| Décision GO/PIVOT/STOP | Castle-A | 1 jour |
-
----
-
-## Conseils pour les interviews
-
-1. **Ne pas vendre le concept** : Écouter, pas convaincre
-2. **Ne pas montrer les maquettes trop tôt** : D'abord comprendre le problème
-3. **Poser des questions ouvertes** : « Pourquoi ? » > questions fermées
-4. **Noter les réponses mot pour mot** : Les verbatims sont précieux
-5. **Ne pas défendre l'app** : Si ça ne plaît pas, c'est une INFO précieuse
-6. **Proposer un café ou un thé** : une personne détendue répond plus honnêtement
-```
-
-* FR : <texte en français>
-* EN : <text text in English>
-* DE : <text auf Deutsch>
+Un seul critère manqué : corriger ce point et refaire cinq interviews. Deux ou plus : revoir le concept avant de coder.

@@ -1,7 +1,7 @@
 /** The chick, described as cubes on a grid: x to its left, y up, z towards the viewer. */
 export type Voxel = { x: number; y: number; z: number; color: string };
 
-export const COLORS = {
+const COLORS = {
   body: "#ffc931",
   bodyDark: "#f5b112",
   belly: "#ffe08a",

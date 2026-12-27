@@ -1,253 +1,44 @@
 # Modèle de données
 
-> **Version** : 1.0  
-> **Date** : 2026-02-06  
-> **Database** : PostgreSQL 16  
-> **ORM** : Prisma (backend). Stockage local : Hive (MVP) puis SQLite
+> **Version** 2.0, décembre 2026. Base du serveur prévu pour la V1 : PostgreSQL avec Prisma. Le téléphone garde les mêmes données dans SQLite.
 
----
+## Tables
 
-## 1. ER Diagram (Textuel)
+| Table | Contenu |
+| :-- | :-- |
+| `users` | Un compte : identifiant Firebase, prénom affiché, langue |
+| `chicks` | Le poussin : nom, XP cumulés, tenue portée |
+| `days` | Une journée par personne : XP déjà mangés, bouclier utilisé ou non |
+| `activities` | Ce qui a été fait ce jour-là, une fois par type |
+| `friendships` | Une demande d'ami et sa réponse |
+| `challenges`, `challenge_members` | Un objectif commun et la part de chacun |
+| `devices` | Les téléphones à prévenir |
 
-```
-┌──────────┐     ┌──────────┐     ┌──────────────────┐
-│  users   │1:1 │ avatars  │     │ activity_types   │
-├──────────┤────├──────────┤     ├──────────────────┤
-│id (PK)   │───→│id (PK)   │     │id (PK)           │
-│email     │    │user_id(FK)│     │name              │
-│username  │    │level     │     │xp_per_unit       │
-│pwd_hash  │    │exp       │     │unit              │
-│locale    │    │creature  │     │max_daily         │
-│theme     │    │mood      │     │icon              │
-│premium   │    │custom    │     └────────┬─────────┘
-│created_at│    └──────────┘              │
-└──┬───────┘                              │ 1:N
-   │ 1:N                                  │
-   │    ┌──────────────────┐              │
-   ├───→│  daily_logs      │              │
-   │    ├──────────────────┤     ┌────────┴─────────┐
-   │    │id (PK)           │1:N  │activity_entries  │
-   │    │user_id (FK)      │────├──────────────────┤
-   │    │date              │    │id (PK)           │
-   │    │total_xp          │    │daily_log_id (FK) │
-   │    │xp_used           │    │activity_type_id  │
-   │    │xp_remaining      │    │quantity          │
-   │    │goal_met          │    │xp_earned         │
-   │    └──────────────────┘    │source            │
-   │                            │recorded_at       │
-   │    ┌──────────────────┐    └──────────────────┘
-   ├───→│  streaks         │
-   │    ├──────────────────┤     ┌──────────────────┐
-   │    │id (PK)           │     │focus_sessions    │
-   │    │user_id (FK)      │     ├──────────────────┤
-   │    │week_number       │     │id (PK)           │
-   │    │year              1:N  │user_id (FK)      │
-   │    │days_completed[]  │────│started_at        │
-   │    │current_streak    │     │planned_duration  │
-   │    │best_streak       │     │actual_duration   │
-   │    │is_active         │     │completed         │
-   │    └──────────────────┘     │xp_earned         │
-   │                             └──────────────────┘
-   │    ┌──────────────────┐
-   ├───→│social_connections│     ┌──────────────────┐
-   │    ├──────────────────┤     │  reminders       │
-   │    │id (PK)           1:N  ├──────────────────┤
-   │    │user_id (FK)      │────│id (PK)           │
-   │    │friend_id (FK)    │     │user_id (FK)      │
-   │    │status            │     │type              │
-   │    └──────────────────┘     │time              │
-   │                             │days[]            │
-   │    ┌──────────────────┐     │is_active         │
-   └───→│  ai_chats        │     │custom_message    │
-        ├──────────────────┤     └──────────────────┘
-        │id (PK)           │
-        │user_id (FK)      │
-        │messages (JSONB)  │
-        │context_summary   │
-        │updated_at        │
-        └──────────────────┘
-```
+## Ce qui se calcule, et ne s'enregistre pas
 
----
+| Valeur | Calcul |
+| :-- | :-- |
+| XP du jour | Somme des activités, 80 au maximum |
+| XP à donner | XP du jour moins XP déjà mangés |
+| Niveau | À partir des XP cumulés, voir [les règles](POINTS_SYSTEM_RESEARCH.md#niveaux-proposition-à-tester) |
+| Série | Jours consécutifs avec une activité ou un bouclier |
+| Étape du poussin | À partir du niveau |
 
-## 2. Tables Détaillées
+Une valeur calculée ne peut pas contredire les données dont elle vient.
 
-### 2.1 users
+## Ce qui n'est pas dans la base
 
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK, DEFAULT gen_random_uuid() | Identifiant unique |
-| email | VARCHAR(255) | UNIQUE, NOT NULL | Email utilisateur |
-| username | VARCHAR(50) | UNIQUE, NOT NULL | Nom d'utilisateur affiché |
-| password_hash | VARCHAR(255) | NOT NULL | Hash bcrypt |
-| locale | VARCHAR(10) | DEFAULT 'de-DE' | Langue préférée |
-| theme | VARCHAR(30) | DEFAULT 'dark' | Thème actif |
-| is_premium | BOOLEAN | DEFAULT FALSE | Statut premium |
-| premium_expiry | TIMESTAMPTZ | NULLABLE | Date d'expiration premium |
-| push_token | VARCHAR(255) | NULLABLE | Token pour push notifications |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | Date de création |
-| updated_at | TIMESTAMPTZ | DEFAULT NOW() | Dernière modification |
+- **Le temps d'écran et les applis limitées** restent sur le téléphone.
+- **Les données de santé** aussi. Un objectif commun en pas n'envoie que le total de la personne pour cet objectif.
+- **L'humeur du poussin** n'existe pas : il n'est jamais triste.
+- **Aucun mot de passe** : la connexion passe par Firebase.
+- **L'offre Plus et les échanges du coach** seront ajoutés quand ces fonctions seront décidées.
 
-### 2.2 avatars
+## Schéma
 
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant unique |
-| user_id | UUID | FK → users.id, ON DELETE CASCADE | Propriétaire |
-| level | INTEGER | DEFAULT 1 | Level de l'avatar (1-50) |
-| experience | BIGINT | DEFAULT 0 | XP cumulé |
-| creature_type | VARCHAR(30) | DEFAULT 'egg' | Type: egg/baby/kid/adult/legendary |
-| mood | VARCHAR(20) | DEFAULT 'happy' | humeur: happy/sad/neutral/excited |
-| customizations | JSONB | DEFAULT '{}' | Accessoires, couleurs, etc. |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-### 2.3 activity_types
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | SERIAL | PK | Identifiant |
-| name | VARCHAR(50) | NOT NULL | Nom de l'activité |
-| xp_per_unit | DECIMAL(10,2) | NOT NULL | XP par unité |
-| unit | VARCHAR(20) | NOT NULL | Unité: minute/hour/session/liter |
-| max_daily | INTEGER | NULLABLE | Plafond journalier (NULL = pas de limite) |
-| icon | VARCHAR(50) | | Nom de l'icône Flutter |
-
-**Données seed :**
-
-| name | xp_per_unit | unit | max_daily | icon |
-|---|---|---|---|---|
-| sleep | 1.0 | minute | 480 | moon.stars.fill |
-| sport | 2.0 | minute | 300 | figure.run |
-| reading | 1.5 | minute | 180 | book.fill |
-| walking | 2.0 | minute | 240 | shoe.fill |
-| meditation | 3.0 | minute | 120 | leaf.fill |
-| chores | 1.0 | minute | 300 | house.fill |
-| social | 1.5 | minute | 180 | person.2.fill |
-| focus_mode | 2.0 | minute | 480 | target |
-| water | 5.0 | liter | 15 | drop.fill |
-
-### 2.4 daily_logs
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| user_id | UUID | FK → users.id, ON DELETE CASCADE | Propriétaire |
-| date | DATE | NOT NULL | Date du journal |
-| total_xp | INTEGER | DEFAULT 0 | Total XP gagnés |
-| xp_used | INTEGER | DEFAULT 0 | XP données au poussin |
-| xp_remaining | INTEGER | DEFAULT 0 | XP restants |
-| goal_met | BOOLEAN | DEFAULT FALSE | Objectif du jour atteint |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-| updated_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-**Unique Constraint :** (user_id, date)
-
-### 2.5 activity_entries
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| daily_log_id | UUID | FK → daily_logs.id | Journal parent |
-| activity_type_id | INTEGER | FK → activity_types.id | Type d'activité |
-| quantity | DECIMAL | NOT NULL | Quantité (ex: 1.5 hours) |
-| xp_earned | INTEGER | NOT NULL | XP gagnés (calculé) |
-| source | VARCHAR(20) | DEFAULT 'manual' | auto/manual/estimate |
-| notes | TEXT | NULLABLE | Notes libres |
-| recorded_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-### 2.6 streaks
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| user_id | UUID | FK → users.id | Propriétaire |
-| week_number | INTEGER | NOT NULL | Numéro de semaine ISO |
-| year | INTEGER | NOT NULL | Année |
-| days_completed | SMALLINT[] | DEFAULT '{}' | Jours complétés (0-6, 0=Dim) |
-| current_streak | INTEGER | DEFAULT 0 | Streak actuelle (jours consécutifs) |
-| best_streak | INTEGER | DEFAULT 0 | Meilleur streak historique |
-| is_active | BOOLEAN | DEFAULT true | Streak active cette semaine |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-**Unique Constraint :** (user_id, year, week_number)
-
-### 2.7 focus_sessions
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| user_id | UUID | FK → users.id | Propriétaire |
-| started_at | TIMESTAMPTZ | NOT NULL | Début de session |
-| planned_duration_min | INTEGER | NOT NULL | Durée prévue |
-| actual_duration_min | INTEGER | NULLABLE | Durée réelle |
-| completed | BOOLEAN | DEFAULT false | Session terminée avec succès |
-| xp_earned | INTEGER | DEFAULT 0 | XP gagnés |
-| xp_used | INTEGER | DEFAULT 0 | XP données pendant la session |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-### 2.8 social_connections
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| user_id | UUID | FK → users.id | Utilisateur |
-| friend_id | UUID | FK → users.id | Ami |
-| status | VARCHAR(20) | DEFAULT 'pending' | pending/accepted/blocked |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-**Unique Constraint :** (user_id, friend_id)
-
-### 2.9 reminders
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| user_id | UUID | FK → users.id, ON DELETE CASCADE | Propriétaire |
-| type | VARCHAR(30) | NOT NULL | Type de rappel |
-| time | TIME | NOT NULL | Heure du rappel |
-| days | SMALLINT[] | DEFAULT '{0,1,2,3,4,5,6}' | Jours de la semaine |
-| is_active | BOOLEAN | DEFAULT true | Rappel activé |
-| custom_message | TEXT | NULLABLE | Message personnalisé |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
-### 2.10 ai_chats
-
-| Column | Type | Constraints | Description |
-|---|---|---|---|
-| id | UUID | PK | Identifiant |
-| user_id | UUID | FK → users.id, ON DELETE CASCADE | Propriétaire |
-| messages | JSONB | DEFAULT '[]' | Historique des messages [{role, content, timestamp}] |
-| context_summary | TEXT | NULLABLE | Résumé du contexte pour l'IA |
-| created_at | TIMESTAMPTZ | DEFAULT NOW() | |
-| updated_at | TIMESTAMPTZ | DEFAULT NOW() | |
-
----
-
-## 3. Indexes
-
-```sql
--- Performance indexes
-CREATE INDEX idx_daily_logs_user_date ON daily_logs(user_id, date DESC);
-CREATE INDEX idx_activity_entries_log ON activity_entries(daily_log_id);
-CREATE INDEX idx_streaks_user_week ON streaks(user_id, year DESC, week_number DESC);
-CREATE INDEX idx_focus_sessions_user_date ON focus_sessions(user_id, started_at DESC);
-CREATE INDEX idx_social_connections_user ON social_connections(user_id);
-CREATE INDEX idx_social_connections_friend ON social_connections(friend_id);
-CREATE INDEX idx_reminders_user_active ON reminders(user_id) WHERE is_active = true;
-CREATE INDEX idx_avatars_user ON avatars(user_id);
-
--- Partial indexes for common queries
-CREATE INDEX idx_daily_logs_today ON daily_logs(user_id, date) WHERE date >= CURRENT_DATE - INTERVAL '7 days';
-CREATE INDEX idx_focus_sessions_active ON focus_sessions(user_id) WHERE completed = false;
-CREATE INDEX idx_streaks_active ON streaks(user_id, year, week_number) WHERE is_active = true;
-```
-
----
-
-## 4. Prisma Schema (Backend ORM)
+Vérifié avec `prisma validate`.
 
 ```prisma
-// prisma/schema.prisma
 generator client {
   provider = "prisma-client-js"
 }
@@ -258,186 +49,142 @@ datasource db {
 }
 
 model User {
-  id             String    @id @default(uuid()) @db.Uuid
-  email          String    @unique @db.VarChar(255)
-  username       String    @unique @db.VarChar(50)
-  passwordHash   String    @map("password_hash") @db.VarChar(255)
-  locale         String    @default("de-DE") @db.VarChar(10)
-  theme          String    @default("dark") @db.VarChar(30)
-  isPremium      Boolean   @default(false) @map("is_premium")
-  premiumExpiry  DateTime? @map("premium_expiry") @db.Timestamptz()
-  pushToken      String?   @map("push_token") @db.VarChar(255)
-  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz()
-  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz()
+  id          String   @id @default(uuid()) @db.Uuid
+  firebaseUid String   @unique @map("firebase_uid")
+  name        String   @db.VarChar(40)
+  language    Language @default(en)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz()
 
-  avatar         Avatar?
-  dailyLogs      DailyLog[]
-  streaks        Streak[]
-  focusSessions  FocusSession[]
-  reminders      Reminder[]
-  aiChat         AIChat?
-  sentFriends    SocialConnection[] @relation("sentFriends")
-  receivedFriends SocialConnection[] @relation("receivedFriends")
+  chick       Chick?
+  days        Day[]
+  devices     Device[]
+  invitesSent Friendship[]      @relation("sent")
+  invitesGot  Friendship[]      @relation("received")
+  challenges  ChallengeMember[]
 
   @@map("users")
 }
 
-model Avatar {
-  id            String   @id @default(uuid()) @db.Uuid
-  userId        String   @unique @map("user_id") @db.Uuid
-  level         Int      @default(1)
-  experience    BigInt   @default(0)
-  creatureType  String   @default("egg") @map("creature_type") @db.VarChar(30)
-  mood          String   @default("happy") @db.VarChar(20)
-  customizations Json   @default("{}")
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz()
+model Chick {
+  userId  String  @id @map("user_id") @db.Uuid
+  name    String  @db.VarChar(20)
+  totalXp Int     @default(0) @map("total_xp")
+  outfit  String? @db.VarChar(20)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("avatars")
+  @@map("chicks")
 }
 
-model ActivityType {
-  id         Int     @id @default(autoincrement())
-  name       String  @db.VarChar(50)
-  xpPerUnit  Float   @map("xp_per_unit")
-  unit       String  @db.VarChar(20)
-  maxDaily   Int?    @map("max_daily")
-  icon       String? @db.VarChar(50)
-
-  entries ActivityEntry[]
-
-  @@map("activity_types")
-}
-
-model DailyLog {
-  id           String          @id @default(uuid()) @db.Uuid
-  userId       String          @map("user_id") @db.Uuid
-  date         DateTime        @db.Date
-  totalXp      Int             @default(0) @map("total_xp")
-  xpUsed       Int             @default(0) @map("xp_used")
-  xpRemaining  Int             @default(0) @map("xp_remaining")
-  goalMet      Boolean         @default(false) @map("goal_met")
-  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz()
-  updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz()
-
-  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  entries  ActivityEntry[]
+model Day {
+  id         String     @id @default(uuid()) @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
+  date       DateTime   @db.Date
+  fed        Int        @default(0)
+  shielded   Boolean    @default(false)
+  updatedAt  DateTime   @updatedAt @map("updated_at") @db.Timestamptz()
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities Activity[]
 
   @@unique([userId, date])
-  @@map("daily_logs")
+  @@map("days")
 }
 
-model ActivityEntry {
-  id              String     @id @default(uuid()) @db.Uuid
-  dailyLogId      String     @map("daily_log_id") @db.Uuid
-  activityTypeId  Int        @map("activity_type_id")
-  quantity        Float
-  xpEarned        Int        @map("xp_earned")
-  source          String     @default("manual") @db.VarChar(20)
-  notes           String?    @db.Text
-  recordedAt     DateTime   @default(now()) @map("recorded_at") @db.Timestamptz()
+model Activity {
+  id      String       @id @default(uuid()) @db.Uuid
+  dayId   String       @map("day_id") @db.Uuid
+  kind    ActivityKind
+  xp      Int          @db.SmallInt
+  minutes Int          @default(0) @db.SmallInt
+  source  Source       @default(manual)
+  doneAt  DateTime     @map("done_at") @db.Timestamptz()
+  day     Day          @relation(fields: [dayId], references: [id], onDelete: Cascade)
 
-  dailyLog     DailyLog     @relation(fields: [dailyLogId], references: [id], onDelete: Cascade)
-  activityType ActivityType @relation(fields: [activityTypeId], references: [id])
-
-  @@map("activity_entries")
+  @@unique([dayId, kind])
+  @@map("activities")
 }
 
-model Streak {
-  id             String   @id @default(uuid()) @db.Uuid
-  userId         String   @map("user_id") @db.Uuid
-  weekNumber     Int      @map("week_number")
-  year           Int
-  daysCompleted  Int[]    @default([]) @map("days_completed")
-  currentStreak  Int      @default(0) @map("current_streak")
-  bestStreak     Int      @default(0) @map("best_streak")
-  isActive       Boolean  @default(true) @map("is_active")
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz()
+model Friendship {
+  fromId    String           @map("from_id") @db.Uuid
+  toId      String           @map("to_id") @db.Uuid
+  status    FriendshipStatus @default(pending)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz()
+  from      User             @relation("sent", fields: [fromId], references: [id], onDelete: Cascade)
+  to        User             @relation("received", fields: [toId], references: [id], onDelete: Cascade)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, year, weekNumber])
-  @@map("streaks")
+  @@id([fromId, toId])
+  @@index([toId])
+  @@map("friendships")
 }
 
-model FocusSession {
-  id                String    @id @default(uuid()) @db.Uuid
-  userId            String    @map("user_id") @db.Uuid
-  startedAt         DateTime  @map("started_at") @db.Timestamptz()
-  plannedDurationMin Int      @map("planned_duration_min")
-  actualDurationMin Int?      @map("actual_duration_min")
-  completed         Boolean   @default(false)
-  xpEarned          Int       @default(0) @map("xp_earned")
-  xpUsed            Int       @default(0) @map("xp_used")
-  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+model Challenge {
+  id       String            @id @default(uuid()) @db.Uuid
+  goal     Int
+  unit     ChallengeUnit
+  startsOn DateTime          @map("starts_on") @db.Date
+  endsOn   DateTime          @map("ends_on") @db.Date
+  members  ChallengeMember[]
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("focus_sessions")
+  @@map("challenges")
 }
 
-model SocialConnection {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    String   @map("user_id") @db.Uuid
-  friendId  String   @map("friend_id") @db.Uuid
-  status    String   @default("pending") @db.VarChar(20)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+model ChallengeMember {
+  challengeId String    @map("challenge_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  amount      Int       @default(0)
+  challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  user   User @relation("sentFriends", fields: [userId], references: [id], onDelete: Cascade)
-  friend User @relation("receivedFriends", fields: [friendId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, friendId])
-  @@map("social_connections")
+  @@id([challengeId, userId])
+  @@index([userId])
+  @@map("challenge_members")
 }
 
-model Reminder {
-  id            String   @id @default(uuid()) @db.Uuid
-  userId        String   @map("user_id") @db.Uuid
-  type          String   @db.VarChar(30)
-  time          DateTime @db.Time
-  days          Int[]    @default([0, 1, 2, 3, 4, 5, 6])
-  isActive      Boolean  @default(true) @map("is_active")
-  customMessage String?  @map("custom_message") @db.Text
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz()
+model Device {
+  id        String @id @default(uuid()) @db.Uuid
+  userId    String @map("user_id") @db.Uuid
+  pushToken String @unique @map("push_token")
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("reminders")
+  @@index([userId])
+  @@map("devices")
 }
 
-model AIChat {
-  id             String   @id @default(uuid()) @db.Uuid
-  userId         String   @unique @map("user_id") @db.Uuid
-  messages       Json     @default("[]")
-  contextSummary String?  @map("context_summary") @db.Text
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz()
-  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+enum Language {
+  en
+  fr
+  de
+}
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+enum ActivityKind {
+  walk
+  read
+  breathe
+  dinner
+  sleep
+}
 
-  @@map("ai_chats")
+enum Source {
+  manual
+  focus
+  health
+}
+
+enum FriendshipStatus {
+  pending
+  accepted
+  blocked
+}
+
+enum ChallengeUnit {
+  steps
+  minutes
+  activities
 }
 ```
 
----
+## Synchronisation
 
-## 5. Calcul des XP : Logique
-
-```
-Pour chaque activité:
-  XP_base = xp_per_unit × quantity
-  Si max_daily existe: XP_actual = min(XP_base, max_daily - XP_already_earned_today)
-  
-Plafond journalier total: 500 XP (gratuit), 800 XP (Plus)
-Si total_xp_today + XP_actual > plafond:
-  XP_actual = plafond - total_xp_today
-
-Bonus Streak:
-  Streak ≥ 7j: XP_actual × 1.5 (×2 serait trop généreux)
-  Streak ≥ 30j: XP_actual × 2
-  Bonus du weekend (si streak 5/7): XP_actual × 2
-
-Limite sommeil: max 480 XP (8h)
-```
-
+1. Le téléphone enregistre d'abord chez lui.
+2. Il envoie les journées modifiées dès qu'il a du réseau.
+3. Si deux téléphones ont changé la même journée, leurs activités sont réunies. Comme un type ne compte qu'une fois par jour, rien n'est compté en double.
+4. Effacer le compte supprime toutes les lignes liées, grâce à `onDelete: Cascade`.

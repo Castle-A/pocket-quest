@@ -12,7 +12,7 @@ export type Day = { done: readonly QuestId[]; fed: number };
 export type Level = 0 | 1 | 2 | 3;
 
 export const DAILY_GOAL = 80;
-export const MEAL = 10;
+const MEAL = 10;
 export const NEW_DAY: Day = { done: [], fed: 0 };
 
 const sumOf = (day: Day, key: "xp" | "away"): number => QUESTS.reduce((sum, quest) => (day.done.includes(quest.id) ? sum + quest[key] : sum), 0);

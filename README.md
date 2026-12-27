@@ -55,11 +55,11 @@ Written in French, in [`docs/`](docs).
 
 | Document | Topic |
 | :-- | :-- |
-| [PRD](docs/PRD.md) | Vision, personas, features |
-| [ROADMAP](docs/ROADMAP.md) | Phases from validation to stores |
+| [PRD](docs/PRD.md) | Problem, principles, features, risks |
+| [ROADMAP](docs/ROADMAP.md) | Steps, each with the question it must answer |
 | [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_MODEL](docs/DATA_MODEL.md) | Planned app and backend |
 | [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SCREENS](docs/WIREFRAMES.md) | Interface of the app |
-| [POINTS_SYSTEM_RESEARCH](docs/POINTS_SYSTEM_RESEARCH.md) | How other apps reward habits |
+| [POINTS_SYSTEM_RESEARCH](docs/POINTS_SYSTEM_RESEARCH.md) | XP rules, and what other apps taught |
 | [INTERVIEW_GUIDE](docs/INTERVIEW_GUIDE.md) | User interviews before the MVP |
 | [I18N_GUIDE](docs/I18N_GUIDE.md), [BRANCHES](docs/BRANCHES.md) | Working rules |
 

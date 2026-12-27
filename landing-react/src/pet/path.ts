@@ -1,4 +1,4 @@
-export type Box = { x: number; y: number; size: number };
+type Box = { x: number; y: number; size: number };
 /** A page section and the place it keeps free for the pet, in screen pixels. */
 export type Stop = { top: number; bottom: number; box: Box };
 export type Place = Box & { from: number; to: number; travel: number };
