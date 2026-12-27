@@ -6,7 +6,7 @@
 
 ![Ten screens of the app on iPhone, and three on Apple Watch](docs/screens/en-iphone.webp)
 
-![The same screens on an Android phone and a Wear OS watch](docs/screens/en-android.webp)
+![The same screens on an Android phone and a Galaxy Watch](docs/screens/en-android.webp)
 
 **[See the ten screens in full size](https://questpocket.netlify.app/screens/)**
 

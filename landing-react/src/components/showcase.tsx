@@ -1,3 +1,4 @@
+import { DesignNote } from "@/components/design-note";
 import type { ReactNode } from "react";
 import { AppScreen, type ScreenName } from "@/app-preview/app-screen";
 import { Watch, WATCH_SCREENS } from "@/app-preview/watch";
@@ -72,7 +73,7 @@ export function Showcase({ lang, t }: { lang: Lang; t: Content["showcase"] }) {
       </ul>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-2 md:px-0">
         <a href={screensPathOf(lang)} className="button bg-ink text-cream">{t.all}</a>
-        <p className="text-ink/70">{t.note}</p>
+        <DesignNote note={t.note} photo={t.photo} />
       </div>
     </section>
   );

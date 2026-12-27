@@ -5,7 +5,7 @@ import { PetPicture } from "./pet-picture";
 export const WATCH_SCREENS = ["care", "nudge", "focus"] as const;
 export type WatchScreen = (typeof WATCH_SCREENS)[number];
 
-/** A real watch with the app laid out on a 200 point wide screen: an Apple Watch, or a round Wear OS watch (see `.watch` in app-preview.css). */
+/** A real watch with the app laid out on a 200 point wide screen: an Apple Watch, or a Galaxy Watch (see `.watch` in app-preview.css). */
 export function Watch({ screen, t, label, className = "" }: { screen: WatchScreen; t: AppText; label: string; className?: string }) {
   return (
     <div role="img" aria-label={label} className={`watch ${className}`}>

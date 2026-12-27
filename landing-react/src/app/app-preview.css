@@ -74,7 +74,7 @@
 [data-platform="android"] {
   .phone {
     aspect-ratio: 1205 / 2535;
-    border-radius: 14% / 6.6%;
+    border-radius: 18% / 8.6%;
     background: none;
     box-shadow: 0 1.6rem 3rem -0.8rem rgb(20 19 15 / 0.42);
   }
@@ -172,13 +172,16 @@
   text-align: center;
 }
 [data-platform="android"] .watch {
-  aspect-ratio: 370 / 372;
-  background-image: url("../app-preview/frames/wear-round.webp");
+  aspect-ratio: 522 / 860;
+  background-image: url("../app-preview/frames/galaxy-watch.webp");
 }
 [data-platform="android"] .watch-screen {
-  --spacing: 1.7cqw;
-  inset: 7% 6.75% 6.7% 6.75%;
+  --spacing: 1.72cqw;
+  /* a circle of 228 pixels around the middle of the glass, melting into it */
+  inset: 23.49% 3.26% 23.49% 9.39%;
   border-radius: 50%;
+  background: #0a090a;
+  mask: radial-gradient(closest-side, #000 97%, transparent);
 }
 .phone-home {
   position: absolute;

@@ -4,7 +4,7 @@ Dix écrans, à voir en grand et en trois langues sur [questpocket.netlify.app/f
 
 ![Les dix écrans sur iPhone et trois écrans d'Apple Watch](screens/fr-iphone.webp)
 
-![Les dix écrans sur Android et trois écrans de montre Wear OS](screens/fr-android.webp)
+![Les dix écrans sur Android et trois écrans de Galaxy Watch](screens/fr-android.webp)
 
 ## Parcours
 
@@ -41,7 +41,7 @@ Un sélecteur sur le site montre les écrans dans l'un ou l'autre système. Le v
 | Onglet actif | Couleur seule | Couleur et pastille |
 | Interrupteurs | Pleins | Contour et petit point |
 | Données de santé | Apple Health | Health Connect |
-| Montre | Apple Watch, écran rectangulaire | Wear OS, écran rond |
+| Montre | Apple Watch, écran rectangulaire | Galaxy Watch (Wear OS), écran rond |
 
 La montre a trois écrans : le poussin et ses XP, une idée de sortie, le focus en cours. Tout tient dans un cercle, pour servir aux deux formes.
 

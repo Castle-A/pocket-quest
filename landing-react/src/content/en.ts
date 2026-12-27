@@ -45,7 +45,7 @@ export const en = {
     title: "Inside the app",
     text: "Everything here is designed to be opened, used and closed again.",
     panels: {
-      watch: { title: "And on your wrist", text: "Your chick comes along on the walk while the phone stays in your pocket. On Apple Watch and on Wear OS." },
+      watch: { title: "And on your wrist", text: "Your chick comes along on the walk while the phone stays in your pocket. On Apple Watch and on Galaxy Watch." },
       swap: { title: "Another plan before you scroll", text: "Opening an app out of habit? QuestPocket first suggests a book, a walk or a break. You can still open it anyway." },
       focus: { title: "Your chick naps while you focus", text: "Pick an activity, start the clock and put the phone down. The apps that distract you wait outside." },
       guild: { title: "Get out with your friends", text: "Goals to reach together every week. No public ranking, and nobody sees your screen time." },
@@ -55,6 +55,7 @@ export const en = {
     },
     all: "See all ten screens",
     note: "Design of the app in development. Example data.",
+    photo: "Photo of the Galaxy Watch, cropped:",
   },
   board: {
     watch: { care: "Your chick and its XP", nudge: "An idea to go outside at the right moment", focus: "A focus session in progress" },

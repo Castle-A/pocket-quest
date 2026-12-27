@@ -1,3 +1,4 @@
+import { DesignNote } from "@/components/design-note";
 import { AppScreen, SCREENS } from "@/app-preview/app-screen";
 import { Watch, WATCH_SCREENS } from "@/app-preview/watch";
 import { PlatformSwitch } from "@/platform/platform-switch";
@@ -31,7 +32,7 @@ export function ScreenBoard({ lang }: { lang: Lang }) {
           <Watch key={name} screen={name} t={appText[lang]} label={board.watch[name]} />
         ))}
       </div>
-      <p className="mt-16 text-ink/70">{showcase.note}</p>
+      <DesignNote note={showcase.note} photo={showcase.photo} className="mt-16" />
     </main>
   );
 }

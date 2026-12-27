@@ -43,7 +43,7 @@ export const fr: Content = {
     title: "Dans l’app",
     text: "Chaque écran est pensé pour être ouvert, utilisé, puis refermé.",
     panels: {
-      watch: { title: "Et au poignet", text: "Ton poussin t’accompagne en balade, le téléphone reste dans la poche. Sur Apple Watch et sur Wear OS." },
+      watch: { title: "Et au poignet", text: "Ton poussin t’accompagne en balade, le téléphone reste dans la poche. Sur Apple Watch et sur Galaxy Watch." },
       swap: { title: "Un autre plan avant de scroller", text: "Tu ouvres une appli par réflexe ? QuestPocket te propose d’abord un livre, une marche ou une pause. Tu peux toujours l’ouvrir quand même." },
       focus: { title: "Ton poussin dort, tu te concentres", text: "Choisis une activité, lance le chrono et pose le téléphone. Les applis qui te distraient attendent dehors." },
       guild: { title: "Sortir avec ses amis", text: "Des objectifs à atteindre ensemble chaque semaine. Pas de classement public, et personne ne voit ton temps d’écran." },
@@ -53,6 +53,7 @@ export const fr: Content = {
     },
     all: "Voir les dix écrans",
     note: "Design de l’app en développement. Données d’exemple.",
+    photo: "Photo de la Galaxy Watch, détourée :",
   },
   board: {
     watch: { care: "Ton poussin et ses XP", nudge: "Une idée de sortie au bon moment", focus: "Un moment focus en cours" },
