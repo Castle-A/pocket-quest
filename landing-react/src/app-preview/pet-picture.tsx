@@ -1,4 +1,4 @@
-import type { Level } from "@/day/wallet";
+import type { Level } from "@/day/care";
 
 export type Pose = "egg" | "chick" | "band" | "crown" | "sleep" | "cheer";
 export const poseOf = (level: Level): Pose => (["egg", "chick", "band", "crown"] as const)[level];

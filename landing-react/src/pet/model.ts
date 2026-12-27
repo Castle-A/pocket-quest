@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Level } from "@/day/wallet";
+import type { Level } from "@/day/care";
 import { body, crest, crown, eyes, feet, hat, headband, shell, wing, type Voxel } from "./voxels";
 
 const cube = new THREE.BoxGeometry(1, 1, 1);

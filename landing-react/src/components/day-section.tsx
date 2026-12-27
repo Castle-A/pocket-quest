@@ -4,14 +4,14 @@ import { TodayScreen } from "@/app-preview/screens/today";
 import type { Content, Lang } from "@/content";
 import { appText } from "@/content/app";
 import { useDay } from "@/day/day-context";
-import { balance, earned, petLevel } from "@/day/wallet";
+import { earned, petLevel, toGive } from "@/day/care";
 import { PetStop } from "@/pet/pet-stop";
 
 /** The playable day: the phone is the real screen, the big chick beside it reacts. */
 export function DaySection({ lang, t }: { lang: Lang; t: Content["day"] }) {
-  const { day, toggle, spend, reset } = useDay();
+  const { day, toggle, feed, reset } = useDay();
   const total = earned(day);
-  const message = total > 0 && balance(day) === 0 ? t.empty : t.states[petLevel(day)];
+  const message = total > 0 && toGive(day) === 0 ? t.full : t.states[petLevel(day)];
   return (
     <section id="day" data-section className="pixel-edge relative bg-cream px-5 py-24 text-ink [--edge:var(--color-cream)] md:px-[6vw] md:py-32">
       <div className="grid items-center gap-x-[7vw] gap-y-10 md:grid-cols-[1.1fr_minmax(0,24rem)]">
@@ -26,7 +26,7 @@ export function DaySection({ lang, t }: { lang: Lang; t: Content["day"] }) {
             </div>
           </div>
         </div>
-        <TodayScreen t={appText[lang]} labels={t} day={day} live={{ toggle, spend }} className="mx-auto max-w-96" />
+        <TodayScreen t={appText[lang]} labels={t} day={day} live={{ toggle, feed }} className="mx-auto max-w-96" />
       </div>
     </section>
   );

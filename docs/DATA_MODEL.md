@@ -15,7 +15,7 @@
 ├──────────┤────├──────────┤     ├──────────────────┤
 │id (PK)   │───→│id (PK)   │     │id (PK)           │
 │email     │    │user_id(FK)│     │name              │
-│username  │    │level     │     │qp_per_unit       │
+│username  │    │level     │     │xp_per_unit       │
 │pwd_hash  │    │exp       │     │unit              │
 │locale    │    │creature  │     │max_daily         │
 │theme     │    │mood      │     │icon              │
@@ -29,10 +29,10 @@
    │    │id (PK)           │1:N  │activity_entries  │
    │    │user_id (FK)      │────├──────────────────┤
    │    │date              │    │id (PK)           │
-   │    │total_qp          │    │daily_log_id (FK) │
-   │    │qp_used           │    │activity_type_id  │
-   │    │qp_remaining      │    │quantity          │
-   │    │goal_met          │    │qp_earned         │
+   │    │total_xp          │    │daily_log_id (FK) │
+   │    │xp_used           │    │activity_type_id  │
+   │    │xp_remaining      │    │quantity          │
+   │    │goal_met          │    │xp_earned         │
    │    └──────────────────┘    │source            │
    │                            │recorded_at       │
    │    ┌──────────────────┐    └──────────────────┘
@@ -46,7 +46,7 @@
    │    │current_streak    │     │planned_duration  │
    │    │best_streak       │     │actual_duration   │
    │    │is_active         │     │completed         │
-   │    └──────────────────┘     │qp_earned         │
+   │    └──────────────────┘     │xp_earned         │
    │                             └──────────────────┘
    │    ┌──────────────────┐
    ├───→│social_connections│     ┌──────────────────┐
@@ -107,14 +107,14 @@
 |---|---|---|---|
 | id | SERIAL | PK | Identifiant |
 | name | VARCHAR(50) | NOT NULL | Nom de l'activité |
-| qp_per_unit | DECIMAL(10,2) | NOT NULL | QP par unité |
+| xp_per_unit | DECIMAL(10,2) | NOT NULL | XP par unité |
 | unit | VARCHAR(20) | NOT NULL | Unité: minute/hour/session/liter |
 | max_daily | INTEGER | NULLABLE | Plafond journalier (NULL = pas de limite) |
 | icon | VARCHAR(50) | | Nom de l'icône Flutter |
 
 **Données seed :**
 
-| name | qp_per_unit | unit | max_daily | icon |
+| name | xp_per_unit | unit | max_daily | icon |
 |---|---|---|---|---|
 | sleep | 1.0 | minute | 480 | moon.stars.fill |
 | sport | 2.0 | minute | 300 | figure.run |
@@ -133,9 +133,9 @@
 | id | UUID | PK | Identifiant |
 | user_id | UUID | FK → users.id, ON DELETE CASCADE | Propriétaire |
 | date | DATE | NOT NULL | Date du journal |
-| total_qp | INTEGER | DEFAULT 0 | Total QP gagnés |
-| qp_used | INTEGER | DEFAULT 0 | QP dépensés (temps social) |
-| qp_remaining | INTEGER | DEFAULT 0 | QP restants |
+| total_xp | INTEGER | DEFAULT 0 | Total XP gagnés |
+| xp_used | INTEGER | DEFAULT 0 | XP dépensés (temps social) |
+| xp_remaining | INTEGER | DEFAULT 0 | XP restants |
 | goal_met | BOOLEAN | DEFAULT FALSE | Objectif du jour atteint |
 | created_at | TIMESTAMPTZ | DEFAULT NOW() | |
 | updated_at | TIMESTAMPTZ | DEFAULT NOW() | |
@@ -150,7 +150,7 @@
 | daily_log_id | UUID | FK → daily_logs.id | Journal parent |
 | activity_type_id | INTEGER | FK → activity_types.id | Type d'activité |
 | quantity | DECIMAL | NOT NULL | Quantité (ex: 1.5 hours) |
-| qp_earned | INTEGER | NOT NULL | QP gagnés (calculé) |
+| xp_earned | INTEGER | NOT NULL | XP gagnés (calculé) |
 | source | VARCHAR(20) | DEFAULT 'manual' | auto/manual/estimate |
 | notes | TEXT | NULLABLE | Notes libres |
 | recorded_at | TIMESTAMPTZ | DEFAULT NOW() | |
@@ -181,8 +181,8 @@
 | planned_duration_min | INTEGER | NOT NULL | Durée prévue |
 | actual_duration_min | INTEGER | NULLABLE | Durée réelle |
 | completed | BOOLEAN | DEFAULT false | Session terminée avec succès |
-| qp_earned | INTEGER | DEFAULT 0 | QP gagnés |
-| qp_used | INTEGER | DEFAULT 0 | QP dépensés pendant la session |
+| xp_earned | INTEGER | DEFAULT 0 | XP gagnés |
+| xp_used | INTEGER | DEFAULT 0 | XP dépensés pendant la session |
 | created_at | TIMESTAMPTZ | DEFAULT NOW() | |
 
 ### 2.8 social_connections
@@ -300,7 +300,7 @@ model Avatar {
 model ActivityType {
   id         Int     @id @default(autoincrement())
   name       String  @db.VarChar(50)
-  qpPerUnit  Float   @map("qp_per_unit")
+  qpPerUnit  Float   @map("xp_per_unit")
   unit       String  @db.VarChar(20)
   maxDaily   Int?    @map("max_daily")
   icon       String? @db.VarChar(50)
@@ -314,9 +314,9 @@ model DailyLog {
   id           String          @id @default(uuid()) @db.Uuid
   userId       String          @map("user_id") @db.Uuid
   date         DateTime        @db.Date
-  totalQp      Int             @default(0) @map("total_qp")
-  qpUsed       Int             @default(0) @map("qp_used")
-  qpRemaining  Int             @default(0) @map("qp_remaining")
+  totalQp      Int             @default(0) @map("total_xp")
+  qpUsed       Int             @default(0) @map("xp_used")
+  qpRemaining  Int             @default(0) @map("xp_remaining")
   goalMet      Boolean         @default(false) @map("goal_met")
   createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz()
@@ -333,7 +333,7 @@ model ActivityEntry {
   dailyLogId      String     @map("daily_log_id") @db.Uuid
   activityTypeId  Int        @map("activity_type_id")
   quantity        Float
-  qpEarned        Int        @map("qp_earned")
+  qpEarned        Int        @map("xp_earned")
   source          String     @default("manual") @db.VarChar(20)
   notes           String?    @db.Text
   recordedAt     DateTime   @default(now()) @map("recorded_at") @db.Timestamptz()
@@ -368,8 +368,8 @@ model FocusSession {
   plannedDurationMin Int      @map("planned_duration_min")
   actualDurationMin Int?      @map("actual_duration_min")
   completed         Boolean   @default(false)
-  qpEarned          Int       @default(0) @map("qp_earned")
-  qpUsed            Int       @default(0) @map("qp_used")
+  qpEarned          Int       @default(0) @map("xp_earned")
+  qpUsed            Int       @default(0) @map("xp_used")
   createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz()
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -422,22 +422,22 @@ model AIChat {
 
 ---
 
-## 5. Calcul des QP : Logique
+## 5. Calcul des XP : Logique
 
 ```
 Pour chaque activité:
-  QP_base = qp_per_unit × quantity
-  Si max_daily existe: QP_actual = min(QP_base, max_daily - QP_already_earned_today)
+  XP_base = xp_per_unit × quantity
+  Si max_daily existe: XP_actual = min(XP_base, max_daily - XP_already_earned_today)
   
-Plafond journalier total: 960 QP (16h de temps social)
-Si total_qp_today + QP_actual > 960:
-  QP_actual = 960 - total_qp_today
+Plafond journalier total: 960 XP (16h de temps social)
+Si total_xp_today + XP_actual > 960:
+  XP_actual = 960 - total_xp_today
 
 Bonus Streak:
-  Streak ≥ 7j: QP_actual × 1.5 (×2 serait trop généreux)
-  Streak ≥ 30j: QP_actual × 2
-  Bonus du weekend (si streak 5/7): QP_actual × 2
+  Streak ≥ 7j: XP_actual × 1.5 (×2 serait trop généreux)
+  Streak ≥ 30j: XP_actual × 2
+  Bonus du weekend (si streak 5/7): XP_actual × 2
 
-Limite sommeil: max 480 QP (8h)
+Limite sommeil: max 480 XP (8h)
 ```
 

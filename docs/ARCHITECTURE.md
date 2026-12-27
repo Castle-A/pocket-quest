@@ -110,7 +110,7 @@ lib/
 │   │   └── connectivity_service.dart
 │   ├── utils/
 │   │   ├── date_utils.dart
-│   │   ├── qp_calculator.dart
+│   │   ├── xp_calculator.dart
 │   │   └── validators.dart
 │   └── services/
 │       ├── health_service.dart        # HealthKit / Google Fit
@@ -179,7 +179,7 @@ lib/
 │           └── screens/settings_screen.dart
 ├── shared/
 │   ├── widgets/
-│   │   ├── qp_display.dart
+│   │   ├── xp_display.dart
 │   │   ├── activity_card.dart
 │   │   ├── streak_badge.dart
 │   │   ├── confirmation_dialog.dart
@@ -188,7 +188,7 @@ lib/
 │   │   └── activity_model.dart
 │   └── extensions/
 │       ├── date_extension.dart
-│       └── qp_extension.dart
+│       └── xp_extension.dart
 └── l10n/
     ├── app_de.arb
     ├── app_en.arb

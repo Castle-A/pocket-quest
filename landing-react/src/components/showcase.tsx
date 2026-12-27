@@ -31,9 +31,9 @@ export function Showcase({ lang, t }: { lang: Lang; t: Content["showcase"] }) {
         <p className="max-w-sm text-lg text-pretty md:text-xl">{t.text}</p>
       </div>
       <ul className="mt-10 grid gap-3 md:mt-14 lg:grid-cols-12 md:gap-5">
-        <Panel t={t.panels.gate} className="bg-sun lg:col-span-7">
+        <Panel t={t.panels.swap} className="bg-sun lg:col-span-7">
           <div className="showcase-pair">
-            {screen("gate")}
+            {screen("swap")}
             {screen("today")}
           </div>
         </Panel>

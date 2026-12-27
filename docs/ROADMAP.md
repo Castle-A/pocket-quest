@@ -71,8 +71,8 @@ Total estimé: ~9-12 mois pour V1 complète
 | M2.1 | Écran Home Dashboard (structure) | P0 | 2j |
 | M2.2 | Modèles de données (Hive local storage) | P0 | 1j |
 | M2.3 | Écran "Add Quest" avec grille d'activités | P0 | 2j |
-| M2.4 | Logique de calcul QP | P0 | 1j |
-| M2.5 | Affichage QP sur Dashboard | P0 | 1j |
+| M2.4 | Logique de calcul XP | P0 | 1j |
+| M2.5 | Affichage XP sur Dashboard | P0 | 1j |
 | M2.6 | Écran "Add Quest" (sélection quantité) | P0 | 1j |
 | M2.7 | Liste des activités du jour | P0 | 1j |
 

@@ -1,16 +1,16 @@
 # QuestPocket
 
-**Earn your scroll.** QuestPocket is a mobile app in the making: healthy habits pay you back in minutes for the apps you love. This repository holds its launch site and the product design documents.
+**Swap your scroll.** QuestPocket is a mobile app in the making that replaces screen time with something real: a book, a hike, a dinner with friends. Time away from the screen earns XP, and XP feeds and grows a small animal. It never buys screen time. This repository holds its launch site and the product design documents.
 
 **[Live site](https://questpocket.netlify.app)**, **[Case study](https://www.castle-a.com/en/projects/questpocket)**
 
-![Ten screens of the app: welcome, today, before an app opens, focus, guild, week, coach, chick, settings and plus](docs/screens/en.webp)
+![Ten screens of the app: welcome, today, instead of an app, focus, guild, week, coach, chick, settings and plus](docs/screens/en.webp)
 
 **[See the ten screens in full size](https://questpocket.netlify.app/screens/)**
 
 ## The launch site
 
-Visitors play one day of the app inside a phone on the page: tick what you did, earn minutes, spend them. A chick made of 3D cubes hatches and grows as they play.
+Visitors play one day of the app inside a phone on the page: tick what you did off screen, earn XP, feed the chick. Made of 3D cubes, it hatches, eats and grows as they play.
 
 - **The screens are code, not pictures:** each one is a React component laid out on a 393 point grid, sharp at any size and translated with the rest of the site.
 - **Voxel pet in code:** the chick is described as cubes in TypeScript and drawn with Three.js, one draw call per body part. No 3D file to download.
@@ -37,7 +37,7 @@ npm run build      # static site in out/
 
 | Folder in `landing-react/src` | What it holds |
 | :-- | :-- |
-| `day/` | Rules of the demo: minutes, daily ceiling, growth of the pet |
+| `day/` | Rules of the demo: XP, daily goal, meals and growth of the pet |
 | `app-preview/` | The phone, its icons and the ten screens of the app |
 | `hourglass/` | The hourglass: falling sand, drawing, visit clock |
 | `pet/` | The chick: cubes, 3D model, path along the page, drawing loop |

@@ -9,7 +9,7 @@ export function TimeSection({ t }: { t: Content["time"] }) {
         <div>
           <h2 className="section-title">{t.title}</h2>
           <p className="mt-4 mb-12 max-w-lg text-lg text-pretty md:mb-16 md:text-xl">{t.text}</p>
-          <VisitClock label={t.label} cost={t.cost} />
+          <VisitClock label={t.label} pages={t.pages} />
         </div>
         <Hourglass label={t.turn} />
       </div>

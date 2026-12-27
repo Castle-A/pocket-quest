@@ -2,7 +2,7 @@
 
 import { PetPicture, poseOf } from "@/app-preview/pet-picture";
 import { useDay } from "@/day/day-context";
-import { petLevel } from "@/day/wallet";
+import { petLevel } from "@/day/care";
 
 /** Keeps a free place for the pet in a section, with a still picture until the live 3D one arrives. */
 export function PetStop({ className = "" }: { className?: string }) {

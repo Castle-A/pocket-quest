@@ -22,7 +22,7 @@ export function CoachScreen({ t, tabs, label }: { t: AppText["coach"]; tabs: App
           <p className="flex items-center gap-3 text-lg font-bold">
             <Icon name="walk" className="size-8" />
             <span className="flex-1">{t.card}</span>
-            <span className="font-pixel text-3xl leading-none">+15</span>
+            <span className="font-pixel text-3xl leading-none">+30 XP</span>
           </p>
           <p className="app-button mt-4 bg-ink text-cream">{t.add}</p>
           <p className="pt-3 text-center font-semibold">{t.other}</p>

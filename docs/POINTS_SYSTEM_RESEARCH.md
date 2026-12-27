@@ -242,24 +242,24 @@ Analyse comparative basée sur :
 
 Basé sur l'analyse, voici les ratios optimaux :
 
-| Activité | Points QP | Justification |
+| Activité | Points XP | Justification |
 |---|---|---|
-| **Session de focus (25 min)** | 50 QP | Référence Forest + bonus engagement |
-| **Session de focus (50 min)** | 120 QP | Bonus pour sessions longues (x1.2) |
-| **Objectif quotidien atteint** | 100 QP | Récompense de complétion |
-| **Activité physique (30 min)** | 40 QP | Aligné avec Samsung Health |
-| **Marche (10 000 pas)** | 30 QP | Référence Samsung Health |
-| **Méditation (10 min)** | 25 QP | Aligné avec Headspace |
-| **Habitudes quotidiennes (par habitude)** | 15 QP | Référence Habitica |
-| **Social (interaction/partage)** | 10 QP | Encourager le social |
-| **Connexion quotidienne** | 5 QP | Récompense de base |
+| **Session de focus (25 min)** | 50 XP | Référence Forest + bonus engagement |
+| **Session de focus (50 min)** | 120 XP | Bonus pour sessions longues (x1.2) |
+| **Objectif quotidien atteint** | 100 XP | Récompense de complétion |
+| **Activité physique (30 min)** | 40 XP | Aligné avec Samsung Health |
+| **Marche (10 000 pas)** | 30 XP | Référence Samsung Health |
+| **Méditation (10 min)** | 25 XP | Aligné avec Headspace |
+| **Habitudes quotidiennes (par habitude)** | 15 XP | Référence Habitica |
+| **Social (interaction/partage)** | 10 XP | Encourager le social |
+| **Connexion quotidienne** | 5 XP | Récompense de base |
 
 ### Plafonds anti-abus
 
 | Limite | Valeur | Justification |
 |---|---|---|
-| **QP max par jour (gratuit)** | 500 QP | Évite le farming excessif |
-| **QP max par jour (premium)** | 800 QP | Incitation premium |
+| **XP max par jour (gratuit)** | 500 XP | Évite le farming excessif |
+| **XP max par jour (premium)** | 800 XP | Incitation premium |
 | **Sessions de focus max/jour** | 8 sessions (200 min) | Au-delà = diminishing returns |
 | **Activité physique max/jour** | 120 min comptés | Évite le triche GPS |
 | **Cooldown entre sessions focus** | 5 min | Évite le spam |
@@ -303,11 +303,11 @@ Basé sur l'analyse, voici les ratios optimaux :
 Les multiplicateurs sont **additifs**, pas multiplicatifs (évite l'explosion) :
 
 ```
-QP final = QP base × (1 + sum of all active bonuses)
+XP final = XP base × (1 + sum of all active bonuses)
 ```
 
 Exemple : Streak 30 jours (x1.5) + Weekend (x1.25) + Early Bird (x1.3)  
-= QP base × (1 + 0.5 + 0.25 + 0.3) = QP base × 2.05
+= XP base × (1 + 0.5 + 0.25 + 0.3) = XP base × 2.05
 
 **Plafond multiplicateur** : x3.0 maximum (même avec tous les bonus stackés)
 
@@ -319,7 +319,7 @@ Exemple : Streak 30 jours (x1.5) + Weekend (x1.25) + Early Bird (x1.3)
 
 | Ressource | Gratuit | Premium |
 |---|---|---|
-| QP max/jour | 500 | 800 |
+| XP max/jour | 500 | 800 |
 | Sessions focus max/jour | 8 | 12 |
 | Activité physique max/jour | 120 min | 180 min |
 | Interactions sociales max/jour | 20 | 50 |
@@ -339,19 +339,19 @@ Exemple : Streak 30 jours (x1.5) + Weekend (x1.25) + Early Bird (x1.3)
 |---|---|
 | > 20 sessions focus/jour | Flag + review |
 | Activité physique > 300 min/jour | Plafond + warning |
-| GPS spoofing détecté | QP annulés + avertissement |
+| GPS spoofing détecté | XP annulés + avertissement |
 | Comportement bot-like | CAPTCHA + review |
 
 ### 6.4 Diminishing Returns
 
-Au-delà de certains seuils, les QP gagnés diminuent :
+Au-delà de certains seuils, les XP gagnés diminuent :
 
 | Seuil | Efficacité |
 |---|---|
-| 0-200 QP | 100% |
-| 200-400 QP | 75% |
-| 400-500 QP | 50% |
-| 500+ QP (gratuit) | 0% (plafond) |
+| 0-200 XP | 100% |
+| 200-400 XP | 75% |
+| 400-500 XP | 50% |
+| 500+ XP (gratuit) | 0% (plafond) |
 
 ---
 
@@ -359,7 +359,7 @@ Au-delà de certains seuils, les QP gagnés diminuent :
 
 ### 7.1 Paliers de Niveaux
 
-| Niveau | QP cumulés requis | Titre | Récompense débloquée |
+| Niveau | XP cumulés requis | Titre | Récompense débloquée |
 |---|---|---|---|
 | 1 | 0 | Novice | Avatar de base |
 | 2 | 100 | Apprenti | Thème couleur #1 |
@@ -382,10 +382,10 @@ Au-delà de certains seuils, les QP gagnés diminuent :
 La progression suit une courbe **logarithmique** (facile au début, plus dur ensuite) :
 
 ```
-QP requis pour niveau N = 100 × N^1.5
+XP requis pour niveau N = 100 × N^1.5
 ```
 
-| Niveau | QP requis (formule) | QP cumulés |
+| Niveau | XP requis (formule) | XP cumulés |
 |---|---|---|
 | 1 | 100 | 100 |
 | 5 | 1 118 | ~2 500 |
@@ -423,10 +423,10 @@ En combinant le meilleur de chaque app :
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│              POCKET QUEST v2 : SYSTÈME QP               │
+│              POCKET QUEST v2 : SYSTÈME XP               │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
-│  BASE : Points QP (inspiré Duolingo XP)                 │
+│  BASE : Points XP (inspiré Duolingo XP)                 │
 │  ├── Gagnés par activités (focus, sport, méditation)    │
 │  ├── Ratios calibrés (voir section 4)                   │
 │  └── Plafond quotidien (500 gratuit / 800 premium)      │
@@ -451,7 +451,7 @@ En combinant le meilleur de chaque app :
 │  ├── Plafonds quotidiens par activité                  │
 │  ├── Cooldowns entre actions                            │
 │  ├── Détection de triche                                │
-│  └── Diminishing returns après 200 QP/jour              │
+│  └── Diminishing returns après 200 XP/jour              │
 │                                                         │
 │  RÉCOMPENSES : Cosmétiques + fonctionnelles             │
 │  ├── Thèmes, icônes, animations, avatars                │
@@ -469,13 +469,13 @@ En combinant le meilleur de chaque app :
 
 ### 8.2 Pourquoi ce système est optimal
 
-1. **Engagement quotidien** : Le streak + la connexion quotidienne (5 QP) créent une habitude
-2. **Satisfaction immédiate** : Chaque activité donne des QP visibles avec animation
+1. **Engagement quotidien** : Le streak + la connexion quotidienne (5 XP) créent une habitude
+2. **Satisfaction immédiate** : Chaque activité donne des XP visibles avec animation
 3. **Progression long terme** : Les 100 niveaux avec récompenses maintiennent l'intérêt
 4. **Bienveillance** : Pas de punition, streak shield, objectifs flexibles
 5. **Anti-abus robuste** : Plafonds, cooldowns, diminishing returns
 6. **Montréal-friendly** : Le système est équitable (pas de pay-to-win)
-7. **Simple à comprendre** : QP → Niveaux → Récompenses (3 concepts)
+7. **Simple à comprendre** : XP → Niveaux → Récompenses (3 concepts)
 
 ### 8.3 KPIs de succès
 

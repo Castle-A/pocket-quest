@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useDay } from "@/day/day-context";
-import { petLevel } from "@/day/wallet";
+import { petLevel } from "@/day/care";
 import type { PetScene } from "./scene";
 
 const GESTURES = ["pointermove", "pointerdown", "scroll", "keydown"] as const;
@@ -17,7 +17,7 @@ const firstGesture = (signal: AbortSignal) =>
 export function PetCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<PetScene | null>(null);
-  const { day, scrolls } = useDay();
+  const { day, meals } = useDay();
   const level = petLevel(day);
   const firstLevel = useRef(level);
 
@@ -56,8 +56,8 @@ export function PetCanvas() {
   }, [level]);
 
   useEffect(() => {
-    if (scrolls > 0) scene.current?.nap();
-  }, [scrolls]);
+    if (meals > 0) scene.current?.eat();
+  }, [meals]);
 
   return <canvas ref={canvas} aria-hidden="true" className="pet-canvas pointer-events-none fixed top-0 left-0 z-20" />;
 }

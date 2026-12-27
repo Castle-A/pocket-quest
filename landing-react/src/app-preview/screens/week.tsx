@@ -3,8 +3,8 @@ import { Icon } from "../icons";
 import { PetPicture } from "../pet-picture";
 import { Phone, TabBar } from "../phone";
 
-/** Blocks of 10 minutes, Monday to Sunday: 4 h 40 earned, 2 h 50 scrolled. */
-const EARNED = [4, 3, 5, 4, 3, 6, 3];
+/** Blocks of 10 minutes, Monday to Sunday: 4 h 40 away from the screen, 2 h 50 scrolling. */
+const AWAY = [4, 3, 5, 4, 3, 6, 3];
 const SCROLLED = [3, 2, 4, 2, 2, 3, 1];
 
 function Column({ height, color }: { height: number; color: string }) {
@@ -36,13 +36,13 @@ export function WeekScreen({ t, tabs, label }: { t: AppText["week"]; tabs: AppTe
         <div className="px-6 pt-2">
           <p className="app-title">{t.title}</p>
           <div className="mt-7 flex gap-4">
-            <Total value={t.earnedTotal} name={t.earned} color="bg-cobalt" />
+            <Total value={t.awayTotal} name={t.away} color="bg-cobalt" />
             <Total value={t.scrolledTotal} name={t.scrolled} color="bg-coral" />
           </div>
           <div className="mt-7 flex h-52 items-end gap-3 border-b-2 border-ink">
-            {EARNED.map((earned, i) => (
+            {AWAY.map((away, i) => (
               <span key={i} className="flex flex-1 items-end gap-1 pb-1">
-                <Column height={earned} color="bg-cobalt" />
+                <Column height={away} color="bg-cobalt" />
                 <Column height={SCROLLED[i]} color="bg-coral" />
               </span>
             ))}

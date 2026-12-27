@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Level } from "@/day/wallet";
+import type { Level } from "@/day/care";
 import { createPet } from "./model";
 import { createPace } from "./pace";
 import { placeOf, type Stop } from "./path";
@@ -12,10 +12,11 @@ const MARGIN = 1.75;
 const IDLE_FRAME_MS = 30;
 /** Which way it looks in each section, from the hero to the footer. */
 const YAW = [-0.35, -0.3, 0.45, -0.35, 0];
-const NAP_SECONDS = 2.4;
+/** Three pecks in a row. */
+const MEAL_SECONDS = 1.2;
 
 type Options = { canvas: HTMLCanvasElement; stops: HTMLElement[]; still: boolean; onReady: () => void; onSlow: () => void };
-export type PetScene = { setLevel: (level: Level) => void; nap: () => void; dispose: () => void };
+export type PetScene = { setLevel: (level: Level) => void; eat: () => void; dispose: () => void };
 
 function readStops(places: HTMLElement[]): Stop[] {
   return places.map((place) => {
@@ -52,7 +53,7 @@ export function createScene({ canvas, stops, still, onReady, onSlow }: Options):
   const look = { x: 0, y: 0 };
   let level: Level | null = null;
   let jumpAt = -10;
-  let napAt = -10;
+  let ateAt = -10;
   let frame = 0;
   const tooSlow = createPace();
   let last = 0;
@@ -76,7 +77,8 @@ export function createScene({ canvas, stops, still, onReady, onSlow }: Options):
     frame = requestAnimationFrame(draw);
     const time = now / 1000;
     const jump = Math.min(1, (time - jumpAt) / 0.7);
-    const calm = scrollY === scrolled && jump === 1 && Math.abs(pointer.x - look.x) + Math.abs(pointer.y - look.y) < 0.02;
+    const eating = !still && time - ateAt < MEAL_SECONDS;
+    const calm = scrollY === scrolled && jump === 1 && !eating && Math.abs(pointer.x - look.x) + Math.abs(pointer.y - look.y) < 0.02;
     if (calm && (!shown || now - last * 1000 < IDLE_FRAME_MS)) return;
     if (!calm && tooSlow(now)) return onSlow();
     const delta = Math.min(time - last, 0.05);
@@ -97,7 +99,7 @@ export function createScene({ canvas, stops, still, onReady, onSlow }: Options):
     if (!shown) return;
 
     const hop = still ? 0 : Math.sin(jump * Math.PI);
-    const napping = time - napAt < NAP_SECONDS;
+    const peck = eating ? Math.sin(((time - ateAt) / MEAL_SECONDS) * Math.PI * 3) ** 2 : 0;
     const breathe = still ? 0 : Math.sin(time * 2.2);
     const follow = 1 - Math.exp(-delta * 6);
     look.x += ((still ? 0 : pointer.x) - look.x) * follow;
@@ -107,11 +109,11 @@ export function createScene({ canvas, stops, still, onReady, onSlow }: Options):
     canvas.style.transform = `translate(${spot.x - side / 2}px, ${spot.y - side / 2}px)`;
     holder.position.y = hop * unit * 4 + breathe * unit * 0.15;
     holder.scale.set(unit * (1 - hop * 0.05), unit * (1 + hop * 0.08 + breathe * 0.008), unit);
-    holder.rotation.set(0.16 + look.y * 0.18 + (napping ? 0.18 : 0), yaw + look.x * 0.45 + (still ? 0 : flying * 1.2), still ? 0 : hop * 0.12);
+    holder.rotation.set(0.16 + look.y * 0.18 + peck * 0.55, yaw + look.x * 0.45 + (still ? 0 : flying * 1.2), still ? 0 : hop * 0.12);
 
     const blink = !still && time % 4.3 < 0.13;
-    pet.eyes.scale.y = napping || blink ? 0.2 : 1;
-    pet.eyes.position.y = napping || blink ? 1.4 : 0;
+    pet.eyes.scale.y = blink ? 0.2 : 1;
+    pet.eyes.position.y = blink ? 1.4 : 0;
     const flap = still ? 0.12 : 0.12 + (hop + flying) * (0.6 + Math.sin(time * 28) * 0.5);
     pet.wings[0].rotation.z = flap;
     pet.wings[1].rotation.z = -flap;
@@ -137,8 +139,8 @@ export function createScene({ canvas, stops, still, onReady, onSlow }: Options):
       level = next;
       pet.dress(next);
     },
-    nap: () => {
-      napAt = performance.now() / 1000;
+    eat: () => {
+      ateAt = performance.now() / 1000;
     },
     dispose: () => {
       cancelAnimationFrame(frame);

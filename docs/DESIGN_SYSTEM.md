@@ -4,20 +4,20 @@ Les écrans sont dessinés en code, dans `landing-react/src/app-preview/`. Ce do
 
 ## Principes
 
-1. **Un écran, une question.** « Il me reste combien ? », « Scroller combien de temps ? ». La réponse est ce qu'on voit en premier.
+1. **Un écran, une question.** « Comment va mon poussin ? », « Je fais quoi à la place ? ». La réponse est ce qu'on voit en premier.
 2. **Le poussin montre l'état.** Il est dans l'œuf, il grandit, il dort pendant le focus. Il n'est jamais triste et ne culpabilise personne.
-3. **Refuser est aussi simple qu'accepter.** « Finalement non » et « Rester sur la version gratuite » sont toujours écrits en clair.
-4. **Tout se mesure en minutes.** Une minute gagnée est une minute de scroll. Les QP décrits dans le PRD restent un calcul interne.
+3. **Proposer, jamais interdire.** « Ouvrir quand même » et « Rester sur la version gratuite » sont toujours écrits en clair.
+4. **Les XP nourrissent, elles n'achètent rien.** Le temps loin de l'écran donne des XP pour le poussin. Jamais de temps d'écran en échange.
 
 ## Couleurs
 
 | Nom | Valeur | Rôle |
 | :-- | :-- | :-- |
-| Cobalt | `#2447f9` | Marque, sélection, minutes gagnées |
+| Cobalt | `#2447f9` | Marque, sélection, XP, temps loin de l'écran |
 | Crème | `#fbf6e9` | Fond des écrans de lecture |
 | Encre | `#14130f` | Texte, bouton principal, écran de focus |
 | Soleil | `#ffc931` | Poussin, sol, récompense |
-| Corail | `#ff7a66` | Minutes scrollées, série en cours |
+| Corail | `#ff7a66` | Temps passé à scroller, série en cours |
 | Ciel | `#9db4ff` | Taches de l'œuf, écran du poussin |
 
 - Le poussin est jaune : sur un fond soleil, il est toujours posé devant du cobalt.
@@ -32,7 +32,7 @@ Les écrans sont dessinés en code, dans `landing-react/src/app-preview/`. Ce do
 | Bricolage Grotesque | Titres (800), boutons (700), texte (400 à 600) |
 | Jersey 10 | Chiffres et durées seulement |
 
-Tailles sur un écran de 393 points de large : 11,5 (onglets), 13,5, 15,5, 17,5 (texte), 25 et 31 (titres), 49 (accroche), 98 (minutes).
+Tailles sur un écran de 393 points de large : 11,5 (onglets), 13,5, 15,5, 17,5 (texte), 25 et 31 (titres), 49 (accroche), 98 (XP).
 
 ## Espaces et formes
 
@@ -47,12 +47,12 @@ Tailles sur un écran de 393 points de large : 11,5 (onglets), 13,5, 15,5, 17,5 
 | Composant | Fichier | Règle |
 | :-- | :-- | :-- |
 | Téléphone | `phone.tsx` | Mise en page sur 393 points, agrandie ou réduite d'un bloc |
-| Jauge en blocs | `blocks.tsx` | Plein : disponible. Pâle : dépensé. Gris : à gagner |
+| Jauge en blocs | `blocks.tsx` | Plein : XP à donner. Pâle : déjà mangées. Gris : reste à gagner |
 | Icônes | `icons.tsx` | Dessinées sur une grille de 11 × 11 pixels |
 | Poussin | `pet-picture.tsx` | Six poses : œuf, poussin, bandeau, couronne, endormi, content |
 
 ## Mouvement
 
-- Une animation répond toujours à une action : cocher, dépenser, changer d'étape.
+- Une animation répond toujours à une action : cocher, nourrir, changer d'étape.
 - Durée de 150 à 500 ms, sans rebond sur les éléments d'interface.
 - Avec « réduire les animations », tout change d'état sans mouvement.

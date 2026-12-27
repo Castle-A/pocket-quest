@@ -13,10 +13,17 @@
 Les réseaux sociaux sont conçus pour **maximiser le temps d'attention**. Les utilisateurs passent en moyenne 2h30/jour sur les social media (2024), souvent sans en avoir conscience. Les solutions existantes (Digital Wellbeing, Screen Time) sont des **bloqueurs passifs** : elles ne motivent pas positivement.
 
 ### 1.2 La Solution
-**Pocket Quest** transforme la réduction du temps d'écran en **jeu récompensant**. L'utilisateur gagne des minutes de "temps social" en accomplissant des activités saines. C'est un **système de récompenses positif** (pas une punition).
+**QuestPocket** aide à gérer son temps de scroll en le **remplaçant** par autre chose : un livre, une randonnée, un repas entre amis, une bonne nuit.
+
+1. L'utilisateur choisit le temps d'écran qu'il vise et les applis qu'il veut moins ouvrir.
+2. Au moment d'en ouvrir une, QuestPocket propose d'abord une activité loin de l'écran. Il reste libre d'ouvrir l'appli.
+3. Chaque activité rapporte des XP.
+4. Les XP nourrissent son animal, le font grandir et débloquent ses tenues.
+
+**Ce que QuestPocket n'est pas** : un jeu où l'on gagne du temps de scroll. Les XP n'achètent jamais de temps d'écran, et l'app est faite pour être vite refermée.
 
 ### 1.3 Le Tagline
-> *"Gagne ton temps de scroll."*
+> *"Troque ton scroll."*
 
 ### 1.4 Les Valeurs
 - **Positif** : On récompense le bon comportement, on ne punit pas le mauvais
@@ -74,14 +81,14 @@ Possibilité de scinder en 2 apps :
 
 | Aspect | Détail |
 |---|---|
-| **Principe** | Chaque activité saine rapporte des "Quest Points" (QP) : système gamifié inspiré Duolingo + Samsung Health |
-| **Ratios principaux** | Focus 25min = 50 QP • Marche 10k pas = 30 QP • Sport 30min = 40 QP • Méditation 10min = 25 QP |
-| **Plafond journalier** | 500 QP (gratuit) / 800 QP (premium) : mécanique anti-abus |
+| **Principe** | Chaque activité saine rapporte des points d'expérience (XP) : système gamifié inspiré Duolingo + Samsung Health |
+| **Ratios principaux** | Focus 25min = 50 XP • Marche 10k pas = 30 XP • Sport 30min = 40 XP • Méditation 10min = 25 XP |
+| **Plafond journalier** | 500 XP (gratuit) / 800 XP (premium) : mécanique anti-abus |
 | **Multiplicateurs** | Streak (x1.0 → x2.0) • Weekend (x1.25) • Early Bird (x1.3) • Comeback (x1.5) • Social (x1.2) |
 | **Stack multiplicateur** | Additif, plafond x3.0 |
 | **Streak Shield** | Filet de sécurité : 1/semaine (gratuit), 3/semaine (premium) |
-| **Diminishing Returns** | Après 200 QP/jour : efficacité réduite à 75%, puis 50% après 400 QP |
-| **Niveaux** | 100 niveaux avec progression logarithmique (100 × N^1.5 QP requis) |
+| **Diminishing Returns** | Après 200 XP/jour : efficacité réduite à 75%, puis 50% après 400 XP |
+| **Niveaux** | 100 niveaux avec progression logarithmique (100 × N^1.5 XP requis) |
 | **Récompenses** | Cosmétiques (thèmes, icônes, animations, avatars) + fonctionnelles (shields, stats) |
 
 **Philosophie v2** : Bienveillant mais engageant, inspiré Headspace (pas de punishment) + Duolingo (streaks addictifs) + Forest (récompenses tangibles) + Samsung Health (objectifs flexibles)
@@ -101,16 +108,16 @@ Possibilité de scinder en 2 apps :
 - **iOS** : Intégration ScreenTime API (iOS 16+ uniquement, limitation Apple)
 - **Android** : UsageStats API + Device Admin (plus flexible)
 - **Personnalisation** : Durée (15min à 4h), whitelist d'apps, "panic button" après 10 min de rafraîchissement de la jauge
-- **Gamification** : Chaque session focus complète rapporte des QP bonus
+- **Gamification** : Chaque session focus complète rapporte des XP bonus
 
 ### 3.5 Série hebdomadaire (streak)
 - **Règle** : Compléter minimum 5 objectifs/jour = streak continues
 - **Reset** : Lundi matin (chaque semaine est un "chapitre")
-- **Récompense weekend** : Si streak maintenue 5/7j → bonus QP x2 le samedi + dimanche
+- **Récompense weekend** : Si streak maintenue 5/7j → bonus XP x2 le samedi + dimanche
 - **Perte** : Briser le streak = streak reprend à 0 (mais pas de punition, messages d'encouragement)
 
 ### 3.6 Plafond de sommeil
-- 8h de sommeil = plafond maximum de QP "sommeil" (480 QP)
+- 8h de sommeil = plafond maximum de XP "sommeil" (480 XP)
 - Dormir plus de 8h ne rapporte pas plus (message éducatif : "le sur-somme n'est pas mieux !")
 - 8h est un objectif sain recommandé par l'OMS
 - Sleep tracking via HealthKit / Google Fit (automatique) ou input manuel
@@ -120,14 +127,14 @@ Possibilité de scinder en 2 apps :
 Voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) et les [dix écrans](WIREFRAMES.md).
 
 - **Style** : aplats cobalt, soleil et crème, grands chiffres en pixels, une action par écran
-- **Poussin** : fait de cubes, il change avec les minutes gagnées et n'est jamais triste ni culpabilisant
+- **Poussin** : fait de cubes, il vit et grandit avec les XP et n'est jamais triste ni culpabilisant
 - **Accessibilité** : contraste WCAG AA, textes de 11 points au minimum, cibles de 44 points, VoiceOver et TalkBack, mouvements réduits respectés
 
 ### 3.8 Widgets
 - **iOS 17+** : Widgets interactifs (Home + Lock Screen)
 - **Android 14+** : Material You widgets
 - **Widgets disponibles** :
-  - Progression du jour (QP gagnés / objectif)
+  - Progression du jour (XP gagnés / objectif)
   - Rappel eau (avec bouton "j'ai bu" sur le widget)
   - Streak counter
   - Dernière activité enregistrée
@@ -137,7 +144,7 @@ Voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) et les [dix écrans](WIREFRAMES.md).
 - **Prix** : €2.99/mois ou €19.99/an (-44%) : prix ajusté pour maximiser la conversion
 - **Essai gratuit** : 7 jours
 - **Inclus** :
-  - QP illimités (800/jour au lieu de 500)
+  - XP illimités (800/jour au lieu de 500)
   - 3 Streak Shields/semaine (au lieu de 1)
   - Level system complet (100 niveaux)
   - AI Coach illimité
@@ -147,7 +154,7 @@ Voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) et les [dix écrans](WIREFRAMES.md).
   - Ambiances sonores premium
   - Support prioritaire
   - Pas de publicité
-- **Free tier** : Système de points basique (500 QP/jour) + streak + 1 thème + 1 widget + 1 Streak Shield/semaine (pas d'IA, pas de level system complet)
+- **Free tier** : Système de points basique (500 XP/jour) + streak + 1 thème + 1 widget + 1 Streak Shield/semaine (pas d'IA, pas de level system complet)
 
 ### 3.10 AI Version (AI Coach)
 - **Technologie** : petit modèle de langage, type GPT-4o mini (coût faible, réponse rapide)
@@ -166,13 +173,13 @@ Voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) et les [dix écrans](WIREFRAMES.md).
 - **Partage de créature** : On peut "rendre visite" à l'avatar d'un ami
 - **Défis groupés** : "30 amis marchent 10K pas ensemble pendant 7j"
 - **Pas de publicité dans le feed communautaire**
-- **Privacy first** : On ne voit jamais le temps d'écran réel des amis, juste les QP
+- **Privacy first** : On ne voit jamais le temps d'écran réel des amis, juste les XP
 
 ### 3.12 Level System v2 : 100 Niveaux (Premium)
 
-> Formule : `QP requis pour niveau N = 100 × N^1.5`
+> Formule : `XP requis pour niveau N = 100 × N^1.5`
 
-| Niveau | QP cumulés | Titre | Récompense |
+| Niveau | XP cumulés | Titre | Récompense |
 |---|---|---|---|
 | 1 | 0 | Novice | Avatar de base |
 | 2 | 100 | Apprenti | Thème couleur #1 |
@@ -204,7 +211,7 @@ Voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) et les [dix écrans](WIREFRAMES.md).
 ### 3.15 Lockscreen Social (Quality Time Focus)
 - **Principe** : Deux amis à proximité (Bluetooth LE) qui activent ensemble le focus mode
 - **Effet** : Leurs écrans de verrouillage affichent leurs deux avatars ensemble
-- **Récompense** : Si les deux restent en focus pendant la durée → bonus QP x2 pour les deux
+- **Récompense** : Si les deux restent en focus pendant la durée → bonus XP x2 pour les deux
 - **Cas d'utilisation** : Étudiants qui révisent ensemble, couples, amis au restaurant
 
 ### 3.16 Relancer un ami absent
@@ -361,7 +368,7 @@ lib/
 └──────────────────┘       ├──────────────────┤
          │ 1:N             │ id (PK)          │
          ├─────────────────│ name             │
-         │                 │ qp_per_unit      │
+         │                 │ xp_per_unit      │
          │                 │ unit             │
          │                 │ max_daily        │
          │                 │ icon             │
@@ -375,9 +382,9 @@ lib/
 │ id (PK, UUID)    │──1:1──│ id (PK, UUID)    │
 │ user_id (FK)     │       │ daily_log_id(FK) │
 │ date             │       │ activity_type_id │
-│ total_qp         │       │ quantity         │
-│ qp_used          │       │ qp_earned        │
-│ qp_remaining     │       │ source           │
+│ total_xp         │       │ quantity         │
+│ xp_used          │       │ xp_earned        │
+│ xp_remaining     │       │ source           │
 │ streak_day       │       (auto/manual)       │
 │ streak_active    │       │ created_at       │
 │ goal_met         │       └──────────────────┘
@@ -391,8 +398,8 @@ lib/
 │ id (PK, UUID)    │       │ ended_at         │
 │ user_id (FK)     │       │ duration_min     │
 │ week_number      │       │ completed        │
-│ year             │       │ qp_earned        │
-│ days_completed[] │       │ qp_used          │
+│ year             │       │ xp_earned        │
+│ days_completed[] │       │ xp_used          │
 │ current_streak   │       └──────────────────┘
 │ best_streak      │
 │ is_active        │       ┌──────────────────┐
@@ -448,14 +455,14 @@ CREATE TABLE avatars (
 CREATE TABLE activity_types (
     id SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
-    qp_per_unit INTEGER NOT NULL,
+    xp_per_unit INTEGER NOT NULL,
     unit VARCHAR(20) NOT NOT NULL, -- 'minute', 'hour', 'session', 'liter'
     max_daily INTEGER, -- NULL = no limit
     icon VARCHAR(50)
 );
 
 -- Seed data for activity types
-INSERT INTO activity_types (name, qp_per_unit, unit, max_daily, icon) VALUES
+INSERT INTO activity_types (name, xp_per_unit, unit, max_daily, icon) VALUES
     ('sleep', 1, 'minute', 480, 'moon.stars'),       -- 8h max
     ('sport', 2, 'minute', 300, 'figure.run'),          -- 5h max
     ('reading', 1.5, 'minute', 180, 'book.fill'),       -- 3h max
@@ -470,9 +477,9 @@ CREATE TABLE daily_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     date DATE NOT NULL,
-    total_qp INTEGER DEFAULT 0,
-    qp_used INTEGER DEFAULT 0,
-    qp_remaining INTEGER DEFAULT 0,
+    total_xp INTEGER DEFAULT 0,
+    xp_used INTEGER DEFAULT 0,
+    xp_remaining INTEGER DEFAULT 0,
     goal_met BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
@@ -484,7 +491,7 @@ CREATE TABLE activity_entries (
     daily_log_id UUID NOT NULL REFERENCES daily_logs(id) ON DELETE CASCADE,
     activity_type_id INTEGER NOT NULL REFERENCES activity_types(id),
     quantity DECIMAL NOT NULL,
-    qp_earned INTEGER NOT NULL,
+    xp_earned INTEGER NOT NULL,
     source VARCHAR(20) DEFAULT 'manual', -- 'auto', 'manual', 'estimate'
     notes TEXT,
     recorded_at TIMESTAMPTZ DEFAULT NOW()
@@ -510,8 +517,8 @@ CREATE TABLE focus_sessions (
     planned_duration_min INTEGER NOT NULL,
     actual_duration_min INTEGER,
     completed BOOLEAN DEFAULT false,
-    qp_earned INTEGER DEFAULT 0,
-    qp_used INTEGER DEFAULT 0,
+    xp_earned INTEGER DEFAULT 0,
+    xp_used INTEGER DEFAULT 0,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -561,7 +568,7 @@ CREATE INDEX idx_reminders_user ON reminders(user_id) WHERE is_active = true;
 
 ### 6.1 Écrans
 
-Dix écrans sont dessinés : bienvenue, aujourd'hui, avant d'ouvrir une appli, focus, guilde, semaine, coach, poussin, réglages, version Plus.
+Dix écrans sont dessinés : bienvenue, aujourd'hui, à la place d'une appli, focus, guilde, semaine, coach, poussin, réglages, version Plus.
 
 Restent à dessiner : connexion, ajout manuel d'une activité, fin de session focus, notifications, chat de guilde (V3).
 
@@ -637,7 +644,7 @@ Restent à dessiner : connexion, ajout manuel d'une activité, fin de session fo
 |---|---|---|
 | **Inscription/Connexion** | P0 | Email + Apple ID (iOS), Google Sign-in (Android) |
 | **Système de points basique** | P0 | 5 activity types (sleep, sport, reading, water, focus) |
-| **Home Dashboard** | P0 | Aujourd'hui QP, avatar, streak, ajouter activité |
+| **Home Dashboard** | P0 | Aujourd'hui XP, avatar, streak, ajouter activité |
 | **Input manuel d'activités** | P0 | Pas de HealthKit/Fit : 100% manuel en MVP |
 | **Streak hebdomadaire** | P0 | Simple compteur jours, reset lundi |
 | **Design Tamagotchi basique** | P0 | 3 stades du personnage, voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) |
@@ -687,8 +694,8 @@ Restent à dessiner : connexion, ajout manuel d'une activité, fin de session fo
 
 | Feature | Priority | Notes |
 |---|---|---|
-| Wear OS companion App | P1 | Watch face avec avatar + QP |
-| Apple Watch complication | P1 | Widget montre avec QP du jour |
+| Wear OS companion App | P1 | Watch face avec avatar + XP |
+| Apple Watch complication | P1 | Widget montre avec XP du jour |
 | Level System (1-50) | P1 | Déblocage de contenus, badges |
 | AI Coach v2 (conversations) | P1 | Chat temps réel, analyse de patterns |
 | Bluetooth Social Focus | P2 | Lockscreen mutuel avec amis |
@@ -697,7 +704,7 @@ Restent à dessiner : connexion, ajout manuel d'une activité, fin de session fo
 | Add-on Aesthetics (6+ thèmes) | P2 | |
 | Android Widgets | P2 | Material You |
 | Motivational Quotes engine | P3 | Quotes customisées par IA |
-| Referral System | P2 | "Invite un ami → 200 QP pour les deux" |
+| Referral System | P2 | "Invite un ami → 200 XP pour les deux" |
 
 **Livrable V2** : Rétention D30 > 25%, 10-50K users
 
@@ -829,7 +836,7 @@ Le projet devient rentable en **mois 4-5** (après lancement V1), en supposant 5
 
 | App | Forces | Faiblesses | Différence Pocket Quest |
 |---|---|---|---|
-| **Forest** | Simple, focus tree planting | Pas de social media link, pas de gamification récompense concrète | Relie les QP au temps social réel |
+| **Forest** | Simple, focus tree planting | Pas de social media link, pas de gamification récompense concrète | Remplace l'écran par des activités réelles et fait vivre un animal |
 | **Opal** | Screen Time API native, bloqueur puissant | Design austère, pas ludique, abonnement cher | Design Tamagotchi + récompense positive |
 | **One Sec** | Intervention au moment d'ouvrir l'app | Pas de gamification, réactif pas proactif | Proactif + récompense |
 | **Flora** | Social, planting trees | Les arbres meurent sans focus (punition) | Pas de punition, récompense |
@@ -858,11 +865,11 @@ Le projet devient rentable en **mois 4-5** (après lancement V1), en supposant 5
 
 | Terme | Définition |
 |---|---|
-| **QP** | Quest Points, l'unité de monnaie de l'app |
+| **XP** | XP, l'unité de monnaie de l'app |
 | **Streak** | Série de jours consécutifs où l'objectif est atteint |
 | **Focus Mode** | Période de concentration où les distractions sont bloquées |
 | **Guild** | Espace communautaire de l'app |
-| **Daily Log** | Journal quotidien des activités et QP |
+| **Daily Log** | Journal quotidien des activités et XP |
 | **Avatar** | Personnage qui représente le joueur |
 | **Creatures Types** | egg, baby, kid, adult, legendary |
 
