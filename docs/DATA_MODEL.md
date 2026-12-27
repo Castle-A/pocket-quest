@@ -3,7 +3,7 @@
 > **Version** : 1.0  
 > **Date** : 2026-02-06  
 > **Database** : PostgreSQL 16  
-> **ORM** : Prisma (backend) / Drift (Flutter, MVP)
+> **ORM** : Prisma (backend). Stockage local : Hive (MVP) puis SQLite
 
 ---
 
