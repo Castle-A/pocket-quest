@@ -26,7 +26,7 @@ Cinq onglets : Journée, Focus, Guilde, Semaine, Coach. Le poussin s'ouvre en le
 | Coach | Je pourrais faire quoi ? | Ajouter une habitude | Pas assez de données : il le dit. Aucun avis médical |
 | Poussin | Il en est où ? | Changer de tenue | Tenue verrouillée : niveau nécessaire affiché |
 | Réglages | Comment régler le plafond ? | Déplacer le plafond | Effacer demande une confirmation |
-| Plus | Qu'est-ce que ça ajoute ? | Essayer 7 jours | Prix, durée et retour à la version gratuite visibles sans défiler |
+| Plus | Qu'est-ce que ça ajoute ? | Être prévenu du lancement | Aucun prix affiché avant le lancement. Ensuite : prix, durée et version gratuite visibles sans défiler |
 
 ## Restent à dessiner
 

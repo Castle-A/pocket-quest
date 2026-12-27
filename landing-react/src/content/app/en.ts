@@ -10,7 +10,7 @@ export const en = {
   coach: { title: "Coach", hello: "You scroll most on Wednesday afternoons.", question: "What could I do instead?", answer: "Last Wednesday you walked at 5 pm and barely scrolled all evening. Same again?", card: "Walk, Wednesday 5 pm", add: "Add to Wednesday", other: "Another idea", note: "Habit tips, not medical advice" },
   wardrobe: { title: "Poussiki", level: "Level 7", next: "80 min to level 8", stages: ["Egg", "Chick", "Sporty", "King"], action: "Wear the crown" },
   settings: { title: "Settings", cap: "Daily ceiling", capValue: "60 min", health: "Steps and sleep", healthValue: "Connected", apps: "Limited apps", appsValue: "3", quiet: "Quiet evenings", dark: "Dark mode", language: "Language", languageValue: "English", export: "Export my data", erase: "Erase everything" },
-  plus: { title: "More room for your chick", points: ["Three shields a week instead of one", "Every outfit and every theme", "Full history of your weeks"], month: "Monthly", monthPrice: "€2.99", year: "Yearly", yearPrice: "€19.99", saving: "€1.67 a month", action: "Try 7 days for free", back: "Stay on the free version" },
+  plus: { title: "More room for your chick", points: ["Three shields a week instead of one", "Every outfit and every theme", "Full history of your weeks"], price: "The price will be announced at launch.", action: "Tell me at launch", back: "Stay on the free version" },
 };
 
 export type AppText = typeof en;

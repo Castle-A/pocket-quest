@@ -166,6 +166,21 @@
     }
   }
 
+  .hourglass {
+    justify-self: center;
+    cursor: pointer;
+    transition: scale 0.2s;
+  }
+  .hourglass:active {
+    scale: 0.97;
+  }
+  .hourglass canvas {
+    height: min(78svh, 40rem);
+    width: auto;
+    max-width: 78vw;
+    image-rendering: pixelated;
+  }
+
   [data-section] {
     overflow-x: clip;
   }

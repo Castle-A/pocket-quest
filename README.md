@@ -15,6 +15,7 @@ Visitors play one day of the app inside a phone on the page: tick what you did, 
 - **The screens are code, not pictures:** each one is a React component laid out on a 393 point grid, sharp at any size and translated with the rest of the site.
 - **Voxel pet in code:** the chick is described as cubes in TypeScript and drawn with Three.js, one draw call per body part. No 3D file to download.
 - **Light first:** still pictures of the chick come with the page. Three.js loads at the first gesture and draws on a small canvas that follows the chick.
+- **Sand that really falls:** a pixel hourglass, simulated grain by grain on a 31 by 53 grid, shows how long the visitor has been on the page.
 - **Three languages:** English, French and German, each with its own static page.
 - **Works for everyone:** the still pictures replace the 3D without WebGL, `prefers-reduced-motion` is respected, and the demo works with a keyboard.
 - **Launch list** through Netlify Forms, with a honeypot against spam.
@@ -28,7 +29,7 @@ cd landing-react
 npm install
 npm run dev        # http://localhost:3000
 npm run typecheck
-npm test           # rules of the demo, path of the pet
+npm test           # demo rules, path of the pet, falling sand
 npm run build      # static site in out/
 ```
 
@@ -38,6 +39,7 @@ npm run build      # static site in out/
 | :-- | :-- |
 | `day/` | Rules of the demo: minutes, daily ceiling, growth of the pet |
 | `app-preview/` | The phone, its icons and the ten screens of the app |
+| `hourglass/` | The hourglass: falling sand, drawing, visit clock |
 | `pet/` | The chick: cubes, 3D model, path along the page, drawing loop |
 | `content/` | All texts, one file per language |
 | `components/` | Page sections |

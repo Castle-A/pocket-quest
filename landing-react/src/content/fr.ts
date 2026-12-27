@@ -65,8 +65,15 @@ export const fr: Content = {
       coach: { title: "Coach", text: "Un échange court, qui finit par une habitude à ajouter au calendrier." },
       wardrobe: { title: "Poussin", text: "Quatre étapes, le prochain niveau et les tenues déjà gagnées." },
       settings: { title: "Réglages", text: "Le plafond du jour en premier, car c’est la règle du jeu. Les données s’exportent ou s’effacent." },
-      plus: { title: "Plus", text: "Les prix en entier, et une version gratuite qui reste vraiment utilisable." },
+      plus: { title: "Plus", text: "Ce que Plus ajoute, et une version gratuite qui reste vraiment utilisable." },
     },
+  },
+  time: {
+    title: "Le temps file, même ici",
+    text: "Un tour de sablier, c’est une minute. Touche-le pour le retourner.",
+    label: "passées sur cette page",
+    cost: "Dans l’app, ça coûterait {n} min.",
+    turn: "Retourner le sablier",
   },
   rules: {
     title: "Règles de la maison",

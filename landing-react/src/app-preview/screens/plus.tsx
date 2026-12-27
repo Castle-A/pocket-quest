@@ -1,7 +1,9 @@
 import type { AppText } from "@/content/app";
 import { Icon } from "../icons";
-import { PetPicture } from "../pet-picture";
+import { PetPicture, type Pose } from "../pet-picture";
 import { Phone } from "../phone";
+
+const OUTFITS: Pose[] = ["chick", "band", "crown"];
 
 export function PlusScreen({ t, label }: { t: AppText["plus"]; label: string }) {
   return (
@@ -17,16 +19,13 @@ export function PlusScreen({ t, label }: { t: AppText["plus"]; label: string }) 
             </li>
           ))}
         </ul>
-        <div className="mt-auto grid grid-cols-2 gap-3">
-          <p className="rounded-[4.5cqw] bg-cream/12 p-4">
-            {t.month}
-            <span className="mt-2 block font-pixel text-5xl leading-[.8]">{t.monthPrice}</span>
-          </p>
-          <p className="rounded-[4.5cqw] bg-sun p-4 text-ink">
-            {t.year}
-            <span className="mt-2 block font-pixel text-5xl leading-[.8]">{t.yearPrice}</span>
-            <span className="mt-2 block text-sm font-semibold">{t.saving}</span>
-          </p>
+        <div className="mt-auto rounded-[4.5cqw] bg-sun px-5 pt-2 pb-4 text-center text-ink">
+          <div className="flex justify-center">
+            {OUTFITS.map((pose) => (
+              <PetPicture key={pose} pose={pose} className="size-22 max-w-none" />
+            ))}
+          </div>
+          <p className="font-semibold">{t.price}</p>
         </div>
         <p className="app-button mt-4 bg-cream text-ink">{t.action}</p>
         <p className="pt-4 text-center font-semibold">{t.back}</p>

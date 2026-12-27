@@ -65,8 +65,15 @@ export const de: Content = {
       coach: { title: "Coach", text: "Ein kurzer Austausch, der mit einer Gewohnheit im Kalender endet." },
       wardrobe: { title: "Küken", text: "Vier Stufen, das nächste Level und die schon verdienten Outfits." },
       settings: { title: "Einstellungen", text: "Zuerst das Tageslimit, denn es ist die Spielregel. Daten lassen sich exportieren oder löschen." },
-      plus: { title: "Plus", text: "Preise ohne Kleingedrucktes und eine kostenlose Version, die brauchbar bleibt." },
+      plus: { title: "Plus", text: "Was Plus dazugibt, und eine kostenlose Version, die brauchbar bleibt." },
     },
+  },
+  time: {
+    title: "Die Zeit läuft, auch hier",
+    text: "Einmal durchgelaufen ist eine Minute um. Tippe auf die Sanduhr, um sie umzudrehen.",
+    label: "auf dieser Seite verbracht",
+    cost: "In der App würde das {n} Min. kosten.",
+    turn: "Sanduhr umdrehen",
   },
   rules: {
     title: "Hausregeln",

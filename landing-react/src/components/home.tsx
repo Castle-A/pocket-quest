@@ -8,6 +8,7 @@ import { Hero } from "./hero";
 import { Launch } from "./launch";
 import { Rules } from "./rules";
 import { Showcase } from "./showcase";
+import { TimeSection } from "./time-section";
 
 export function Home({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -18,6 +19,7 @@ export function Home({ lang }: { lang: Lang }) {
         <Hero lang={lang} t={t.hero} />
         <DaySection lang={lang} t={t.day} />
         <Showcase lang={lang} t={t.showcase} />
+        <TimeSection t={t.time} />
         <Rules t={t.rules} />
         <Faq t={t.faq} />
       </main>

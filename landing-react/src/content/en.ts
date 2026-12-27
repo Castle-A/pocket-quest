@@ -67,8 +67,15 @@ export const en = {
       coach: { title: "Coach", text: "A short exchange that ends with one habit to add to the calendar." },
       wardrobe: { title: "Chick", text: "Four stages, the next level, and the outfits already earned." },
       settings: { title: "Settings", text: "The daily ceiling first, because it is the rule of the game. Data can be exported or erased." },
-      plus: { title: "Plus", text: "Prices in full, and a free version that stays complete enough to use." },
+      plus: { title: "Plus", text: "What Plus adds, and a free version that stays complete enough to use." },
     },
+  },
+  time: {
+    title: "Time runs, even here",
+    text: "One turn of the hourglass is one minute. Press it to turn it over.",
+    label: "spent on this page",
+    cost: "In the app, that would cost {n} min.",
+    turn: "Turn the hourglass over",
   },
   rules: {
     title: "House rules",
