@@ -11,7 +11,7 @@ function Panel({ t, className, children }: PanelProps) {
   return (
     <li className={`showcase-panel ${className}`}>
       <div className="max-w-md">
-        <h3 className="text-3xl leading-[1.02] font-extrabold tracking-[-.035em] text-balance hyphens-auto md:text-[2.6rem]">{t.title}</h3>
+        <h3 className="text-3xl leading-[1.02] font-extrabold tracking-[-.035em] text-balance md:text-[2.6rem]">{t.title}</h3>
         <p className="mt-3 text-lg leading-snug text-pretty">{t.text}</p>
       </div>
       {children}
