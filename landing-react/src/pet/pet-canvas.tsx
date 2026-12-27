@@ -5,15 +5,15 @@ import { useDay } from "@/day/day-context";
 import { petLevel } from "@/day/wallet";
 import type { PetScene } from "./scene";
 
-/** Resolves once the page has loaded and the browser has nothing more urgent to do. */
-const pageSettled = () =>
+const GESTURES = ["pointermove", "pointerdown", "scroll", "keydown"] as const;
+
+/** Resolves at the visitor's first gesture: until then the still pictures look the same, and the page stays light. */
+const firstGesture = (signal: AbortSignal) =>
   new Promise<void>((resolve) => {
-    const whenIdle = () => ("requestIdleCallback" in window ? requestIdleCallback(() => resolve(), { timeout: 1500 }) : setTimeout(resolve, 200));
-    if (document.readyState === "complete") whenIdle();
-    else addEventListener("load", whenIdle, { once: true });
+    for (const type of GESTURES) addEventListener(type, () => resolve(), { once: true, passive: true, signal });
   });
 
-/** Loads the 3D pet once the page is readable. Without WebGL, or when it draws too slowly, the flat drawings of `PetStop` take its place. */
+/** Brings the pet to life in 3D at the first gesture. Without WebGL, or when it draws too slowly, the still pictures of `PetStop` take its place. */
 export function PetCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<PetScene | null>(null);
@@ -23,16 +23,19 @@ export function PetCanvas() {
 
   useEffect(() => {
     let cancelled = false;
+    const listening = new AbortController();
     const root = document.documentElement;
     const stop = () => {
       cancelled = true;
+      listening.abort();
       scene.current?.dispose();
       scene.current = null;
       root.classList.remove("pet-ready");
     };
-    pageSettled()
+    firstGesture(listening.signal)
       .then(() => import("./scene"))
       .then(({ createScene }) => {
+        listening.abort();
         if (cancelled || !canvas.current) return;
         scene.current = createScene({
           canvas: canvas.current,
@@ -56,5 +59,5 @@ export function PetCanvas() {
     if (scrolls > 0) scene.current?.nap();
   }, [scrolls]);
 
-  return <canvas ref={canvas} aria-hidden="true" className="pet-canvas pointer-events-none fixed inset-0 z-20 h-full w-full" />;
+  return <canvas ref={canvas} aria-hidden="true" className="pet-canvas pointer-events-none fixed top-0 left-0 z-20" />;
 }

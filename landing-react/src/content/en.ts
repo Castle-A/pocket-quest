@@ -14,7 +14,7 @@ export const en = {
     description:
       "Walk, read, sleep, breathe: QuestPocket pays healthy habits back in minutes for the apps you love. Play a demo day in your browser.",
   },
-  nav: { play: "Play a day", rules: "House rules", faq: "Questions", skip: "Skip to content", languages: "Language" },
+  nav: { play: "Play a day", app: "The app", rules: "House rules", faq: "Questions", skip: "Skip to content", languages: "Language" },
   hero: {
     status: "App in the making, playable demo",
     title: ["Earn", "your", "scroll"],
@@ -38,6 +38,37 @@ export const en = {
       "Ceiling reached. The crown is deserved, now go outside.",
     ],
     empty: "Wallet empty. Tick another habit, or call it a day.",
+  },
+  showcase: {
+    title: "Inside the app",
+    text: "Everything here is designed to be opened, used and closed again.",
+    panels: {
+      gate: { title: "Pay before you scroll", text: "Opening a limited app costs minutes you earned. You pick how many, then it closes by itself." },
+      focus: { title: "Your chick naps while you focus", text: "Pick a habit, start the clock. The apps that distract you wait outside." },
+      guild: { title: "Win with friends, not against them", text: "Weekly goals you reach together. No public ranking, and nobody sees your screen time." },
+      week: { title: "See where your time went", text: "Minutes earned next to minutes scrolled, day by day. A shield covers the day you skip." },
+      wardrobe: { title: "Every good week leaves a mark", text: "The chick grows with your levels and keeps every outfit it earned." },
+      coach: { title: "One idea at the right moment", text: "The coach looks at your own week and suggests one habit. You decide." },
+    },
+    all: "See all ten screens",
+    note: "Design of the app in development. Example data.",
+  },
+  board: {
+    title: "Ten screens, one chick",
+    text: "The full design of the app, drawn in code with the same cubes, colours and type as this site.",
+    back: "Back to the site",
+    screens: {
+      welcome: { title: "Welcome", text: "One sentence, one action. The egg makes you curious before asking for anything." },
+      today: { title: "Today", text: "Minutes left come first, then the five habits. Everything is within reach of the thumb." },
+      gate: { title: "Before an app opens", text: "Four durations, and what will be left. Saying no is as easy as saying yes." },
+      focus: { title: "Focus", text: "A dial made of 40 squares and a sleeping chick. Stopping needs a long press." },
+      guild: { title: "Guild", text: "A shared goal at the top, friends below. Screen time never appears." },
+      week: { title: "Week", text: "One square is ten minutes. Two colours, two totals, no hidden score." },
+      coach: { title: "Coach", text: "A short exchange that ends with one habit to add to the calendar." },
+      wardrobe: { title: "Chick", text: "Four stages, the next level, and the outfits already earned." },
+      settings: { title: "Settings", text: "The daily ceiling first, because it is the rule of the game. Data can be exported or erased." },
+      plus: { title: "Plus", text: "Prices in full, and a free version that stays complete enough to use." },
+    },
   },
   rules: {
     title: "House rules",

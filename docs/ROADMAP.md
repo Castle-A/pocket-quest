@@ -1,4 +1,4 @@
-# 🗺️ Pocket Quest — Roadmap de Développement
+# Feuille de route
 
 > **Version** : 1.0  
 > **Date** : 2026-02-06  
@@ -28,14 +28,14 @@ Total estimé: ~9-12 mois pour V1 complète
 
 ---
 
-## Phase 0 — Validation (Semaines 1-3)
+## Phase 0 : Validation (Semaines 1-3)
 
 **Objectif** : Valider le concept AVANT de coder.
 
 | # | Tâche | Durée | Responsable | Livrable |
 |---|---|---|---|---|
-| 0.1 | ✅ Créer la page de lancement | 1-2j | Castle-A | [`landing-react/`](../landing-react) : Next.js, 3 langues, démo jouable, liste de lancement |
-| 0.2 | ✅ Rédiger le guide d'interview | 1j | Castle-A | [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md) |
+| 0.1 | Fait : créer la page de lancement | 1-2j | Castle-A | [`landing-react/`](../landing-react) : Next.js, 3 langues, démo jouable, liste de lancement |
+| 0.2 | Fait : rédiger le guide d'interview | 1j | Castle-A | [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md) |
 | 0.3 | Interviewer 10-15 personnes | 5-8j | Castle-A | Notes + insights |
 | 0.4 | Créer le prototype Figma | 3-5j | Designer | Maquette interactive onboarding + home + quest |
 | 0.5 | Tester le prototype (5-8 users) | 3-5j | Castle-A + Designer | Rapport de test utilisateur |
@@ -47,7 +47,7 @@ Total estimé: ~9-12 mois pour V1 complète
 
 ---
 
-## MVP — Core App (Semaines 4-11)
+## MVP : Core App (Semaines 4-11)
 
 **Objectif** : App fonctionnelle sur iOS + Android avec les features core.
 
@@ -113,12 +113,12 @@ Total estimé: ~9-12 mois pour V1 complète
 | **Jours de dev** | ~39.5 jours |
 | **Features** | Auth + Points + 5 activités + Streak + Avatar + Focus + Local notifications |
 | **Plateformes** | iOS + Android |
-| **Backend** | Pas de backend — 100% local (Hive + Firebase Auth) |
+| **Backend** | Pas de backend : 100% local (Hive + Firebase Auth) |
 | **Coût** | ~€8K-15K (1 dev Flutter freelance) |
 
 ---
 
-## V1 — Store Release (Semaines 12-21)
+## V1 : Store Release (Semaines 12-21)
 
 **Objectif** : App prête pour App Store + Google Play avec les features différenciantes.
 
@@ -203,7 +203,7 @@ Total estimé: ~9-12 mois pour V1 complète
 
 ---
 
-## V2 — Engagement (Semaines 22-33)
+## V2 : Engagement (Semaines 22-33)
 
 **Objectif** : Retention longue, gamification poussée, différenciation forte.
 
@@ -221,7 +221,7 @@ Total estimé: ~9-12 mois pour V1 complète
 
 ---
 
-## V3 — Scale (Semaines 38-45)
+## V3 : Scale (Semaines 38-45)
 
 **Objectif** : Scale, B2B, monétisation avancée.
 
@@ -253,11 +253,8 @@ Total estimé: ~9-12 mois pour V1 complète
 
 | Phase | D1 | D7 | D30 | Conv. Premium | MRR |
 |---|---|---|---|---|---|
-| MVP | 40% | — | — | — | — |
+| MVP | 40% | - | - | - | - |
 | V1 | 45% | 15% | 8% | 3% | €500 |
 | V2 | 50% | 25% | 15% | 7% | €3K |
 | V3 | 55% | 30% | 20% | 10% | €10K |
 
----
-
-*— Fin de la Roadmap —*

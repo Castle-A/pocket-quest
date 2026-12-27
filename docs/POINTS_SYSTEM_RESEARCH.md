@@ -1,4 +1,4 @@
-# 🎯 Pocket Quest v2 — Recherche Système de Points
+# Recherche : système de points
 
 > **Version** : 2.0  
 > **Date** : 2026-06-08  
@@ -7,30 +7,11 @@
 
 ---
 
-## 📖 Table des Matières
-
-1. [Méthodologie](#1-méthodologie)
-2. [Analyse par App](#2-analyse-par-app)
-   - [Samsung Health](#21-samsung-health)
-   - [Duolingo](#22-duolingo)
-   - [Fitbit](#23-fitbit)
-   - [Forest](#24-forest)
-   - [Habitica](#25-habitica)
-   - [Headspace](#26-headspace)
-3. [Matrice de Comparaison](#3-matrice-de-comparaison)
-4. [Ratios Points/Activité](#4-ratios-pointsactivité)
-5. [Système de Multiplicateurs](#5-système-de-multiplicateurs)
-6. [Mécanique Anti-Abus](#6-mécanique-anti-abus)
-7. [Système de Niveaux & Récompenses](#7-système-de-niveaux--récompenses)
-8. [Recommandation Pocket Quest v2](#8-recommandation-pocket-quest-v2)
-
----
-
 ## 1. Méthodologie
 
 Analyse comparative basée sur :
 - Observation directe des apps (UX, feedbacks, rétention)
-- Études de gamification (Octalysis Framework — Yu-kai Chou)
+- Études de gamification (Octalysis Framework, Yu-kai Chou)
 - Principes de psychologie comportementale (Skinner box, loss aversion, variable rewards)
 - Retours utilisateurs (Reddit, App Store reviews, Product Hunt)
 
@@ -53,7 +34,7 @@ Analyse comparative basée sur :
 **Gamification** : Moyenne (cœurs, badges, défis)
 
 **Mécaniques clés** :
-- **Cœurs (♥)** : 1 cœur = 10 000 pas. Jusqu'à 5 cœurs/jour
+- **Cœurs** : 1 cœur = 10 000 pas. Jusqu'à 5 cœurs/jour
 - **Objectifs flexibles** : L'utilisateur choisit son objectif de pas (pas de 10k imposé)
 - **Badges de milestones** : "100k pas au total", "7 jours consécutifs"
 - **Défis entre amis** : Compétition hebdomadaire (pas vs pas)
@@ -62,13 +43,13 @@ Analyse comparative basée sur :
 **Points forts** :
 - Objectifs adaptatifs (pas de frustration si objectif trop haut)
 - Feedback visuel immédiat (cœurs qui se remplissent)
-- Pas de punition — si tu ne fais rien, tu ne perds rien
+- Pas de punition : si tu ne fais rien, tu ne perds rien
 - Interface clean et moderne
 
 **Points faibles** :
 - Pas de système de niveaux global
 - Pas de monétisation des points (pas de récompense tangible)
-- Engagement limité aux pas/santé — pas de dimension "quête"
+- Engagement limité aux pas/santé : pas de dimension "quête"
 - Pas de streaks (pas de raison de revenir *chaque jour*)
 
 **Score gamification** : 6/10
@@ -151,7 +132,7 @@ Analyse comparative basée sur :
 - La récompense tangible (vrai arbre) est émotionnellement puissante
 - La punition visuelle (arbre mort) est un motivant négatif très efficace
 - La forêt personnelle crée un sentiment de fierté et de progression
-- Simplicité extrême — un seul mécanique, parfaitement exécuté
+- Simplicité extrême : une seule mécanique, parfaitement exécutée
 - Dimension écologique (impact réel)
 
 **Points faibles** :
@@ -210,7 +191,7 @@ Analyse comparative basée sur :
 
 **Points forts** :
 - Approche bienveillante et non-punitive (alignée avec la méditation)
-- Simplicité extrême — pas de surcharge cognitive
+- Simplicité extrême : pas de surcharge cognitive
 - Les cours progressifs donnent un sentiment de progression
 - Le streak est doux (pas de perte, juste une chaîne à maintenir)
 
@@ -229,16 +210,16 @@ Analyse comparative basée sur :
 | Critère | Samsung Health | Duolingo | Fitbit | Forest | Habitica | Headspace |
 |---|---|---|---|---|---|---|
 | **Points/XP** | Cœurs | XP | Pas de points unifiés | Pièces | XP + Or | Sessions |
-| **Streaks** | ❌ | ✅ Puissant | ❌ | ❌ | ✅ (léger) | ✅ (doux) |
-| **Niveaux** | ❌ | ✅ (par langue) | ❌ | ❌ | ✅ (RPG) | ✅ (cours) |
-| **Badges** | ✅ | ✅ | ✅ Variés | ❌ | ✅ | ✅ (léger) |
-| **Compétition** | ✅ (défis) | ✅ (ligues) | ✅ (défis) | ❌ | ✅ (guildes) | ❌ |
-| **Coopération** | ❌ | ❌ | ❌ | ❌ | ✅ (quêtes) | ❌ |
-| **Punition** | ❌ | ❌ (vies) | ❌ | ✅ (arbre mort) | ✅ (HP) | ❌ |
-| **Récompense tangible** | ❌ | ❌ | ❌ | ✅ (vrais arbres) | ❌ | ❌ |
-| **Bienveillance** | ✅✅ | ✅ | ✅✅ | ✅ | ✅ | ✅✅✅ |
-| **Simplicité** | ✅✅ | ✅ | ✅✅ | ✅✅✅ | ❌ | ✅✅✅ |
-| **Engagement long terme** | ✅ | ✅✅✅ | ✅ | ✅✅ | ✅✅ | ✅ |
+| **Streaks** | Non | Oui : Puissant | Non | Non | Oui (léger) | Oui (doux) |
+| **Niveaux** | Non | Oui (par langue) | Non | Non | Oui (RPG) | Oui (cours) |
+| **Badges** | Oui | Oui | Oui : Variés | Non | Oui | Oui (léger) |
+| **Compétition** | Oui (défis) | Oui (ligues) | Oui (défis) | Non | Oui (guildes) | Non |
+| **Coopération** | Non | Non | Non | Non | Oui (quêtes) | Non |
+| **Punition** | Non | Non (vies) | Non | Oui (arbre mort) | Oui (HP) | Non |
+| **Récompense tangible** | Non | Non | Non | Oui (vrais arbres) | Non | Non |
+| **Bienveillance** | Fort | Oui | Fort | Oui | Oui | Très fort |
+| **Simplicité** | Fort | Oui | Fort | Très fort | Non | Très fort |
+| **Engagement long terme** | Oui | Très fort | Oui | Fort | Fort | Oui |
 | **Score global** | 6/10 | 9/10 | 7/10 | 8/10 | 8/10 | 4/10 |
 
 ---
@@ -291,14 +272,14 @@ Basé sur l'analyse, voici les ratios optimaux :
 
 | Streak | Multiplicateur | Bonus |
 |---|---|---|
-| 1-6 jours | x1.0 | — |
+| 1-6 jours | x1.0 | - |
 | 7-13 jours | x1.1 | Badge "Semaine parfaite" |
 | 14-29 jours | x1.2 | Badge "Habitué" |
 | 30-59 jours | x1.5 | Badge "Mois parfait" + animation spéciale |
 | 60-99 jours | x1.8 | Badge "Dévoué" |
 | 100+ jours | x2.0 | Badge "Légende" + effet visuel unique |
 
-**Filet de sécurité** : "Streak Shield" (1 par semaine pour gratuit, 3 pour premium) — protège le streak si un jour est manqué.
+**Filet de sécurité** : "Streak Shield" (1 par semaine pour gratuit, 3 pour premium), protège le streak si un jour est manqué.
 
 ### 5.2 Multiplicateur de Weekend
 
@@ -442,7 +423,7 @@ En combinant le meilleur de chaque app :
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│              POCKET QUEST v2 — SYSTÈME QP               │
+│              POCKET QUEST v2 : SYSTÈME QP               │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
 │  BASE : Points QP (inspiré Duolingo XP)                 │
@@ -507,6 +488,3 @@ En combinant le meilleur de chaque app :
 | Streak moyen | > 7 jours | Durée moyenne des streaks |
 | Niveau moyen (J30) | > 5 | Progression des utilisateurs |
 
----
-
-*Document créé le 2026-06-08 — Castle-A*

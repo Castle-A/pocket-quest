@@ -1,0 +1,165 @@
+/*
+ * Phones of the page. Inside a phone, one spacing unit is 4 points of a 393 point wide screen,
+ * so that every Tailwind class keeps its proportions at any size.
+ */
+.phone {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 393 / 852;
+  border-radius: 14.5% / 6.7%;
+  background: var(--color-ink);
+  box-shadow:
+    0 0 0 0.16rem #3a3833,
+    0 1.6rem 3rem -0.8rem rgb(20 19 15 / 0.42);
+}
+.phone-screen {
+  --spacing: 0.948cqw;
+  --text-xs: 2.9cqw;
+  --text-sm: 3.45cqw;
+  --text-base: 3.95cqw;
+  --text-lg: 4.5cqw;
+  --text-2xl: 6.4cqw;
+  --text-3xl: 7.9cqw;
+  --text-5xl: 12.5cqw;
+  --text-8xl: 25cqw;
+  position: absolute;
+  inset: 2.8cqw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12cqw;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.3;
+}
+.phone-island {
+  position: absolute;
+  top: calc(var(--spacing) * 2.75);
+  left: 50%;
+  width: calc(var(--spacing) * 29);
+  height: calc(var(--spacing) * 8.5);
+  translate: -50%;
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+.phone-home {
+  position: absolute;
+  bottom: calc(var(--spacing) * 2);
+  left: 50%;
+  width: calc(var(--spacing) * 34);
+  height: calc(var(--spacing) * 1.1);
+  translate: -50%;
+  border-radius: 999px;
+}
+.app-title {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.app-button {
+  display: flex;
+  min-height: calc(var(--spacing) * 13);
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
+  transition: scale 0.15s, opacity 0.2s;
+}
+.app-button:active {
+  scale: 0.97;
+}
+.app-button:disabled {
+  scale: 1;
+  opacity: 0.4;
+}
+/* ground the chick stands on, stepped like a sprite */
+.ground {
+  background: linear-gradient(90deg, transparent 25%, currentColor 0 75%, transparent 0) 0 0 / calc(var(--spacing) * 16) 50% repeat-x, linear-gradient(currentColor 0 0) 0 100% / 100% 51% no-repeat;
+}
+/* arched door with stepped corners */
+.door {
+  background: currentColor;
+  clip-path: polygon(0 24%, 8% 24%, 8% 15%, 16% 15%, 16% 7%, 27% 7%, 27% 0, 73% 0, 73% 7%, 84% 7%, 84% 15%, 92% 15%, 92% 24%, 100% 24%, 100% 100%, 0 100%);
+}
+.phone-screen .tick {
+  width: calc(var(--spacing) * 6.5);
+  height: calc(var(--spacing) * 6.5);
+  border-width: calc(var(--spacing) * 0.6);
+}
+.pet-pop {
+  animation: pet-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pet-pop {
+  0% {
+    scale: 0.86 1.08;
+  }
+  45% {
+    scale: 1.06 0.95;
+  }
+}
+
+/* panels of the "inside the app" section */
+.showcase-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 2.25rem;
+  min-width: 0;
+  overflow: clip;
+  padding: 2rem 1.5rem 0;
+  border-radius: 1.75rem;
+}
+.showcase-phone {
+  width: min(100%, 21rem);
+  height: 31rem;
+  margin-inline: auto;
+}
+.showcase-pair {
+  display: grid;
+  height: 31rem;
+  justify-items: center;
+}
+.showcase-pair > .phone {
+  max-width: 21rem;
+}
+.showcase-pair > :last-child {
+  display: none;
+}
+@media (width >= 48rem) {
+  .showcase-panel {
+    padding: 2.75rem 2.75rem 0;
+  }
+  .showcase-phone,
+  .showcase-pair {
+    height: 36rem;
+  }
+  .showcase-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+  .showcase-pair > :last-child {
+    display: block;
+    margin-top: 6rem;
+  }
+}
+@media (width >= 64rem) {
+  .showcase-wide {
+    grid-template: auto 1fr / 1fr 1fr 22rem;
+    column-gap: 2rem;
+  }
+  .showcase-wide > :first-child {
+    grid-column: 1 / 3;
+  }
+  .showcase-wide > .showcase-phone {
+    grid-area: 1 / 3 / 3 / 4;
+    width: 100%;
+  }
+  .showcase-wide > :nth-child(2) {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+}

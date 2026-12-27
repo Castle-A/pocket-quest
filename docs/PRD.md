@@ -1,4 +1,4 @@
-# 📱 POCKET QUEST — Product Requirements Document (PRD)
+# QuestPocket : cahier des charges du produit (PRD)
 
 > **Version** : 2.0  
 > **Auteur** : Castle-A  
@@ -7,26 +7,10 @@
 
 ---
 
-## 📖 Table des Matières
-
-1. [Vision & Objectif](#1-vision--objectif)
-2. [Personas & Cibles](#2-personas--cibles)
-3. [Features Détaillées](#3-features-détaillées)
-4. [Architecture Technique Recommandée](#4-technique-recommandée)
-5. [Data Model](#5-data-model)
-6. [Wireframes & UX Flow](#6-wireframes--ux-flow)
-7. [Roadmap MVP → V1 → V2 → V3](#7-roadmap-mvp--v1--v2--v3)
-8. [Estimation de Développement](#8-estimation-de-développement)
-9. [Modèle Économique](#9-modèle-économique)
-10. [Risques & Mitigations](#10-risques--mitigations)
-11. [Annexes](#11-annexes)
-
----
-
 ## 1. Vision & Objectif
 
 ### 1.1 Le Problème
-Les réseaux sociaux sont conçus pour **maximiser le temps d'attention**. Les utilisateurs passent en moyenne 2h30/jour sur les social media (2024), souvent sans en avoir conscience. Les solutions existantes (Digital Wellbeing, Screen Time) sont des **bloqueurs passifs** — elles ne motivent pas positivement.
+Les réseaux sociaux sont conçus pour **maximiser le temps d'attention**. Les utilisateurs passent en moyenne 2h30/jour sur les social media (2024), souvent sans en avoir conscience. Les solutions existantes (Digital Wellbeing, Screen Time) sont des **bloqueurs passifs** : elles ne motivent pas positivement.
 
 ### 1.2 La Solution
 **Pocket Quest** transforme la réduction du temps d'écran en **jeu récompensant**. L'utilisateur gagne des minutes de "temps social" en accomplissant des activités saines. C'est un **système de récompenses positif** (pas une punition).
@@ -36,10 +20,10 @@ Les réseaux sociaux sont conçus pour **maximiser le temps d'attention**. Les u
 
 ### 1.4 Les Valeurs
 - **Positif** : On récompense le bon comportement, on ne punit pas le mauvais
-- **Moderne** : Design Samsung Health — clean, cartes arrondies, couleurs douces (pas de pixel art)
+- **Reconnaissable** : un poussin en cubes, des aplats de couleur, une typographie forte et beaucoup de vide
 - **Scientifique** : Basé sur les études de bien-être digital et les meilleures pratiques de gamification
 - **Communautaire** : Encouragement social, pas d'isolement
-- **Bienveillant** : Inspiré de Headspace — pas de punition toxique, streak shields, objectifs flexibles
+- **Bienveillant** : Inspiré de Headspace, pas de punition toxique, streak shields, objectifs flexibles
 
 ### 1.5 Vision Long Terme (2 ans)
 Possibilité de scinder en 2 apps :
@@ -50,7 +34,7 @@ Possibilité de scinder en 2 apps :
 
 ## 2. Personas & Cibles
 
-### 2.1 Persona Principal — **Lena, 22 ans**
+### 2.1 Persona Principal : **Lena, 22 ans**
 - Étudiante en médecine
 - 3h/jour sur Instagram/TikTok
 - Se sent coupable mais n'arrive pas à décrocher
@@ -58,14 +42,14 @@ Possibilité de scinder en 2 apps :
 - iPhone + Apple Watch
 - Willing to pay €5-8/mois si ça marche vraiment
 
-### 2.2 Persona Secondaire — **Marc, 30 ans**
+### 2.2 Persona Secondaire : **Marc, 30 ans**
 - Développeur logiciel, télétravail
 - 2h/jour de scroll "rien que pendant les pauses"
 - Fitbit + Android
 - Veut des stats et du data-driven
 - Prêt à payer pour la version premium avec IA
 
-### 2.3 Persona Tertiaire — **Sophie, 16 ans**
+### 2.3 Persona Tertiaire : **Sophie, 16 ans**
 - Lycéenne
 - 5h/jour sur Snapchat/TikTok
 - Parents veulent limiter mais elle résiste aux bloqueurs
@@ -84,15 +68,15 @@ Possibilité de scinder en 2 apps :
 
 ## 3. Features Détaillées
 
-### 3.1 🎮 Système de Points v2 (Core Feature — référence POINTS_SYSTEM_RESEARCH.md)
+### 3.1 Système de Points v2 (Core Feature : référence POINTS_SYSTEM_RESEARCH.md)
 
 > **Voir le document complet** : [POINTS_SYSTEM_RESEARCH.md](POINTS_SYSTEM_RESEARCH.md)
 
 | Aspect | Détail |
 |---|---|
-| **Principe** | Chaque activité saine rapporte des "Quest Points" (QP) — système gamifié inspiré Duolingo + Samsung Health |
+| **Principe** | Chaque activité saine rapporte des "Quest Points" (QP) : système gamifié inspiré Duolingo + Samsung Health |
 | **Ratios principaux** | Focus 25min = 50 QP • Marche 10k pas = 30 QP • Sport 30min = 40 QP • Méditation 10min = 25 QP |
-| **Plafond journalier** | 500 QP (gratuit) / 800 QP (premium) — mécanique anti-abus |
+| **Plafond journalier** | 500 QP (gratuit) / 800 QP (premium) : mécanique anti-abus |
 | **Multiplicateurs** | Streak (x1.0 → x2.0) • Weekend (x1.25) • Early Bird (x1.3) • Comeback (x1.5) • Social (x1.2) |
 | **Stack multiplicateur** | Additif, plafond x3.0 |
 | **Streak Shield** | Filet de sécurité : 1/semaine (gratuit), 3/semaine (premium) |
@@ -100,54 +84,46 @@ Possibilité de scinder en 2 apps :
 | **Niveaux** | 100 niveaux avec progression logarithmique (100 × N^1.5 QP requis) |
 | **Récompenses** | Cosmétiques (thèmes, icônes, animations, avatars) + fonctionnelles (shields, stats) |
 
-**Philosophie v2** : Bienveillant mais engageant — inspiré Headspace (pas de punishment) + Duolingo (streaks addictifs) + Forest (récompenses tangibles) + Samsung Health (objectifs flexibles)
+**Philosophie v2** : Bienveillant mais engageant, inspiré Headspace (pas de punishment) + Duolingo (streaks addictifs) + Forest (récompenses tangibles) + Samsung Health (objectifs flexibles)
 
-### 3.2 ⌚ Smart Watch Integration
-- **Apple Watch** : Accès aux données HealthKit (pas d'app watchOS dédicacée en v1 — on lit juste les données)
+### 3.2 Smart Watch Integration
+- **Apple Watch** : Accès aux données HealthKit (pas d'app watchOS dédicacée en v1, on lit juste les données)
 - **Wear OS** : Google Fit API
 - **Aucune obligation** : L'app fonctionne sans montre = input manuel
 
-### 3.3 🏥 Health App Integration
+### 3.3 Health App Integration
 - **Apple HealthKit** : Passe automatiquement : steps, sleep, workouts, mindful minutes
 - **Google Fit** : Idem via Google Fit REST API
 - **Permissions** : L'utilisateur choisit quelles données partager (opt-in granulaire)
 
-### 3.4 🎯 Konzentrationsmodus (Focus Mode)
+### 3.4 Mode focus
 - **Principe** : Quand activé, les apps sociales sont temporairement bloquées
-- **iOS** : Intégration ScreenTime API (iOS 16+ uniquement — limitation Apple)
+- **iOS** : Intégration ScreenTime API (iOS 16+ uniquement, limitation Apple)
 - **Android** : UsageStats API + Device Admin (plus flexible)
 - **Personnalisation** : Durée (15min à 4h), whitelist d'apps, "panic button" après 10 min de rafraîchissement de la jauge
 - **Gamification** : Chaque session focus complète rapporte des QP bonus
 
-### 3.5 🔥 Wochen-Streak (Streak Hebdomadaire)
+### 3.5 Série hebdomadaire (streak)
 - **Règle** : Compléter minimum 5 objectifs/jour = streak continues
 - **Reset** : Lundi matin (chaque semaine est un "chapitre")
 - **Récompense weekend** : Si streak maintenue 5/7j → bonus QP x2 le samedi + dimanche
-- **Perte** : Briser le streak = streak reprend à 0 (mais pas de punition — messages d'encouragement)
+- **Perte** : Briser le streak = streak reprend à 0 (mais pas de punition, messages d'encouragement)
 
-### 3.6 🌙 Limite Max (Sleep Cap)
+### 3.6 Plafond de sommeil
 - 8h de sommeil = plafond maximum de QP "sommeil" (480 QP)
 - Dormir plus de 8h ne rapporte pas plus (message éducatif : "le sur-somme n'est pas mieux !")
 - 8h est un objectif sain recommandé par l'OMS
 - Sleep tracking via HealthKit / Google Fit (automatique) ou input manuel
 
-### 3.7 🎨 Design System v2 — Style Samsung Health
+### 3.7 Design
 
-> **Voir le document complet** : [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)
+Voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) et les [dix écrans](WIREFRAMES.md).
 
-- **Style** : Flat design + subtle shadows, inspiré Samsung Health + Linear
-- **Pas de pixel art** : Design mature et moderne (public cible 18-45 ans)
-- **Palette** : Ocean Blue (#2B7FE8), Mint Green (#34C759), Warm Orange (#FF9500)
-- **Cartes arrondies** : Border radius 16px, ombres subtiles
-- **Typographie** : SF Pro (iOS) / Roboto (Android), échelle 11px-34px
-- **Icônes** : Outline style, 24x24px, cohérentes
-- **Animations** : Fluides 200-300ms, micro-interactions satisfaisantes, feedback haptique
-- **Avatar** : Personnage mignon (pas pixel art) qui évolue avec le niveau
-- **Humeur de l'avatar** : Reflète la streak (heureux si en cours, encouragé si brisée — jamais triste/culpabilisant)
-- **Dark mode** : Support complet avec palette dédiée
-- **Accessibilité** : WCAG AA, support daltonien, VoiceOver/TalkBack, réduction de mouvement
+- **Style** : aplats cobalt, soleil et crème, grands chiffres en pixels, une action par écran
+- **Poussin** : fait de cubes, il change avec les minutes gagnées et n'est jamais triste ni culpabilisant
+- **Accessibilité** : contraste WCAG AA, textes de 11 points au minimum, cibles de 44 points, VoiceOver et TalkBack, mouvements réduits respectés
 
-### 3.8 📱 Widgets
+### 3.8 Widgets
 - **iOS 17+** : Widgets interactifs (Home + Lock Screen)
 - **Android 14+** : Material You widgets
 - **Widgets disponibles** :
@@ -156,9 +132,9 @@ Possibilité de scinder en 2 apps :
   - Streak counter
   - Dernière activité enregistrée
 
-### 3.9 💎 Vollversion (Premium)
+### 3.9 Version complète (Plus)
 
-- **Prix** : €2.99/mois ou €19.99/an (-31%) — prix ajusté pour maximiser la conversion
+- **Prix** : €2.99/mois ou €19.99/an (-44%) : prix ajusté pour maximiser la conversion
 - **Essai gratuit** : 7 jours
 - **Inclus** :
   - QP illimités (800/jour au lieu de 500)
@@ -173,26 +149,26 @@ Possibilité de scinder en 2 apps :
   - Pas de publicité
 - **Free tier** : Système de points basique (500 QP/jour) + streak + 1 thème + 1 widget + 1 Streak Shield/semaine (pas d'IA, pas de level system complet)
 
-### 3.10 🤖 AI Version (AI Coach)
+### 3.10 AI Version (AI Coach)
 - **Technologie** : petit modèle de langage, type GPT-4o mini (coût faible, réponse rapide)
 - **Fonctionnalités** :
   - Coaching personnalisé basé sur les données utilisateur
-  - Suggestions d'activités adaptées (ex: "Tu n'as pas marché depuis 2j — voici une idée de balade")
-  - Analyse de patterns (ex: "Tu scrolls plus le mercredi après-midi — que dirais-tu d'un focus mode programmé ?")
+  - Suggestions d'activités adaptées (ex: "Tu n'as pas marché depuis 2j : voici une idée de balade")
+  - Analyse de patterns (ex: "Tu scrolls plus le mercredi après-midi : que dirais-tu d'un focus mode programmé ?")
   - Motivation contextuelle (messages générés, pas juste random quotes)
   - Résumé hebdomadaire en langage naturel
-- **Context explicite** : L'IA ne donne pas de conseils médicaux — disclaimers intégrés
-- **Privacy** : Données jamais envoyées en clair — on-device processing quand possible, sinon API chiffrée avec données minimisées
+- **Context explicite** : L'IA ne donne pas de conseils médicaux, disclaimers intégrés
+- **Privacy** : Données jamais envoyées en clair, on-device processing quand possible, sinon API chiffrée avec données minimisées
 
-### 3.11 👥 Community
+### 3.11 Community
 - **Onglet "Guild"** : Voir les streaks des amis (si ils acceptent)
-- **Leaderboard hebdomadaire** : Top streaks entre amis (pas global — éviter la toxicité)
+- **Leaderboard hebdomadaire** : Top streaks entre amis (pas global, éviter la toxicité)
 - **Partage de créature** : On peut "rendre visite" à l'avatar d'un ami
 - **Défis groupés** : "30 amis marchent 10K pas ensemble pendant 7j"
 - **Pas de publicité dans le feed communautaire**
 - **Privacy first** : On ne voit jamais le temps d'écran réel des amis, juste les QP
 
-### 3.12 📈 Level System v2 — 100 Niveaux (Premium)
+### 3.12 Level System v2 : 100 Niveaux (Premium)
 
 > Formule : `QP requis pour niveau N = 100 × N^1.5`
 
@@ -214,31 +190,31 @@ Possibilité de scinder en 2 apps :
 - Fonctionnels : streak shields, stats détaillées, export données
 - Sociaux : titres, badges, accès guildes premium, ligues
 
-### 3.13 ⏰ Erinnerungen (Rappels)
+### 3.13 Rappels
 - **Configurables** : Heure, fréquence, type
 - **Types** : "Boire de l'eau", "Pause focus", "Heure du coucher", "Activité du jour", "Enregistre ton sommeil"
 - **Smart reminders** : L'AI Coach peut suggérer des rappels basés sur les patterns
-- **Tone** : Mignon et encourageant, jamais culpabilisant ("Petit rafraîchissement ? Ton avatar a soif ! 🥤")
+- **Tone** : Mignon et encourageant, jamais culpabilisant ("Petit rafraîchissement ? Ton poussin a soif !")
 
-### 3.14 💬 Motivational Quotes
+### 3.14 Motivational Quotes
 - **Affiché** : Sur l'écran d'accueil, à l'ouverture de l'app
 - **Sources** : Mix de quotes classiques + AI-generated personnalisées
-- **Exemples** : "Le temps que tu ne passes pas sur TikTok, tu le passes à devenir une légende." — Pocket Quest AI
+- **Exemples** : "Le temps que tu ne passes pas sur TikTok, tu le passes à devenir une légende."
 
-### 3.15 🔒 Lockscreen Social (Quality Time Focus)
+### 3.15 Lockscreen Social (Quality Time Focus)
 - **Principe** : Deux amis à proximité (Bluetooth LE) qui activent ensemble le focus mode
-- **Effet** : Leurs écrans de verrouillage afficents leurs deux avatars ensemble
+- **Effet** : Leurs écrans de verrouillage affichent leurs deux avatars ensemble
 - **Récompense** : Si les deux restent en focus pendant la durée → bonus QP x2 pour les deux
 - **Cas d'utilisation** : Étudiants qui révisent ensemble, couples, amis au restaurant
 
-### 3.16 🎲 Abwesenheitsoption
+### 3.16 Relancer un ami absent
 - **Principe** : Ton ami n'a pas ouvert l'app depuis 2j+ → bouton "Lui envoyer un petit ping ?"
-- **Ton** : "Tu joues aujourd'hui ? Ton avatar s'ennuie! 🥺" — mignon, pas aggressif
+- **Ton** : "Tu joues aujourd'hui ? Ton poussin s'ennuie !", mignon, pas agressif
 - **Limite** : Max 1 ping par ami par jour (pas de spam)
 
-### 3.17 🎨 Add-ons Aesthetics
+### 3.17 Add-ons Aesthetics
 - **Gratuits** : Dark mode, Light mode
-- **Premium (inclus dans l'abonnement)** : Beige/cream, Bunt (couleurs vives/saturation), Pastel, Retro (Game Boy green), Midnight blue, Sakura pink
+- **Premium (inclus dans l'abonnement)** : Beige/cream, couleurs vives, Pastel, Retro (Game Boy green), Midnight blue, Sakura pink
 - **Mécanique** : Changer de thème change l'ambiance visuelle complète (background, avatar, sons), les boutons, les graphiques
 
 ---
@@ -251,15 +227,15 @@ Possibilité de scinder en 2 apps :
 
 | Critère | React Native | Flutter | Natif (Swift/Kotlin) |
 |---|---|---|---|
-| Cross-platform | ✅ iOS + Android | ✅ iOS + Android | ❌ 2 codebases |
-| UI sur mesure | ⚠️ Moyenne (bridging overhead) | ✅ Excellente (Skia, widgets customisés) | ✅ Excellente |
-| Performance animações | ⚠️ Bridge overhead | ✅ 60fps natif (Skia) | ✅ 60fps |
-| Plugin écosystème | ✅ Grand | ✅ Très grand | N/A |
-| Dev Speed | ✅ Rapide | ✅ Rapide (hot reload) | ❌ 2x plus lent |
-| HealthKit/Google Fit | ⚠️ Plugins variés | ✅ Plugins stables | ✅ Natif |
-| ScreenTime API iOS | ⚠️ Plugin community | ✅ Plugin dédié | ✅ Natif |
-| Wear OS | ⚠️ Compliqué | ⚠️ Compliqué | ✅ Natif |
-| Maintenance long terme | ⚠️ Meta abandon partiel riské 2025 | ✅ Google investi lourd | ✅ Mais 2x travail |
+| Cross-platform | Oui : iOS + Android | Oui : iOS + Android | Non : 2 codebases |
+| UI sur mesure | Moyen (bridging overhead) | Oui : Excellente (Skia, widgets customisés) | Oui : Excellente |
+| Performance animations | Moyen : Bridge overhead | Oui : 60fps natif (Skia) | Oui : 60fps |
+| Plugin écosystème | Oui : Grand | Oui : Très grand | N/A |
+| Dev Speed | Oui : Rapide | Oui : Rapide (hot reload) | Non : 2x plus lent |
+| HealthKit/Google Fit | Moyen : Plugins variés | Oui : Plugins stables | Oui : Natif |
+| ScreenTime API iOS | Moyen : Plugin community | Oui : Plugin dédié | Oui : Natif |
+| Wear OS | Moyen : Compliqué | Moyen : Compliqué | Oui : Natif |
+| Maintenance long terme | Moyen : retrait partiel de Meta possible | Oui : Google investi lourd | Oui : Mais 2x travail |
 
 **Verdict Flutter** : Meilleur ratio perf / dev speed / qualité visuelle. Les écrans sur mesure et le personnage animé seront plus faciles à dessiner avec le moteur de rendu de Flutter.
 
@@ -581,25 +557,13 @@ CREATE INDEX idx_reminders_user ON reminders(user_id) WHERE is_active = true;
 
 ## 6. Wireframes & UX Flow
 
-> **Voir les wireframes complets v2** : [WIREFRAMES.md](WIREFRAMES.md)
+> Voir [WIREFRAMES.md](WIREFRAMES.md)
 
-### 6.1 Écrans Principaux v2
+### 6.1 Écrans
 
-Les wireframes v2 comprennent 14 écrans détaillés :
-1. **Splash Screen** — Chargement avec logo animé
-2. **Login / Signup** — Email, Apple ID, Google Sign-in
-3. **Onboarding (4 pages)** — Welcome, Comment ça marche, Choix avatar, Objectifs
-4. **Home Dashboard** — QP, streak, niveau, quête du jour, activités récentes, conseil coach
-5. **Activity Log** — Enregistrer une activité avec catégories, durées, QP estimés
-6. **Focus Mode (3 écrans)** — Démarrage, session en cours (style Forest), terminé (célébration)
-7. **Guild / Community** — Classement, guilde, activité, chat
-8. **Leaderboard** — Classement semaine/mois/tous, top 50
-9. **Chat** — Chat de guilde temps réel
-10. **Profile** — Avatar, stats, badges, historique
-11. **Settings** — Compte, préférences, objectifs, notifications
-12. **Premium Paywall** — Features, pricing, essai gratuit
-13. **Notifications** — Streak alerts, rappels, activité sociale
-14. **AI Coach** — Chat avec conseils personnalisés
+Dix écrans sont dessinés : bienvenue, aujourd'hui, avant d'ouvrir une appli, focus, guilde, semaine, coach, poussin, réglages, version Plus.
+
+Restent à dessiner : connexion, ajout manuel d'une activité, fin de session focus, notifications, chat de guilde (V3).
 
 ### 6.2 User Flow Principal v2
 
@@ -651,13 +615,13 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 
 ## 7. Roadmap MVP → V1 → V2 → V3
 
-### 7.1 Phase 0 — Validation (2-3 semaines)
-**Avant de coder quoi que ce ce — valider avec de vrais users**
+### 7.1 Phase 0 : Validation (2-3 semaines)
+**Avant de coder quoi que ce soit : valider avec de vrais utilisateurs**
 
 | # | Action | Détail |
 |---|---|---|
 | 0.1 | Interviews utilisateurs | 10-15 interviews avec personas ciblés |
-| 0.2 | Page de lancement ✅ | [`landing-react/`](../landing-react) : concept, démo jouable de la règle principale, liste de lancement |
+| 0.2 | Page de lancement (en ligne) | [`landing-react/`](../landing-react) : concept, démo jouable de la règle principale, liste de lancement |
 | 0.3 | Prototype Figma | Maquette interactive des écrans principaux (onboarding + home + quest + focus) |
 | 0.4 | Test utilisateur sur prototype | 5-8 tests sur Figma prototype |
 | 0.5 | Itération | Adapter le concept basé sur les retours |
@@ -674,11 +638,11 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 | **Inscription/Connexion** | P0 | Email + Apple ID (iOS), Google Sign-in (Android) |
 | **Système de points basique** | P0 | 5 activity types (sleep, sport, reading, water, focus) |
 | **Home Dashboard** | P0 | Aujourd'hui QP, avatar, streak, ajouter activité |
-| **Input manuel d'activités** | P0 | Pas de HealthKit/Fit — 100% manuel en MVP |
+| **Input manuel d'activités** | P0 | Pas de HealthKit/Fit : 100% manuel en MVP |
 | **Streak hebdomadaire** | P0 | Simple compteur jours, reset lundi |
 | **Design Tamagotchi basique** | P0 | 3 stades du personnage, voir [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) |
 | **Focus Mode (basique)** | P1 | Timer simple, pas d'intégration ScreenTime |
-| **Persistance locale** | P0 | SQLite — pas de backend cloud en MVP |
+| **Persistance locale** | P0 | SQLite : pas de backend cloud en MVP |
 | **Onboarding (3 écrans)** | P0 | Simple et engageant |
 | **Notifications locales** | P1 | Rappels basiques (eau, focus, sommeil) |
 
@@ -696,7 +660,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 
 ---
 
-### 7.3 V1 — "First Real Release" (8-10 semaines après MVP)
+### 7.3 V1 : "First Real Release" (8-10 semaines après MVP)
 **Store-ready, avec les features qui différencient Pocket Quest de la concurrence**
 
 | Feature | Priority | Notes |
@@ -709,7 +673,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 | AI Coach v1 | P1 | GPT-4o-mini, conseils hebdomadaires |
 | Guild / Community v1 | P1 | Ajout d'amis, streak mutuel, pas de chat |
 | Premium + In-App Purchases | P1 | Subscription model iOS + Android |
-| 3 thèmes (dark, beige, bunt) | P2 | |
+| 3 thèmes (sombre, beige, couleurs vives) | P2 | |
 | iOS Widget (2 tailles) | P2 | |
 | iOS + Android Stores deployment | P0 | |
 | Analytics (PostHog) | P1 | Funnel onboarding, retention, D1/D7/D30 |
@@ -718,7 +682,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 
 ---
 
-### 7.4 V2 — "Engagement & Retention" (10-12 semaines après V1)
+### 7.4 V2 : "Engagement & Retention" (10-12 semaines après V1)
 **Focus sur l'engagement long terme et la différenciation forte**
 
 | Feature | Priority | Notes |
@@ -729,7 +693,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 | AI Coach v2 (conversations) | P1 | Chat temps réel, analyse de patterns |
 | Bluetooth Social Focus | P2 | Lockscreen mutuel avec amis |
 | Group Challenges | P2 | Objectifs communautaires |
-| Advanced Stats / Heatmaps | P2 | Tendues, comparaisons semaine/mois |
+| Advanced Stats / Heatmaps | P2 | Tendances, comparaisons semaine/mois |
 | Add-on Aesthetics (6+ thèmes) | P2 | |
 | Android Widgets | P2 | Material You |
 | Motivational Quotes engine | P3 | Quotes customisées par IA |
@@ -739,7 +703,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 
 ---
 
-### 7.5 V3 — "Scale & Monetization" (6-8 semaines après V1)
+### 7.5 V3 : "Scale & Monetization" (6-8 semaines après V1)
 **Scale et expansion du modèle économique**
 
 | Feature | Priority | Notes |
@@ -749,7 +713,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 | Apple Health sharing v2 | P2 | Données plus granulaires |
 | Android Wellbeing API | P2 | Intégration profonde Android |
 | Localization (EN, FR, ES, IT) | P2 | |
-| Community chat (texte) | P3 | Feed social en-app |
+| Community chat (texte) | P3 | Fil social dans l'app |
 | Gamification avancée (quêtes) | P2 | Quêtes thématiques (7j sport, méditation, etc.) |
 
 **Livrable V3** : 50K+ users, revenus premium > €5K MRR
@@ -791,8 +755,8 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 | Sentry (errors) | €0 | €0-25 | €25-50 | €50-100 |
 | PostHog | €0 | €0-50 | €0-50 | €50-100 |
 | **TOTAL mensuel** | **€0** | **€55-205** | **€175-500** | **€500-1,400** |
-| Apple Developer (annuel) | — | €99 | €99 | €99 |
-| Google Play (one-time) | — | €25 | €25 | €25 |
+| Apple Developer (annuel) | - | €99 | €99 | €99 |
+| Google Play (one-time) | - | €25 | €25 | €25 |
 
 ---
 
@@ -803,28 +767,28 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 ```
 ┌───────────────────────────────────────┐
 │            FREE TIER                  │
-│  ✅ Système de points basique         │
-│  ✅ 5 types d'activités               │
-│  ✅ Streak hebdomadaire               │
-│  ✅ 1 avatar (base)                   │
-│  ✅ Focus Mode basique                │
-│  ✅ 1 thème (dark)                    │
-│  ❌ Pas d'IA Coach                    │
-│  ❌ Pas de communauté                 │
-│  ❌ Pas de stats avancées             │
-│  ❌ Pas de level system               │
+│  +  Système de points basique         │
+│  +  5 types d'activités               │
+│  +  Streak hebdomadaire               │
+│  +  1 avatar (base)                   │
+│  +  Focus Mode basique                │
+│  +  1 thème (dark)                    │
+│  -  Pas d'IA Coach                    │
+│  -  Pas de communauté                 │
+│  -  Pas de stats avancées             │
+│  -  Pas de level system               │
 ├───────────────────────────────────────┤
 │          PREMIUM (€2.99/mois)         │
-│  ✅ Tout FREE +                       │
-│  ✅ AI Coach complet                  │
-│  ✅ Community/Guild                   │
-│  ✅ Level System                      │
-│  ✅ Stats avancées + Heatmaps         │
-│  ✅ Thèmes illimités                  │
-│  ✅ Widgets premium                   │
-│  ✅ Apple Watch / Wear OS             │
-│  ✅ Pas de pubs                       │
-│  ✅ Early access nouvelles features   │
+│  +  Tout FREE +                       │
+│  +  AI Coach complet                  │
+│  +  Community/Guild                   │
+│  +  Level System                      │
+│  +  Stats avancées + Heatmaps         │
+│  +  Thèmes illimités                  │
+│  +  Widgets premium                   │
+│  +  Apple Watch / Wear OS             │
+│  +  Pas de pubs                       │
+│  +  Early access nouvelles features   │
 └───────────────────────────────────────┘
 ```
 
@@ -836,7 +800,7 @@ Les wireframes v2 comprennent 14 écrans détaillés :
 | Conversion Premium | 3% | 5% | 8% | 10% |
 | Premium Users | 25 | 250 | 2 000 | 5 000 |
 | MRR | €75 | €750 | €6 000 | €15,000 |
-| ARR | — | — | €57,600 | €216,000 |
+| ARR | - | - | €57,600 | €216,000 |
 | Infrastructure/mois | €100 | €200 | €500 | €800 |
 | **Net/mois** | **-€10** | **€550** | **€4,300** | **€17,200** |
 
@@ -855,7 +819,7 @@ Le projet devient rentable en **mois 4-5** (après lancement V1), en supposant 5
 | **Coût IA trop élevé** | Faible | Moyen | Utiliser GPT-4o-mini (très bon marché), rate limiting intelligent, on-device pour features basiques |
 | **HealthKit données imprécises** | Moyenne | Moyen | Cross-validation avec input manuel, laisser l'utilisateur corriger, focus sur tendances pas données absolues |
 | **Flutter limite technique future** | Faible | Moyen | Flutter est investi massivement par Google ; si limite atteinte, platform channels pour code natif |
-| **RGPD / Privacy** | Faible | Élevé | Privacy by design, données minimisées, stockage EU (serveurs allemands), DPO, privacy policy glass-claire |
+| **RGPD / Privacy** | Faible | Élevé | Privacy by design, données minimisées, stockage EU (serveurs allemands), DPO, politique de confidentialité claire |
 
 ---
 
@@ -865,13 +829,13 @@ Le projet devient rentable en **mois 4-5** (après lancement V1), en supposant 5
 
 | App | Forces | Faiblesses | Différence Pocket Quest |
 |---|---|---|---|
-| **Forest** | Simple, focus tree planting | Pas de social media link, pas de gamification récompense concrète | Lieu les QP au temps social réel |
+| **Forest** | Simple, focus tree planting | Pas de social media link, pas de gamification récompense concrète | Relie les QP au temps social réel |
 | **Opal** | Screen Time API native, bloqueur puissant | Design austère, pas ludique, abonnement cher | Design Tamagotchi + récompense positive |
 | **One Sec** | Intervention au moment d'ouvrir l'app | Pas de gamification, réactif pas proactif | Proactif + récompense |
-| **Flora** | Social, planting trees | Trees meurent si pas.focus (punition) | Pas de punition, récompense |
+| **Flora** | Social, planting trees | Les arbres meurent sans focus (punition) | Pas de punition, récompense |
 | **Habitica** | RPG gamification des habitudes | Pas de lien avec social media, UX datée | Lien direct temps d'écran + design moderne |
 
-**Notre avantage compétitif v2** : Personne ne combine design Samsung Health-like (mature, clean) + système de points gamifié (Duolingo-inspired) + streaks bienveillants (Headspace) + récompenses Forest + AI Coach + social. Le design v2 est un game-changer — passer du pixel art à un design moderne élargit le public cible de 16-25 à 18-45 ans.
+**Notre avantage compétitif v2** : Personne ne combine interface sobre + système de points gamifié (Duolingo-inspired) + streaks bienveillants (Headspace) + récompenses Forest + AI Coach + social. Le poussin en cubes rend l'app reconnaissable, l'interface autour reste sobre pour parler aussi aux 25-45 ans.
 
 ### 11.2 Key Metrics à Tracker
 
@@ -884,11 +848,11 @@ Le projet devient rentable en **mois 4-5** (après lancement V1), en supposant 5
 | Retention | D30 | 5% | 15% | 20% |
 | Engagement | Activities logged/jour | 2 | 3 | 5 |
 | Engagement | Focus sessions/semaine | 2 | 4 | 7 |
-| Monétisation | Conversion premium | — | 5% | 8% |
-| Monétisation | MRR | — | €2,000 | €6,000 |
-| Viralité | Invite rate | — | 0.3 amis/user | 0.5 |
-| Gamification | Streak moyen | — | 7 jours | 14 jours |
-| Gamification | Niveau moyen (J30) | — | 5 | 10 |
+| Monétisation | Conversion premium | - | 5% | 8% |
+| Monétisation | MRR | - | €2,000 | €6,000 |
+| Viralité | Invite rate | - | 0.3 amis/user | 0.5 |
+| Gamification | Streak moyen | - | 7 jours | 14 jours |
+| Gamification | Niveau moyen (J30) | - | 5 | 10 |
 
 ### 11.3 Glossaire
 
@@ -904,16 +868,16 @@ Le projet devient rentable en **mois 4-5** (après lancement V1), en supposant 5
 
 ### 11.4 Références
 
-- **Digital 2024 Global Overview Report** — Average social media usage 2h31/day
-- **Apple ScreenTime API Documentation** — iOS 16+ FamilyControls framework
-- **Flutter Documentation** — flutter.dev
-- **NestJS Documentation** — docs.nestjs.com
-- **Better Health (VK)** — Partenariat B2B potentiel pour données thérapeutiques
-- **"Hooked" by Nir Eyal** — Modèle de gamification et habitudes
-- **"Atomic Habits" by James Clear** — Principes de streak et formation d'habitudes
+- **Digital 2024 Global Overview Report** : Average social media usage 2h31/day
+- **Apple ScreenTime API Documentation** : iOS 16+ FamilyControls framework
+- **Flutter Documentation** : flutter.dev
+- **NestJS Documentation** : docs.nestjs.com
+- **Better Health (VK)** : Partenariat B2B potentiel pour données thérapeutiques
+- **"Hooked" by Nir Eyal** : Modèle de gamification et habitudes
+- **"Atomic Habits" by James Clear** : Principes de streak et formation d'habitudes
 
 ---
 
-*— Fin du PRD v2 —*
-*Prochaines étapes : Valider avec Castle-A → Phase 0 (Interviews + Prototype Figma v2) → Itérer → Commencer le MVP*
-*Documents associés : POINTS_SYSTEM_RESEARCH.md, DESIGN_SYSTEM.md, WIREFRAMES.md*
+Prochaines étapes : interviews de la phase 0, tests des écrans, ajustements, puis MVP.
+
+Documents associés : [système de points](POINTS_SYSTEM_RESEARCH.md), [design system](DESIGN_SYSTEM.md), [écrans](WIREFRAMES.md).

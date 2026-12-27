@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./app-preview.css" layer(components);
 
 @theme inline {
   --font-sans: var(--font-text), system-ui, sans-serif;
@@ -10,6 +11,8 @@
   --color-cream: #fbf6e9;
   --color-ink: #14130f;
   --color-sun: #ffc931;
+  --color-coral: #ff7a66;
+  --color-sky: #9db4ff;
 }
 
 @layer base {
@@ -137,6 +140,36 @@
     content: "-";
   }
 
+  /* the phone rises from the bottom edge, with the chick standing on it */
+  .hero-phone {
+    position: relative;
+    width: min(100%, 21rem);
+    margin: 9.5rem auto -11rem;
+  }
+  .hero-pet {
+    position: absolute;
+    bottom: calc(100% - 2.3rem);
+    left: 50%;
+    width: 10.5rem;
+    aspect-ratio: 1;
+    translate: -50%;
+  }
+  @media (width >= 48rem) {
+    .hero-phone {
+      width: min(100%, 24rem);
+      align-self: start;
+      margin-block: max(11rem, 25svh) -50vh;
+    }
+    .hero-pet {
+      width: min(15rem, 27svh);
+      bottom: calc(100% - 3.1rem);
+    }
+  }
+
+  [data-section] {
+    overflow-x: clip;
+  }
+
   .pet-ready .pet-drawing {
     visibility: hidden;
   }
@@ -149,18 +182,15 @@
       font-size: clamp(2.6rem, min(12.5vw, 16svh), 8rem);
     }
     .hero {
-      padding-block: 4.75rem 2.5rem;
+      padding-top: 4.75rem;
     }
-    .hero p {
+    .hero-text > p {
       margin-top: 0.75rem;
       font-size: 1.0625rem;
       line-height: 1.45;
     }
     .hero-actions {
       margin-top: 1rem;
-    }
-    .hero [data-pet-stop] {
-      max-width: 40svh;
     }
   }
 }

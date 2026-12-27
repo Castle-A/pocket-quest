@@ -1,4 +1,4 @@
-# 📊 Pocket Quest — Data Model
+# Modèle de données
 
 > **Version** : 1.0  
 > **Date** : 2026-02-06  
@@ -422,7 +422,7 @@ model AIChat {
 
 ---
 
-## 5. Calcul des QP — Logique
+## 5. Calcul des QP : Logique
 
 ```
 Pour chaque activité:
@@ -434,13 +434,10 @@ Si total_qp_today + QP_actual > 960:
   QP_actual = 960 - total_qp_today
 
 Bonus Streak:
-  Streak ≥ 7j: QP_actual × 1.5 (pas ×2 — trop généreux)
+  Streak ≥ 7j: QP_actual × 1.5 (×2 serait trop généreux)
   Streak ≥ 30j: QP_actual × 2
   Bonus du weekend (si streak 5/7): QP_actual × 2
 
 Limite sommeil: max 480 QP (8h)
 ```
 
----
-
-*— Fin du Data Model —*

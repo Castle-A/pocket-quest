@@ -13,3 +13,4 @@ export const AUTHOR_URL = "https://www.castle-a.com";
 
 /** English lives at the root, the other languages in their own folder. */
 export const pathOf = (lang: Lang): string => (lang === "en" ? "/" : `/${lang}/`);
+export const screensPathOf = (lang: Lang): string => `${pathOf(lang)}screens/`;

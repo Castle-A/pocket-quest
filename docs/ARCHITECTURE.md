@@ -1,4 +1,4 @@
-# 🏗️ Pocket Quest — Recommandation d'Architecture
+# Architecture recommandée
 
 > **Date** : 2026-02-06  
 > **Auteur** : Castle-A  
@@ -12,16 +12,16 @@
 
 | Critère | React Native | Flutter | Natif Swift/Kotlin |
 |---|---|---|---|
-| Cross-platform | ✅ | ✅ | ❌ 2 codebases |
-| Rendu sur mesure | ⚠️ Bridge overhead | ✅ Skia engine | ✅ Native |
-| Hot Reload | ✅ | ✅ (supérieur) | ❌ |
-| HealthKit / Google Fit | ⚠️ | ✅ Plugins stables | ✅ Native |
-| ScreenTime API iOS | ⚠️ Community | ✅ Dédié | ✅ Native |
-| Community/Ecosystem | ✅ Grand | ✅ Très grand | N/A |
-| Maintenance 2026+ | ⚠️ Meta reduce | ✅ Google invested | ✅ But 2x coût |
+| Cross-platform | Oui | Oui | Non : 2 codebases |
+| Rendu sur mesure | Moyen : Bridge overhead | Oui : Skia engine | Oui : Native |
+| Hot Reload | Oui | Oui (supérieur) | Non |
+| HealthKit / Google Fit | Moyen | Oui : Plugins stables | Oui : Native |
+| ScreenTime API iOS | Moyen : Community | Oui : Dédié | Oui : Native |
+| Community/Ecosystem | Oui : Grand | Oui : Très grand | N/A |
+| Maintenance 2026+ | Moyen : Meta reduce | Oui : Google invested | Oui : But 2x coût |
 | Time to Market | 4-6 semaines | **3-5 semaines** | 10-14 semaines |
 
-**Verdict Flutter** est le choix optimal.
+**Verdict** : Flutter est le choix optimal.
 
 ---
 
@@ -287,7 +287,7 @@ src/
 | Push | Firebase Cloud Messaging (free) | €0 |
 | AI | OpenAI API (pay-as-you-go) | €10-50 |
 | Errors | Sentry (free tier) | €0 |
-| Analytics | PostHog Cloud (free tier) — EU hosting | €0 |
+| Analytics | PostHog Cloud (free tier), hébergement UE | €0 |
 
 **Total infrastructure Y1** : ~€20-100/mois (hors salaires)
 
@@ -359,7 +359,7 @@ jobs:
 
 ---
 
-## 6. Tech Stack Summary
+## 7. Résumé de la stack
 
 | Layer | Technology |
 |---|---|
@@ -381,6 +381,3 @@ jobs:
 | Design | Figma |
 | Project Management | GitHub Projects |
 
----
-
-*— Fin du document d'architecture —*

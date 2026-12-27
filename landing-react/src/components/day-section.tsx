@@ -1,41 +1,32 @@
 "use client";
 
-import type { Content } from "@/content";
+import { TodayScreen } from "@/app-preview/screens/today";
+import type { Content, Lang } from "@/content";
+import { appText } from "@/content/app";
 import { useDay } from "@/day/day-context";
-import { QUESTS } from "@/day/wallet";
+import { balance, earned, petLevel } from "@/day/wallet";
 import { PetStop } from "@/pet/pet-stop";
-import { Wallet } from "./wallet";
 
-export function DaySection({ t }: { t: Content["day"] }) {
-  const { day, toggle } = useDay();
+/** The playable day: the phone is the real screen, the big chick beside it reacts. */
+export function DaySection({ lang, t }: { lang: Lang; t: Content["day"] }) {
+  const { day, toggle, spend, reset } = useDay();
+  const total = earned(day);
+  const message = total > 0 && balance(day) === 0 ? t.empty : t.states[petLevel(day)];
   return (
     <section id="day" data-section className="pixel-edge relative bg-cream px-5 py-24 text-ink [--edge:var(--color-cream)] md:px-[6vw] md:py-32">
-      <div className="grid gap-x-[6vw] gap-y-10 md:grid-cols-[1.15fr_1fr]">
+      <div className="grid items-center gap-x-[7vw] gap-y-10 md:grid-cols-[1.1fr_minmax(0,24rem)]">
         <div>
           <h2 className="section-title">{t.title}</h2>
           <p className="mt-4 text-lg md:text-xl">{t.text}</p>
+          <div className="mt-8 flex items-center gap-5 md:mt-12 md:gap-8">
+            <PetStop className="aspect-square w-[32vw] max-w-44 shrink-0 md:w-[min(22vw,40svh)] md:max-w-none" />
+            <div>
+              <p aria-live="polite" className="max-w-sm text-xl leading-snug font-bold text-pretty md:text-3xl md:tracking-tight">{message}</p>
+              <button type="button" onClick={reset} disabled={total === 0} className="link mt-2 leading-11 font-semibold disabled:opacity-40">{t.reset}</button>
+            </div>
+          </div>
         </div>
-        <ul className="order-last border-t-2 border-ink md:order-none md:col-start-1">
-          {QUESTS.map(({ id, minutes }) => {
-            const done = day.done.includes(id);
-            return (
-              <li key={id} className="border-b-2 border-ink">
-                <label className="group flex cursor-pointer items-center gap-4 py-4 md:py-5">
-                  <input type="checkbox" checked={done} onChange={() => toggle(id)} className="tick" />
-                  <span className="flex-1">
-                    <span className="block text-xl font-bold tracking-tight md:text-2xl">{t.quests[id].title}</span>
-                    <span className="text-ink/70">{t.quests[id].note}</span>
-                  </span>
-                  <span className={`font-pixel text-2xl whitespace-nowrap md:text-3xl ${done ? "text-cobalt" : "text-ink/60"}`}>+{minutes}</span>
-                </label>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="grid grid-cols-[auto_1fr] items-center gap-5 md:sticky md:top-24 md:col-start-2 md:row-span-2 md:row-start-1 md:block md:self-start">
-          <PetStop className="aspect-square w-[34vw] max-w-44 md:mx-auto md:w-[min(24vw,34svh)] md:max-w-none" />
-          <Wallet t={t} />
-        </div>
+        <TodayScreen t={appText[lang]} labels={t} day={day} live={{ toggle, spend }} className="mx-auto max-w-96" />
       </div>
     </section>
   );

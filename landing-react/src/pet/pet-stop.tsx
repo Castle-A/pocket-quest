@@ -1,19 +1,15 @@
 "use client";
 
+import { PetPicture, poseOf } from "@/app-preview/pet-picture";
 import { useDay } from "@/day/day-context";
 import { petLevel } from "@/day/wallet";
-import { drawingOf } from "./drawing";
 
-/** Keeps a free place for the pet in a section, with a flat drawing until the 3D one arrives. */
-export function PetStop({ className }: { className?: string }) {
+/** Keeps a free place for the pet in a section, with a still picture until the live 3D one arrives. */
+export function PetStop({ className = "" }: { className?: string }) {
   const { day } = useDay();
   return (
-    <div data-pet-stop aria-hidden="true" className={className}>
-      <svg viewBox="-9 -10 19 19" shapeRendering="crispEdges" className="pet-drawing h-full w-full">
-        {drawingOf(petLevel(day)).map(({ color, d }) => (
-          <path key={color} fill={color} d={d} />
-        ))}
-      </svg>
+    <div data-pet-stop aria-hidden="true" className={`grid place-items-center ${className}`}>
+      <PetPicture pose={poseOf(petLevel(day))} eager className="pet-drawing aspect-square h-auto w-[118%] max-w-none" />
     </div>
   );
 }

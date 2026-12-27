@@ -1,4 +1,4 @@
-# 📋 Pocket Quest — Guide d'Interview Phase 0
+# Guide d'interview, phase 0
 
 > **Objectif** : Valider le concept Pocket Quest AVANT de coder le MVP
 > **Durée** : 15-20 minutes par interview
@@ -7,9 +7,9 @@
 
 ---
 
-## 🎯 Personas Cibles
+## Personas Cibles
 
-### Persona 1 — **L'Introverti** 🧠
+### Persona 1 : **L'Introverti**
 - 18-30 ans, étudiant ou jeune professionnel
 - Passe 2-4h/jour sur les réseaux (Instagram, TikTok, YouTube)
 - N'aime pas parler de son temps d'écran avec les autres (honteux)
@@ -17,15 +17,15 @@
 - **Motivation cachée** : Vouloir réduire le scroll mais ne sait pas comment
 - **Langue** : Français (ou allemand s'il vit en Allemagne)
 
-### Persona 2 — **L'Asocial** 😶
+### Persona 2 : **L'Asocial**
 - 16-25 ans, lycéen ou étudiant
 - Préfère les écrans aux interactions sociales « en physique »
 - Se sent coupable de son temps passé en ligne mais ne peut pas s'arrêter
 - A essayé Screen Time / Digital Wellbeing mais ça ne marche pas (trop passif)
-- **Motivation cachée** : VouLOIR changer mais manque de motivation
+- **Motivation cachée** : Vouloir changer mais manque de motivation
 - **Langue** : Français ou allemand
 
-### Persona 3 — **Le Jeune Adulte** 📱
+### Persona 3 : **Le Jeune Adulte**
 - 20-35 ans, actif (travail ou études)
 - Conscient de son addiction aux réseaux mais « ne trouve pas le temps » de changer
 - Réceptif aux solutions de bien-être / self-improvement
@@ -35,10 +35,10 @@
 
 ---
 
-## ❓ Questions d'Interview
+## Questions d'Interview
 
 ### Introduction (2 min)
-> « Je travaille sur une app mobile qui aide les gens à réduire leur temps sur les réseaux sociaux. J'aimerais te poser quelques questions — il n'y a pas de bonne ou mauvaise réponse, je veux juste comprendre ton expérience. Ça prend 15-20 min. Tu es partant(e) ? »
+> « Je travaille sur une app mobile qui aide les gens à réduire leur temps sur les réseaux sociaux. J'aimerais te poser quelques questions : il n'y a pas de bonne ou mauvaise réponse, je veux juste comprendre ton expérience. Ça prend 15-20 min. Tu es partant(e) ? »
 
 ---
 
@@ -74,7 +74,7 @@
 
 > « Maintenant je vais te montrer un concept d'app. C'est une app qui te permet de **gagner** du temps sur les réseaux sociaux en faisant des activités saines. »
 
-**Montrer les maquettes HTML sur téléphone**
+**Montrer les écrans sur téléphone** ([questpocket.netlify.app/fr/screens](https://questpocket.netlify.app/fr/screens/))
 
 **Q5.** « Qu'est-ce que tu en penses ? Est-ce que ça te donne envie de l'essayer ? »
 
@@ -117,7 +117,7 @@
 
 ---
 
-## 📊 Grille d'Evaluation
+## Grille d'Evaluation
 
 ### Score par interviewé
 
@@ -134,18 +134,18 @@
 
 | Résultat | Décision |
 |:---:|---|
-| ≥ 36/60 (60%) moyenne | 🟢 **GO** — On code le MVP |
-| 24-35/60 (40-59%) | 🟡 **PIVOT** — On ajuste le concept |
-| < 24/60 (<40%) | 🔴 **STOP** — On explore autre chose |
+| ≥ 36/60 (60%) moyenne | **GO** : On code le MVP |
+| 24-35/60 (40-59%) | **PIVOT** : On ajuste le concept |
+| < 24/60 (<40%) | **STOP** : On explore autre chose |
 
 ---
 
-## 📝 Template de Synthèse
+## Template de Synthèse
 
 ```
 ---
 
-## Interview #[NOM] — [DATE]
+## Interview #[NOM], [DATE]
 
 **Interviewé :** [Prénom, Âge, Situation]
 **Persona :** [Introverti / Asociaux / Jeune Adulte]
@@ -154,7 +154,7 @@
 ### Habitudes
 - Apps : [liste]
 - Temps/jour : [Xh]
-- A déjà essayé de réduire : [Oui/Non — quoi]
+- A déjà essayé de réduire : [Oui/Non, quoi]
 
 ### Problème
 - Émotion : [culpabilité / frustration / honte / indifférence]
@@ -169,7 +169,7 @@
 ### Commercial
 - Installerait : [Oui/Non/Peut-être]
 - Score installation : [X/10]
-- Prêt à payer : [Oui/Non — €€/mois max]
+- Prêt à payer : [Oui/Non, €€/mois max]
 
 ### Suggestion
 - Feature request : [description]
@@ -182,7 +182,7 @@
 
 ---
 
-## 📅 Organisation
+## Organisation
 
 | Tâche | Responsable | Durée |
 |-------|-------------|-------|
@@ -193,14 +193,14 @@
 
 ---
 
-## 💡 Conseils pour les interviews
+## Conseils pour les interviews
 
-1. **Ne pas vendre le concept** — Écouter, pas convaincre
-2. **Ne pas montrer les maquettes trop tôt** — D'abord comprendre le problème
-3. **Poser des questions ouvertes** — « Pourquoi ? » > questions fermées
-4. **Noter les réponses mot pour mot** — Les verbatims sont précieux
-5. **Ne pas défendre l'app** — Si ça ne plaît pas, c'est une INFO précieuse
-6. **Proposer un Coca/thé/atmosphère** — Détendu = réponses honnêtes
+1. **Ne pas vendre le concept** : Écouter, pas convaincre
+2. **Ne pas montrer les maquettes trop tôt** : D'abord comprendre le problème
+3. **Poser des questions ouvertes** : « Pourquoi ? » > questions fermées
+4. **Noter les réponses mot pour mot** : Les verbatims sont précieux
+5. **Ne pas défendre l'app** : Si ça ne plaît pas, c'est une INFO précieuse
+6. **Proposer un café ou un thé** : une personne détendue répond plus honnêtement
 ```
 
 * FR : <texte en français>

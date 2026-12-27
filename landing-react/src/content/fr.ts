@@ -6,7 +6,7 @@ export const fr: Content = {
     description:
       "Marcher, lire, dormir, respirer : QuestPocket transforme les bonnes habitudes en minutes pour tes applis préférées. Joue une journée dans ton navigateur.",
   },
-  nav: { play: "Jouer une journée", rules: "Règles", faq: "Questions", skip: "Aller au contenu", languages: "Langue" },
+  nav: { play: "Jouer une journée", app: "L’app", rules: "Règles", faq: "Questions", skip: "Aller au contenu", languages: "Langue" },
   hero: {
     status: "App en préparation, démo jouable",
     title: ["Gagne", "ton", "scroll"],
@@ -36,6 +36,37 @@ export const fr: Content = {
       "Plafond atteint. La couronne est méritée, maintenant va dehors.",
     ],
     empty: "Plus une minute. Coche une autre habitude, ou arrête-toi là.",
+  },
+  showcase: {
+    title: "Dans l’app",
+    text: "Chaque écran est pensé pour être ouvert, utilisé, puis refermé.",
+    panels: {
+      gate: { title: "Payer avant de scroller", text: "Ouvrir une appli limitée coûte des minutes gagnées. Tu choisis combien, puis elle se referme toute seule." },
+      focus: { title: "Ton poussin dort, tu te concentres", text: "Choisis une habitude, lance le chrono. Les applis qui te distraient attendent dehors." },
+      guild: { title: "Gagner avec ses amis, pas contre eux", text: "Des objectifs à atteindre ensemble chaque semaine. Pas de classement public, et personne ne voit ton temps d’écran." },
+      week: { title: "Voir où est passé ton temps", text: "Les minutes gagnées à côté des minutes scrollées, jour par jour. Un bouclier couvre le jour manqué." },
+      wardrobe: { title: "Chaque bonne semaine laisse une trace", text: "Le poussin grandit avec tes niveaux et garde toutes les tenues gagnées." },
+      coach: { title: "Une idée au bon moment", text: "Le coach regarde ta semaine à toi et propose une habitude. C’est toi qui décides." },
+    },
+    all: "Voir les dix écrans",
+    note: "Design de l’app en développement. Données d’exemple.",
+  },
+  board: {
+    title: "Dix écrans, un poussin",
+    text: "Le design complet de l’app, dessiné en code avec les mêmes cubes, couleurs et lettres que ce site.",
+    back: "Retour au site",
+    screens: {
+      welcome: { title: "Accueil", text: "Une phrase, une action. L’œuf rend curieux avant de demander quoi que ce soit." },
+      today: { title: "Aujourd’hui", text: "Les minutes restantes d’abord, puis les cinq habitudes. Tout est à portée de pouce." },
+      gate: { title: "Avant d’ouvrir une appli", text: "Quatre durées, et ce qu’il restera. Dire non est aussi simple que dire oui." },
+      focus: { title: "Focus", text: "Un cadran de 40 carrés et un poussin endormi. Pour arrêter, il faut un appui long." },
+      guild: { title: "Guilde", text: "Un objectif commun en haut, les amis en dessous. Le temps d’écran n’apparaît jamais." },
+      week: { title: "Semaine", text: "Un carré vaut dix minutes. Deux couleurs, deux totaux, aucun score caché." },
+      coach: { title: "Coach", text: "Un échange court, qui finit par une habitude à ajouter au calendrier." },
+      wardrobe: { title: "Poussin", text: "Quatre étapes, le prochain niveau et les tenues déjà gagnées." },
+      settings: { title: "Réglages", text: "Le plafond du jour en premier, car c’est la règle du jeu. Les données s’exportent ou s’effacent." },
+      plus: { title: "Plus", text: "Les prix en entier, et une version gratuite qui reste vraiment utilisable." },
+    },
   },
   rules: {
     title: "Règles de la maison",

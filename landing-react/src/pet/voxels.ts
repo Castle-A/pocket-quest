@@ -79,14 +79,3 @@ export const crown = fill(4, (x, y, z) => {
   if (y === 2 && (x + z) % 2 !== 0) return null;
   return y === 0 && (x === 0 || z === 0) ? COLORS.shell : COLORS.coral;
 });
-
-/** Front view on a flat grid, for the drawing shown before (or without) 3D. */
-export function frontView(parts: Voxel[][]): Voxel[] {
-  const nearest = new Map<string, Voxel>();
-  for (const voxel of parts.flat()) {
-    const key = `${voxel.x},${voxel.y}`;
-    const seen = nearest.get(key);
-    if (!seen || seen.z < voxel.z) nearest.set(key, voxel);
-  }
-  return [...nearest.values()];
-}

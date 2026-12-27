@@ -2,17 +2,21 @@
 
 **Earn your scroll.** QuestPocket is a mobile app in the making: healthy habits pay you back in minutes for the apps you love. This repository holds its launch site and the product design documents.
 
-**[Live site](https://questpocket.netlify.app)** · **[Case study](https://www.castle-a.com/en/projects/questpocket)**
+**[Live site](https://questpocket.netlify.app)**, **[Case study](https://www.castle-a.com/en/projects/questpocket)**
 
-![The launch site: the title "Earn your scroll" next to a 3D chick in its egg](landing-react/public/og.jpg)
+![Ten screens of the app: welcome, today, before an app opens, focus, guild, week, coach, chick, settings and plus](docs/screens/en.webp)
+
+**[See the ten screens in full size](https://questpocket.netlify.app/screens/)**
 
 ## The launch site
 
-Visitors play one day of the app right on the page: tick what you did, earn minutes, spend them. A chick made of 3D cubes hatches, grows and follows the scroll from section to section.
+Visitors play one day of the app inside a phone on the page: tick what you did, earn minutes, spend them. A chick made of 3D cubes hatches and grows as they play.
 
+- **The screens are code, not pictures:** each one is a React component laid out on a 393 point grid, sharp at any size and translated with the rest of the site.
 - **Voxel pet in code:** the chick is described as cubes in TypeScript and drawn with Three.js, one draw call per body part. No 3D file to download.
+- **Light first:** still pictures of the chick come with the page. Three.js loads at the first gesture and draws on a small canvas that follows the chick.
 - **Three languages:** English, French and German, each with its own static page.
-- **Works for everyone:** a flat drawing replaces the 3D without WebGL, `prefers-reduced-motion` is respected, and the demo works with a keyboard.
+- **Works for everyone:** the still pictures replace the 3D without WebGL, `prefers-reduced-motion` is respected, and the demo works with a keyboard.
 - **Launch list** through Netlify Forms, with a honeypot against spam.
 
 Built with Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4 and Three.js.
@@ -33,6 +37,7 @@ npm run build      # static site in out/
 | Folder in `landing-react/src` | What it holds |
 | :-- | :-- |
 | `day/` | Rules of the demo: minutes, daily ceiling, growth of the pet |
+| `app-preview/` | The phone, its icons and the ten screens of the app |
 | `pet/` | The chick: cubes, 3D model, path along the page, drawing loop |
 | `content/` | All texts, one file per language |
 | `components/` | Page sections |
@@ -46,10 +51,10 @@ Written in French, in [`docs/`](docs).
 | :-- | :-- |
 | [PRD](docs/PRD.md) | Vision, personas, features |
 | [ROADMAP](docs/ROADMAP.md) | Phases from validation to stores |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) · [DATA_MODEL](docs/DATA_MODEL.md) | Planned app and backend |
-| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) · [WIREFRAMES](docs/WIREFRAMES.md) | Interface of the app |
+| [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_MODEL](docs/DATA_MODEL.md) | Planned app and backend |
+| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md), [SCREENS](docs/WIREFRAMES.md) | Interface of the app |
 | [POINTS_SYSTEM_RESEARCH](docs/POINTS_SYSTEM_RESEARCH.md) | How other apps reward habits |
 | [INTERVIEW_GUIDE](docs/INTERVIEW_GUIDE.md) | User interviews before the MVP |
-| [I18N_GUIDE](docs/I18N_GUIDE.md) · [BRANCHES](docs/BRANCHES.md) | Working rules |
+| [I18N_GUIDE](docs/I18N_GUIDE.md), [BRANCHES](docs/BRANCHES.md) | Working rules |
 
-**Status:** launch site done, mobile app not started.
+**Status:** launch site online, ten app screens designed, mobile app not started.

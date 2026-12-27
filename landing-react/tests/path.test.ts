@@ -25,3 +25,12 @@ test("it never jumps while scrolling", () => {
     assert.ok(Math.abs(a.x - b.x) < 25 && Math.abs(a.y - b.y) < 45, `jump at ${scroll}`);
   }
 });
+
+test("it does not fly over content that sits between two sections", () => {
+  const apart = (scroll: number): Stop[] => [
+    { top: -scroll, bottom: 1000 - scroll, box: { x: 100, y: 500 - scroll, size: 200 } },
+    { top: 4000 - scroll, bottom: 5000 - scroll, box: { x: 900, y: 4500 - scroll, size: 400 } },
+  ];
+  assert.deepEqual(placeOf(apart(1500), 1000), { x: 100, y: -1000, size: 200, from: 0, to: 0, travel: 0 });
+  assert.deepEqual(placeOf(apart(3500), 1000), { x: 900, y: 1000, size: 400, from: 1, to: 1, travel: 0 });
+});

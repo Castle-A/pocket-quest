@@ -1,11 +1,14 @@
-import type { Content } from "@/content";
+import { content, type Content, type Lang } from "@/content";
+import { AppScreen } from "@/app-preview/app-screen";
+import { appText } from "@/content/app";
 import { PetStop } from "@/pet/pet-stop";
 import { BigTitle } from "./big-title";
 
-export function Hero({ t }: { t: Content["hero"] }) {
+export function Hero({ lang, t }: { lang: Lang; t: Content["hero"] }) {
+  const { board, day } = content[lang];
   return (
-    <section id="top" data-section className="hero relative grid min-h-svh content-end gap-x-8 bg-cobalt px-5 pt-20 pb-12 text-cream md:grid-cols-[1.15fr_1fr] md:content-center md:px-[6vw] md:pt-24 md:pb-14">
-      <div>
+    <section id="top" data-section className="hero relative grid gap-x-8 overflow-clip bg-cobalt px-5 pt-24 text-cream md:h-svh md:max-h-240 md:grid-cols-[1.25fr_1fr] md:items-center md:px-[6vw]">
+      <div className="hero-text">
         <p className="rise font-pixel text-2xl text-sun md:text-3xl">{t.status}</p>
         <BigTitle as="h1" lines={t.title} className="mt-3" />
         <p className="rise mt-5 max-w-md text-lg leading-relaxed text-pretty [animation-delay:.35s] md:text-xl">{t.text}</p>
@@ -14,7 +17,10 @@ export function Hero({ t }: { t: Content["hero"] }) {
           <a href="#launch" className="link leading-11 font-semibold">{t.launch}</a>
         </div>
       </div>
-      <PetStop className="order-first mx-auto aspect-square w-[min(52vw,27svh)] self-center md:order-none md:w-[min(40vw,70svh)]" />
+      <div className="hero-phone">
+        <PetStop className="hero-pet" />
+        <AppScreen name="today" t={appText[lang]} labels={day} label={`${board.screens.today.title}: ${board.screens.today.text}`} eager />
+      </div>
     </section>
   );
 }

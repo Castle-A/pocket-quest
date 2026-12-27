@@ -3,6 +3,7 @@ import { LANGS, pathOf, type Content, type Lang } from "@/content";
 export function Header({ lang, t }: { lang: Lang; t: Content["nav"] }) {
   const links = [
     { href: "#day", label: t.play },
+    { href: "#app", label: t.app },
     { href: "#rules", label: t.rules },
     { href: "#faq", label: t.faq },
   ];

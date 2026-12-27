@@ -6,7 +6,7 @@ export const de: Content = {
     description:
       "Gehen, lesen, schlafen, atmen: QuestPocket belohnt gute Gewohnheiten mit Minuten für deine Lieblings-Apps. Spiel einen Tag direkt im Browser.",
   },
-  nav: { play: "Tag spielen", rules: "Hausregeln", faq: "Fragen", skip: "Zum Inhalt", languages: "Sprache" },
+  nav: { play: "Tag spielen", app: "Die App", rules: "Hausregeln", faq: "Fragen", skip: "Zum Inhalt", languages: "Sprache" },
   hero: {
     status: "App in Arbeit, spielbare Demo",
     title: ["Verdien", "dir dein", "Scrollen"],
@@ -36,6 +36,37 @@ export const de: Content = {
       "Obergrenze erreicht. Die Krone ist verdient, jetzt ab nach draußen.",
     ],
     empty: "Keine Minuten mehr. Hak noch etwas ab, oder lass es für heute gut sein.",
+  },
+  showcase: {
+    title: "Ein Blick in die App",
+    text: "Jeder Screen ist dafür gemacht, geöffnet, benutzt und wieder geschlossen zu werden.",
+    panels: {
+      gate: { title: "Erst zahlen, dann scrollen", text: "Eine begrenzte App zu öffnen kostet verdiente Minuten. Du wählst, wie viele, danach schließt sie sich von selbst." },
+      focus: { title: "Dein Küken schläft, du bist bei der Sache", text: "Gewohnheit wählen, Uhr starten. Die Apps, die dich ablenken, warten draußen." },
+      guild: { title: "Mit Freunden gewinnen, nicht gegen sie", text: "Wochenziele, die ihr zusammen erreicht. Keine öffentliche Rangliste, und niemand sieht deine Bildschirmzeit." },
+      week: { title: "Sehen, wo die Zeit geblieben ist", text: "Verdiente neben gescrollten Minuten, Tag für Tag. Ein Schild deckt den Tag, der ausfällt." },
+      wardrobe: { title: "Jede gute Woche hinterlässt Spuren", text: "Das Küken wächst mit deinen Levels und behält jedes verdiente Outfit." },
+      coach: { title: "Eine Idee im richtigen Moment", text: "Der Coach schaut auf deine eigene Woche und schlägt eine Gewohnheit vor. Du entscheidest." },
+    },
+    all: "Alle zehn Screens ansehen",
+    note: "Design der App in Entwicklung. Beispieldaten.",
+  },
+  board: {
+    title: "Zehn Screens, ein Küken",
+    text: "Das ganze Design der App, in Code gezeichnet, mit denselben Würfeln, Farben und Schriften wie diese Website.",
+    back: "Zurück zur Website",
+    screens: {
+      welcome: { title: "Willkommen", text: "Ein Satz, eine Aktion. Das Ei macht neugierig, bevor es etwas verlangt." },
+      today: { title: "Heute", text: "Zuerst die übrigen Minuten, dann die fünf Gewohnheiten. Alles in Reichweite des Daumens." },
+      gate: { title: "Bevor eine App öffnet", text: "Vier Längen, und was danach bleibt. Nein sagen ist so leicht wie ja sagen." },
+      focus: { title: "Fokus", text: "Ein Zifferblatt aus 40 Quadraten und ein schlafendes Küken. Zum Beenden lange drücken." },
+      guild: { title: "Gilde", text: "Oben ein gemeinsames Ziel, darunter die Freunde. Bildschirmzeit taucht nie auf." },
+      week: { title: "Woche", text: "Ein Quadrat steht für zehn Minuten. Zwei Farben, zwei Summen, keine versteckte Wertung." },
+      coach: { title: "Coach", text: "Ein kurzer Austausch, der mit einer Gewohnheit im Kalender endet." },
+      wardrobe: { title: "Küken", text: "Vier Stufen, das nächste Level und die schon verdienten Outfits." },
+      settings: { title: "Einstellungen", text: "Zuerst das Tageslimit, denn es ist die Spielregel. Daten lassen sich exportieren oder löschen." },
+      plus: { title: "Plus", text: "Preise ohne Kleingedrucktes und eine kostenlose Version, die brauchbar bleibt." },
+    },
   },
   rules: {
     title: "Hausregeln",
